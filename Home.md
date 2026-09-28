@@ -1,1 +1,3 @@
-Welcome to the swpp-2026-project-team-04 wiki!
+# GymRats: Real-Time 1v1 Exercise Battles
+
+* [Requirements and Specifications](Requirements-and-Specifications)
