@@ -90,19 +90,25 @@ gymrats_app/
           |                            |
           v                            v
 +-------------------+        +-------------------+
-|    SetupScreen    |        |   HistoryScreen   |
+|    QueueScreen    |        |   HistoryScreen   |
 +-------------------+        +-------------------+
           |                            |
           v                            v
 +-------------------+        +-------------------+
-|   BattleScreen    |        |  FeedbackScreen   |
+|    SetupScreen    |        |  FeedbackScreen   |
 +-------------------+        +-------------------+
+          |
+          v
++-------------------+
+|   BattleScreen    |
++-------------------+
           |
           v
 +-------------------+
 |   ResultScreen    |
 +-------------------+
 
+* QueueScreen    : Matchmaking queue, opponent search, waiting status
 * SetupScreen    : Camera preview, placement guide, full-body detection check
 * BattleScreen   : PoseEstimator + RepJudge, opponent avatar & live score (BattleViewModel)
 * ResultScreen   : Winner, valid / invalid reps, tier point change
