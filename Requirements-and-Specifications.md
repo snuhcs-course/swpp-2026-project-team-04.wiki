@@ -14,6 +14,7 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
+|Rev.1.1|2026-10-04|Added functional requirements: camera setup, push-up rep counting, and round result|
 
 ## 2. Project Abstract
 
@@ -38,7 +39,79 @@ A match history tracks how the user's technique improves over time, helping user
 (Upcoming)
 
 ## 5. Functional Requirements
-(Upcoming)
+
+### 5.1 Setting Up the Camera Before a Push-Up Round
+
+**User Story:**
+
+As a user exercising at home, I want the app to tell me how to position myself in front of the phone and confirm that my body is fully visible, so that my push-ups are counted correctly once the round starts.
+
+**Acceptance Criteria:**
+
+1. **Positioning Guide**
+   - Given the setup screen is open and the camera is running
+   - When the user is not positioned correctly
+   - Then GymRats shows what to do next, such as "Step into the camera view", "Move back a little", "Move closer to the camera", "Face the camera", or which body parts are not visible
+
+2. **Becoming Ready and Starting**
+   - Given the user is facing the camera with all required body parts visible
+   - When the user holds the position for a short moment
+   - Then GymRats marks the user as "Ready" and starts the round when the user taps "Start" or, without a tap, after a 3-second countdown ("Starting in 3...")
+
+3. **Camera Permission Denied**
+   - Given the user has not allowed camera access
+   - When the setup screen opens
+   - Then GymRats explains that the camera is needed and that the video never leaves the phone, and offers "Try again" or "Open settings"
+
+---
+
+### 5.2 Counting Push-Ups with Immediate Feedback on Rejected Reps
+
+**User Story:**
+
+As a fitness beginner, I want the app to count only correctly performed push-ups and tell me right away why a rep was not counted, so that I can fix my form during the round.
+
+**Acceptance Criteria:**
+
+1. **Counting a Valid Rep**
+   - Given a round is in progress and the user starts from extended arms
+   - When the user lowers their body deep enough and pushes back up to full extension with level shoulders
+   - Then GymRats increases the valid rep count by one
+
+2. **Rejecting an Incorrect Rep**
+   - Given a round is in progress
+   - When the user performs a rep without enough depth, without full arm extension, with tilted shoulders, or too fast
+   - Then GymRats does not count the rep, increases the invalid rep count, and immediately shows the reason ("Go lower", "Lock out your arms", "Keep shoulders level", or "Slow down")
+
+3. **User Not Detected**
+   - Given a round is in progress
+   - When the user's head leaves the camera view in the middle of a rep
+   - Then GymRats discards that attempt without counting it as valid or invalid, and waits for extended arms before counting again
+
+---
+
+### 5.3 Finishing a Round and Checking the Result
+
+**User Story:**
+
+As a user doing a push-up round, I want the round to end after a fixed time and see a summary of my valid and rejected reps, so that I know how well I did and which mistakes I made most often.
+
+**Acceptance Criteria:**
+
+1. **Time Up**
+   - Given a round is in progress with a 60-second timer
+   - When the timer reaches zero
+   - Then GymRats stops counting, turns off the camera, and shows the result screen titled "Time's up"
+
+2. **Stopping Early**
+   - Given a round is in progress
+   - When the user taps "Stop"
+   - Then GymRats ends the round immediately and shows the result screen titled "Stopped"
+
+3. **Result Summary**
+   - Given the round has ended
+   - When the result screen is displayed
+   - Then GymRats shows the number of valid reps, the number of invalid reps, and how many times each rejection reason occurred (e.g., "Go lower × 2")
 
 ## 6. Non-Functional Requirements
 (Upcoming)
