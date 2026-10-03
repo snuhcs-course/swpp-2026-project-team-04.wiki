@@ -37,7 +37,7 @@ A match history tracks how the user's technique improves over time, helping user
 
 ## 4. Competitive Landscape
 
-We compare GymRats with **Push Up Arena**, a push-up boss-fight game, and **Kemtai**, an AI form-correction fitness app.
+We compare GymRats with **Push Up Arena**, a push-up 1v1 battle, and **Kemtai**, an AI form-correction fitness app.
 Push Up Arena offers 1v1 push-up matches but does not teach form, while Kemtai corrects form but has no competition.
 GymRats combines both and shows the opponent as a pose-based avatar.
 
