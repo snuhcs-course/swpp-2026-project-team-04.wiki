@@ -14,7 +14,7 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
-|Rev.1.1|2026-10-04|Added functional requirements: camera setup, push-up rep counting, and round result|
+|Rev.1.1|2026-10-04|Added functional requirements (camera setup, push-up rep counting, round result) and non-functional requirements|
 
 ## 2. Project Abstract
 
@@ -114,7 +114,13 @@ As a user doing a push-up round, I want the round to end after a fixed time and 
    - Then GymRats shows the number of valid reps, the number of invalid reps, and how many times each rejection reason occurred (e.g., "Go lower × 2")
 
 ## 6. Non-Functional Requirements
-(Upcoming)
+
+| Category | Requirement |
+|---|---|
+| Performance | On-device pose estimation must run at 15 FPS or higher during setup and a round on the Samsung Galaxy S22 and Galaxy S23. |
+| Response Latency | The result of a rep (count increase or rejection reason) must appear on the screen within 300 ms after the rep is completed. |
+| Accuracy | For correctly performed push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps (e.g., half reps) must be rejected. |
+| Privacy | Camera video and images must never leave the device. Pose estimation and rep judging run entirely on the phone. |
 
 ## 7. User Interface Requirements
 (Upcoming)
