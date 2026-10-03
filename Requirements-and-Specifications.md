@@ -14,7 +14,7 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
-|Rev.1.1|2026-10-04|Added functional requirements (camera setup, push-up rep counting, round result) and non-functional requirements|
+|Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
 
 ## 2. Project Abstract
 
@@ -36,7 +36,18 @@ A match history tracks how the user's technique improves over time, helping user
 * **Gym rats and competitive exercisers:** People who already work out regularly and are driven by competition. They want real opponents to push them harder, a tier ladder to climb, and detailed feedback to keep improving their technique.
 
 ## 4. Competitive Landscape
-(Upcoming)
+
+We compare GymRats with **Push Up Arena**, a push-up boss-fight game, and **Kemtai**, an AI form-correction fitness app.
+Push Up Arena offers 1v1 push-up matches but does not teach form, while Kemtai corrects form but has no competition.
+GymRats combines both and shows the opponent as a pose-based avatar.
+
+| | Push Up Arena | Kemtai | Ours |
+|---|:---:|:---:|:---:|
+| Real-time 1v1 match | O | X | O |
+| Opponent shown as a pose-based avatar | X | X | O |
+| Immediate reason for rejected reps | X | O | O |
+| Post-match form feedback | X | O | O |
+| Pace comparison against the opponent | O | X | O |
 
 ## 5. Functional Requirements
 
