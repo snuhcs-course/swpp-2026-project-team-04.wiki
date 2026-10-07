@@ -196,7 +196,7 @@ Source file: [gymrats-wireframe.drawio](images/wireframe/gymrats-wireframe.drawi
 #### 5. Battle
 * The user's camera is on top with the detected body points. The window at the top right shows the opponent as a pose-based avatar with a LIVE light.
 * The bottom panel shows both scores, the time left (60 seconds), the lead ("+2 Lead", "−1 Behind", or "Tied"), and each player's share of the reps.
-* A counted rep plays a sound and shows "+1 GOOD" (5-1). A rep that is not counted shows "Not counted" and what to fix: "Lower your chest more", "Straighten your arms fully", "Keep your shoulders level", or "Slow down a little" (5-2).
+* A counted rep plays a sound and shows "+1 GOOD" (5-1). A rep that is not counted shows "Not counted" and what to fix: "Go lower", "Lock out your arms", "Keep shoulders level", or "Slow down" (5-2).
 * There is no pause button, and the screen stays on during the battle. **Back** opens the Leave Game Dialog (3-2), and leaving saves nothing.
 * When the timer reaches 0:00, Time Up (6-1) appears. If the Leave Game Dialog is open at that moment, it closes.
 * **Handling of failure cases:**
