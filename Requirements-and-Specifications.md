@@ -146,8 +146,6 @@ Each screen has an ID (e.g., **4-2**) that is used in 7.2. On-screen text is wri
 * **Red dashed arrow:** failure case
 * **Blue tag:** a screen shown in the other flow image
 
-Source file: [gymrats-wireframe.drawio](images/wireframe/gymrats-wireframe.drawio) (can be opened with [draw.io](https://app.diagrams.net))
-
 #### Flow 1. Starting a match
 ![Flow 1: Starting a match](images/wireframe/flow-1-start-match.png)
 
