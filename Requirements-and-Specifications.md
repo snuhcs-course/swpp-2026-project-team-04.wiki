@@ -15,6 +15,7 @@
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
 |Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
+|Rev.1.2|2026-10-07|Added user interface requirements: wireframe and screen specification|
 
 ## 2. Project Abstract
 
@@ -134,4 +135,85 @@ As a user doing a push-up round, I want the round to end after a fixed time and 
 | Privacy | Camera video and images must never leave the device. Pose estimation and rep judging run entirely on the phone. |
 
 ## 7. User Interface Requirements
-(Upcoming)
+
+### 7.1 Wireframe
+
+The wireframe is drawn with draw.io and follows the screens implemented on the `main` branch.
+Each screen has an ID (e.g., **4-2**) that is used in 7.2. On-screen text is written in English in this document.
+
+* **Blue arrow:** user input (tap or Back)
+* **Gray dashed arrow:** automatic transition
+* **Red dashed arrow:** failure case
+* **Blue tag:** a screen shown in the other flow image
+
+Source file: [gymrats-wireframe.drawio](images/wireframe/gymrats-wireframe.drawio) (can be opened with [draw.io](https://app.diagrams.net))
+
+#### Flow 1. Starting a match
+![Flow 1: Starting a match](images/wireframe/flow-1-start-match.png)
+
+#### Flow 2. Battle and result
+![Flow 2: Battle and result](images/wireframe/flow-2-battle-result.png)
+
+### 7.2 App Flow & UI Specification
+
+#### 1. Home
+* Greets the user and shows the exercise to play. Push-up is the only exercise for now and shows the user's personal best ("—" before the first battle).
+* Tapping **1v1 Battle vs AI** starts matching (2-1).
+* **Recent match** shows the latest battle: win, loss, or draw, the opponent, and both scores.
+* **Handling of failure cases:** A loading spinner is shown while the user's information loads. If loading fails, "Couldn't load your info" and **Try again** are shown (1-2).
+
+<img width="240" alt="1-1 Home" src="images/wireframe/screens/1-1-home.png"> <img width="240" alt="1-2 Home - Load failed" src="images/wireframe/screens/1-2-home-load-failed.png">
+
+#### 2. Matching
+* Searches for an AI opponent (RepBot) while a radar animation and the elapsed time are shown. A card asks the user to set up the phone while waiting.
+* When an opponent is found (about 3 seconds), Match Found (3-1) opens automatically.
+* Tapping **Cancel matching** stops the search and goes back to Home right away.
+* **Back** does not leave at once. It opens the Cancel Matching Dialog (2-3): **Continue** keeps searching, and **Cancel matching** goes back to Home.
+* **Handling of failure cases:** If the search fails, "Couldn't find an opponent" and **Try again** replace the radar (2-2).
+
+<img width="240" alt="2-1 Matching" src="images/wireframe/screens/2-1-matching.png"> <img width="240" alt="2-2 Matching - Search failed" src="images/wireframe/screens/2-2-matching-search-failed.png"> <img width="240" alt="2-3 Cancel Matching Dialog" src="images/wireframe/screens/2-3-cancel-matching-dialog.png">
+
+#### 3. Match Found
+* Shows the user and the opponent (with an "AI" tag), the exercise and length (Push-up · 60 s), and the match rules.
+* Tapping **Start pose setup** opens Pose Setup (4-1).
+* **Leave game** or **Back** opens the Leave Game Dialog (3-2). **Continue** closes the dialog, and **Leave game** cancels the match and goes back to Home. Pose Setup and Battle use the same dialog.
+
+<img width="240" alt="3-1 Match Found" src="images/wireframe/screens/3-1-match-found.png"> <img width="240" alt="3-2 Leave Game Dialog" src="images/wireframe/screens/3-2-leave-game-dialog.png">
+
+#### 4. Pose Setup
+* The camera preview fills the screen. The user puts the phone on the floor about 1 m in front of the head and gets into push-up position facing the camera.
+* The bottom panel tells the user what to fix: "No one detected. Step into the camera view.", "Move back a little.", "Move closer to the camera.", "Face the camera.", or which body parts are not visible (e.g., "Hands not visible.") (4-1).
+* When the head, shoulders, elbows, and hands stay in view for 1.5 seconds, the border turns thick (green in the app) and "Ready! Starting in 3..." counts down (4-2). Leaving the pose for 0.5 seconds cancels Ready and the countdown.
+* **Start** can be tapped only when the user is ready. Tapping it, or waiting until the countdown ends, starts the battle (5-1).
+* The top-right button switches between the front and back camera. This screen can also be used in landscape.
+* **←**, **Leave game**, or **Back** opens the Leave Game Dialog (3-2).
+* **Handling of failure cases:**
+  * If camera access is denied, "Camera access needed" explains that the video never leaves the phone, with **Open settings** and **Try again** (4-3). If access is permanently denied, only **Open settings** is shown.
+  * If the camera cannot start, or pose detection keeps failing for 3 seconds, an error message and **Retry** are shown (4-4).
+
+<img width="240" alt="4-1 Pose Setup - Guiding" src="images/wireframe/screens/4-1-pose-setup-guiding.png"> <img width="240" alt="4-2 Pose Setup - Ready" src="images/wireframe/screens/4-2-pose-setup-ready.png"> <img width="240" alt="4-3 Pose Setup - No camera access" src="images/wireframe/screens/4-3-pose-setup-no-camera-access.png"> <img width="240" alt="4-4 Pose Setup - Camera error" src="images/wireframe/screens/4-4-pose-setup-camera-error.png">
+
+#### 5. Battle
+* The user's camera is on top with the detected body points. The window at the top right shows the opponent as a pose-based avatar with a LIVE light.
+* The bottom panel shows both scores, the time left (60 seconds), the lead ("+2 Lead", "−1 Behind", or "Tied"), and each player's share of the reps.
+* A counted rep plays a sound and shows "+1 GOOD" (5-1). A rep that is not counted shows "Not counted" and what to fix: "Lower your chest more", "Straighten your arms fully", "Keep your shoulders level", or "Slow down a little" (5-2).
+* There is no pause button, and the screen stays on during the battle. **Back** opens the Leave Game Dialog (3-2), and leaving saves nothing.
+* When the timer reaches 0:00, Time Up (6-1) appears. If the Leave Game Dialog is open at that moment, it closes.
+* **Handling of failure cases:**
+  * If the camera or pose detection fails, the error and **Try again** are shown over the camera (5-3). Trying again restarts the battle from the beginning for both players. If camera access is turned off, **Open settings** is shown instead.
+  * When the app goes to the background, the battle and the opponent pause until the user comes back.
+
+<img width="240" alt="5-1 Battle - Rep counted" src="images/wireframe/screens/5-1-battle-rep-counted.png"> <img width="240" alt="5-2 Battle - Rep not counted" src="images/wireframe/screens/5-2-battle-rep-not-counted.png"> <img width="240" alt="5-3 Battle - Camera failed" src="images/wireframe/screens/5-3-battle-camera-failed.png">
+
+#### 6. Time Up
+* Shows "TIME UP", the final score, and the result ("You win!", "So close! You lost", or "Draw").
+* Tapping **See result** opens Result (7-1). **Back** goes to Home.
+
+<img width="240" alt="6-1 Time Up" src="images/wireframe/screens/6-1-time-up.png">
+
+#### 7. Result
+* Shows WIN, LOSE, or DRAW with the margin, both scores, and the user's counted reps, rejected reps, and accuracy (counted reps ÷ judged reps).
+* The battle is saved before this screen opens, so Home shows it as the recent match and updates the personal best.
+* Tapping **Home** or **Back** goes to Home. Tapping **Match again** starts a new search (2-1).
+
+<img width="240" alt="7-1 Result" src="images/wireframe/screens/7-1-result.png">
