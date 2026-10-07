@@ -15,7 +15,7 @@
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
 |Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
-|Rev.1.2|2026-10-07|Added user interface requirements: wireframe and screen specification|
+|Rev.1.2|2026-10-07|Added user interface requirements (wireframe and screen specification) and updated the round result requirement (5.3) to the battle flow|
 
 ## 2. Project Abstract
 
@@ -102,28 +102,28 @@ As a fitness beginner, I want the app to count only correctly performed push-ups
 
 ---
 
-### 5.3 Finishing a Round and Checking the Result
+### 5.3 Finishing a Battle and Checking the Result
 
 **User Story:**
 
-As a user doing a push-up round, I want the round to end after a fixed time and see a summary of my valid and rejected reps, so that I know how well I did and which mistakes I made most often.
+As a user in a 1v1 push-up battle, I want the battle to end after a fixed time and see who won and how many of my reps counted, so that I know how well I did against my opponent.
 
 **Acceptance Criteria:**
 
 1. **Time Up**
-   - Given a round is in progress with a 60-second timer
+   - Given a battle is in progress with a 60-second timer
    - When the timer reaches zero
-   - Then GymRats stops counting, turns off the camera, and shows the result screen titled "Time's up"
+   - Then GymRats stops counting, turns off the camera, saves the battle, and shows "TIME UP" with the final score and the result ("You win!", "So close! You lost", or "Draw")
 
-2. **Stopping Early**
-   - Given a round is in progress
-   - When the user taps "Stop"
-   - Then GymRats ends the round immediately and shows the result screen titled "Stopped"
+2. **Leaving Early**
+   - Given a battle is in progress
+   - When the user presses Back and taps "Leave game" in the "Leave the game?" dialog
+   - Then GymRats ends the battle and goes back to Home without saving it
 
 3. **Result Summary**
-   - Given the round has ended
-   - When the result screen is displayed
-   - Then GymRats shows the number of valid reps, the number of invalid reps, and how many times each rejection reason occurred (e.g., "Go lower × 2")
+   - Given "TIME UP" is shown
+   - When the user taps "See result"
+   - Then GymRats shows WIN, LOSE, or DRAW with the margin, both players' scores, and the user's counted reps, rejected reps, and accuracy
 
 ## 6. Non-Functional Requirements
 
