@@ -41,14 +41,13 @@ Today both sides of that path are still one phone: the user plus `BotOpponent`. 
 
 ### 2.2.1 Frontend
 
-The diagram covers the Flutter client on the `main` branch. It is laid out in the
-MVVM layers of 2.1: the screens the user moves through, the view models that hold
-their state, the services behind them, and the data models. The dashed arrows across
-the top row are the screen transitions from
-[Requirements and Specifications &#167;7](Requirements-and-Specifications#7-user-interface-requirements).
+The screen classes of the Flutter client, in the order the user meets them. The
+arrows are the transitions of
+[Requirements and Specifications &#167;7](Requirements-and-Specifications#7-user-interface-requirements):
+solid for moving forward, dashed for going back.
 
 <p align="center">
-<img width="2586" alt="Class Diagram (Frontend)" src="images/class-diagram/class-diagram.png" />
+<img width="1150" alt="Class Diagram (Frontend)" src="images/class-diagram/ui-flow.png" />
 </p>
 
 ### 2.2.2 Backend
