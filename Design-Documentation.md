@@ -87,23 +87,14 @@ Today both sides of that path are still one phone: the user plus `BotOpponent`. 
             | - goHome()           |
             | - matchAgain()       |
             +----------------------+
-
-* HomeScreen       : Tier, last match, and the battle button. A failed
-                     profile load stays on this screen.
-* MatchingScreen   : Opponent search. Cancel returns home. A failed search
-                     stays here and can be tried again.
-* VersusScreen     : The opponent just found. Leaving returns home and
-                     does not save a match.
-* MatchSetupScreen : SetupScreen for this match. Ready after the body stays
-                     in view, then Start or a 3 s countdown opens the battle.
-                     A denied camera or a camera error stays on this screen.
-* BattleScreen     : Both scores, the opponent avatar, and the reject reason.
-                     Time up is an overlay on this screen, then the result.
-                     Leaving returns home and does not save the match.
-                     A camera failure can restart the match from here.
-* ResultScreen     : Win, loss, or draw, both scores, and accuracy.
-                     Home, or another match.
 ```
+
+* `HomeScreen`: Tier, last match, and the battle button. A failed profile load stays on this screen.
+* `MatchingScreen`: Opponent search. Cancel returns home. A failed search stays here and can be tried again.
+* `VersusScreen`: The opponent just found. Leaving returns home and does not save a match.
+* `MatchSetupScreen`: SetupScreen for this match. Ready after the body stays in view, then Start or a 3 s countdown opens the battle. A denied camera or a camera error stays on this screen.
+* `BattleScreen`: Both scores, the opponent avatar, and the reject reason. Time up is an overlay on this screen, then the result. Leaving returns home and does not save the match. A camera failure can restart the match from here.
+* `ResultScreen`: Win, loss, or draw, both scores, and accuracy. Home, or another match.
 
 ---
 
