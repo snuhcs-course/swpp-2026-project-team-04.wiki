@@ -30,7 +30,7 @@ The running app is an on-device Android client. A match server is a later step, 
 * **Opponent, this version:** `BotOpponent` plays the other side on the same phone. `BattleScreen` shows that side as a mannequin, not as a camera image. `OpponentSource` is the seam a real opponent will plug into.
 * **Backend (Upcoming):** FastAPI with WebSocket relay and a database for accounts, match history, tiers, and form feedback. The socket carries rep events and an avatar, not video.
 
-![System architecture](system-architecture.jpg)
+![System architecture](system-architecture-v2.jpg)
 
 Today both sides of that path are still one phone: the user plus `BotOpponent`. The backend box is upcoming.
 
