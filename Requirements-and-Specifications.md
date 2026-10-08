@@ -16,6 +16,7 @@
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
 |Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
 |Rev.1.2|2026-10-07|Added user interface requirements (wireframe and screen specification) and updated the round result requirement (5.3) to the battle flow|
+|Rev.1.3|2026-10-08|Replaced the wireframe images to match the app's current look and Korean on-screen text|
 
 ## 2. Project Abstract
 
@@ -138,8 +139,8 @@ As a user in a 1v1 push-up battle, I want the battle to end after a fixed time a
 
 ### 7.1 Wireframe
 
-The wireframe is drawn with draw.io and follows the screens implemented on the `main` branch.
-Each screen has an ID (e.g., **4-2**) that is used in 7.2. On-screen text is written in English in this document.
+The wireframe follows the screens implemented on the `main` branch and shows the app's Korean on-screen text as it appears in the app.
+Each screen has an ID (e.g., **4-2**) that is used in 7.2, where button names are given in English.
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
