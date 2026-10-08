@@ -14,10 +14,6 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version|
-|Rev.1.1|2026-10-08|Architecture and implementation details matched to main|
-|Rev.1.2|2026-10-08|Architecture figure added; implementation details restored, with privacy and latency|
-|Rev.1.3|2026-10-08|UI flow matched to the wireframe; architecture figure labels Client and Backend|
-|Rev.1.4|2026-10-08|UI flow redrawn as a class diagram|
 
 # 2. System Design
 
