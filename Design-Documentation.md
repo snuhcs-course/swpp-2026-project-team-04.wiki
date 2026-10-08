@@ -101,7 +101,7 @@ Today both sides of that path are still one phone: the user plus `BotOpponent`. 
 - **On-Device Rep Judging**
   - `PoseEstimator` extracts body keypoints from camera frames.
   - `RepJudge` computes joint angles (e.g., elbow angle for push-ups) and counts a rep only when the full motion is completed with enough depth and extension. Otherwise it reports the reason, such as insufficient depth or incomplete extension.
-  - Camera video never leaves the device. Only rep events and keypoints are sent to the server.
+  - Camera video never leaves the device.
 
 - **Privacy**
   - Camera frames stay on the phone and are never sent. The other player is drawn as an avatar, not from a video.
@@ -114,7 +114,7 @@ Today both sides of that path are still one phone: the user plus `BotOpponent`. 
 - **External Libraries**
   - **Google ML Kit Pose Detection**: On-device body keypoint detection.
   - **camera**: Camera preview and frame stream for pose estimation.
-  - **web_socket_channel**: Real-time rep and avatar updates during a match.
+  - **web_socket_channel** (Upcoming): Real-time rep and avatar updates during a match.
 
 - **Future Database (Optional)**
   - `User(id, username, email, password, tier, tierPoints)`
