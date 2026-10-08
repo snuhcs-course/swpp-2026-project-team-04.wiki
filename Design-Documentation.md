@@ -6,6 +6,8 @@
 * [2. System Design](#2-system-design)
 > * [2.1 System Architecture](#21-system-architecture)
 > * [2.2 Class Diagrams](#22-class-diagrams)
+>> * [2.2.1 Frontend](#221-frontend)
+>> * [2.2.2 Backend](#222-backend) (Upcoming)
 > * [2.3 Implementation Details](#23-implementation-details)
 > * [2.4 Design Patterns](#24-design-patterns) (Upcoming)
 
@@ -14,6 +16,7 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-09-28|Initial version|
+|Rev.1.1|2026-10-09|Replaced the class diagram with a UML diagram of the Flutter client|
 
 # 2. System Design
 
@@ -36,67 +39,21 @@ Today both sides of that path are still one phone: the user plus `BotOpponent`. 
 
 ## 2.2 Class Diagrams
 
-### UI Flow & Classes
+### 2.2.1 Frontend
 
-```
-            +----------------------+
-            |      HomeScreen      |
-            +----------------------+
-            | - showTier()         |
-            | - startBattle()      |
-            +----------------------+
-                      |
-                      v
-            +----------------------+
-            |    MatchingScreen    |
-            +----------------------+
-            | - search()           |
-            | - cancel()           |
-            +----------------------+
-                      |
-                      v
-            +----------------------+
-            |     VersusScreen     |
-            +----------------------+
-            | - startSetup()       |
-            | - leaveGame()        |
-            +----------------------+
-                      |
-                      v
-            +----------------------+
-            |   MatchSetupScreen   |
-            +----------------------+
-            | - guidePlacement()   |
-            | - becomeReady()      |
-            +----------------------+
-                      |
-                      v
-            +----------------------+
-            |     BattleScreen     |
-            +----------------------+
-            | - countRep()         |
-            | - rejectRep()        |
-            | - timeUp()           |
-            +----------------------+
-                      |
-                      v
-            +----------------------+
-            |     ResultScreen     |
-            +----------------------+
-            | - showOutcome()      |
-            | - goHome()           |
-            | - matchAgain()       |
-            +----------------------+
-```
+The diagram covers the Flutter client on the `main` branch. It is laid out in the
+MVVM layers of 2.1: the screens the user moves through, the view models that hold
+their state, the services behind them, and the data models. The dashed arrows across
+the top row are the screen transitions from
+[Requirements and Specifications &#167;7](Requirements-and-Specifications#7-user-interface-requirements).
 
-* `HomeScreen`: Tier, last match, and the battle button. A failed profile load stays on this screen.
-* `MatchingScreen`: Opponent search. Cancel returns home. A failed search stays here and can be tried again.
-* `VersusScreen`: The opponent just found. Leaving returns home and does not save a match.
-* `MatchSetupScreen`: SetupScreen for this match. Ready after the body stays in view, then Start or a 3 s countdown opens the battle. A denied camera or a camera error stays on this screen.
-* `BattleScreen`: Both scores, the opponent avatar, and the reject reason. Time up is an overlay on this screen, then the result. Leaving returns home and does not save the match. A camera failure can restart the match from here.
-* `ResultScreen`: Win, loss, or draw, both scores, and accuracy. Home, or another match.
+<p align="center">
+<img width="2586" alt="Class Diagram (Frontend)" src="images/class-diagram/class-diagram.png" />
+</p>
 
----
+### 2.2.2 Backend
+
+(Upcoming)
 
 ## 2.3 Implementation Details
 
