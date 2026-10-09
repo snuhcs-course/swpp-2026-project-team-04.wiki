@@ -37,8 +37,8 @@ Competitive Landscape의 경우는 운동을 피드백해주는 방식으로 두
 
 **회의 시간:** 23:00 ~ 25:30
 
-제출할 파일들 마무리하고, 데모 영상 찍어서 올려두기
-데모 영상 찍어서 각 branch로 올려두기
-iter2 미리 작성해두기
-디자인 docs 수정 완료
-requirements docs 수정 완료
+* 제출할파일들 마무리하고, 데모 영상 찍어서 올려두기
+* 데모 영상 찍어서 각 branch로 올려두기
+* iter2 미리 작성해두기
+* 디자인 docs 수정 완료
+* requirements docs 수정 완료
