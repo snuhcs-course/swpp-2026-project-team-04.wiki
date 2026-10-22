@@ -18,6 +18,7 @@
 |Version|Date|Description|
 |-------|----|-----------|
 |Rev.1.0|2026-10-22|Initial version: test responsibility and schedule; unit and integration test plan and the first results (Iteration 2)|
+|Rev.1.1|2026-10-23|Added the PR #10 results (phone tilt fix) to 4.2|
 
 # 2. Overview
 
@@ -169,6 +170,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 | #7 | `feat/round_30s` | `3103a30` | did not finish (analyzer crash on that machine) | 506 passed | not re-run (server unchanged) |
 | #8 | `feat/online-battle` | – | passed | 571 passed, 1 skipped | – |
 | #9 | `feat/history_feedback` | `706694f` | no issues | 663 passed, 1 skipped | 74 passed; 76 passed after merging `main` |
+| #10 | `fix/phone-tilt-during-round` | `e7b0ab0` | not run on the author's machine; no issues on the PM's re-run (10/23) | 128 passed in the 5 related test files; 675 passed, 1 skipped on the PM's re-run (10/23) | not re-run (server unchanged) |
 
 **Evidence**
 

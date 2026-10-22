@@ -31,6 +31,7 @@
 |Rev.1.1|2026-10-09|Replaced the class diagram with a UML diagram of the Flutter client|
 |Rev.1.2|2026-10-10|Added 2.5 UI Design System: colors, fonts, text sizes, spacing, corner radius, components, and the pose setup screen changes|
 |Rev.2.0|2026-10-22|Iteration 2: new system architecture (phones, Dart battle server, Django REST API and SQLite on AWS Lightsail) with architectural decisions and external libraries; three class diagrams (client battle, client accounts and history, backend); rewrote 2.3 for the online battle protocol, rep judging, setup and phone placement, form feedback, REST API, database, avatars, security and ownership; listed the design patterns in use (2.4); marked what of 2.5 is in the code and what is still planned|
+|Rev.2.1|2026-10-23|Setup and battle share one phone tilt monitor (PR #10), so a lean during the round is rejected (2.2.1, 2.3.3)|
 
 # 2. System Design
 
@@ -96,7 +97,7 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" />
 </p>
 
-* During a battle, `RepCounterViewModel` owns the camera, ML Kit (`PoseEstimator`), `RepJudge` and `PhoneTiltMonitor`, and both battle modes reuse it. The setup screen's `SetupViewModel` has its own camera, estimator and tilt monitor.
+* During a battle, `RepCounterViewModel` owns the camera, ML Kit (`PoseEstimator`) and `RepJudge`, and both battle modes reuse it. The setup screen's `SetupViewModel` has its own camera and estimator. Both use one shared `PhoneTiltMonitor` (`PhoneTiltMonitor.platform()`), because Android delivers the gravity stream to only one listener.
 * AI battle: `BattleScreen` creates `BattleViewModel`, which gets the other side's reps from `OpponentSource` (`BotOpponent`).
 * Online battle: `OnlineBattleScreen` drives `RepCounterViewModel` and `OnlineBattleSession` directly, because the server owns the clock and the score.
 * Changes to the judging rules stay inside `RepJudge` (and `SetupChecker` for setup). Screens only read `RepEvent` and `RejectReason`.
@@ -212,7 +213,7 @@ A fast descent is not a reason to reject a rep; it appears in the form feedback 
 
 All checks passing for 1.5 s makes the player ready; failing for 0.5 s clears it. In the AI battle the round starts by itself 3 s after ready (or on Start). In the online battle the phone sends `match.ready` by itself after 3 s, and the server starts the battle when both players are ready.
 
-During the battle `PhoneTiltMonitor.lock()` stores the angle at the start. A lean of 10° or more from that angle, or a gyroscope reading of 1.2 rad/s or more, held for 0.4 s, flags the phone as moved, and a valid rep that closes while it is flagged becomes `phoneMoved`. The angle comes from the gravity sensor and the shaking from the gyroscope, because a gyroscope alone only reports how fast the phone turns. Both sensors are read in `MainActivity.kt` and sent over the `gymrats/gravity` event channel.
+When the round starts, `PhoneTiltMonitor.lock()` stores the angle; reopening the camera during the round keeps that lock. A lean of 10° or more from that angle, or a gyroscope reading of 1.2 rad/s or more, held for 0.4 s, flags the phone as moved, and a valid rep that closes while it is flagged becomes `phoneMoved`. The angle comes from the gravity sensor and the shaking from the gyroscope, because a gyroscope alone only reports how fast the phone turns. Both sensors are read in `MainActivity.kt` and sent over the `gymrats/gravity` event channel.
 
 ### 2.3.4 Battle against the AI
 
