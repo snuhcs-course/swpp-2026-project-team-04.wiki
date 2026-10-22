@@ -1,8 +1,9 @@
 # AI Collaboration Report: Iteration 2 (2026-10-09 ~ 2026-10-23)
 
-Written by: Woohyun Song (PM) | Contributors: Jinyoung Park, Hyunwoo Song, Sangwoo Hahn, Woohyun Song
-Tools used: Claude Code (Opus 5.5), Cursor coding agent, Codex, Claude app and Claude Design (PM)
-Full input prompts: [Prompt Log](AI-Collaboration-Report-–-Iteration-2-–-Prompt-Log)
+- **Written by:** Woohyun Song (PM)
+- **Contributors:** Jinyoung Park, Hyunwoo Song, Sangwoo Hahn, Woohyun Song
+- **Tools used:** Claude Code (Opus 5.5), Cursor coding agent, Codex, Claude app and Claude Design (PM)
+- **Full input prompts:** [Prompt Log](AI-Collaboration-Report-–-Iteration-2-–-Prompt-Log)
 
 ## 1. Where AI Was Used
 - **Accounts, match history, saved feedback** (Jinyoung, Claude Code): Django API (`server/accounts/`, `server/matches/`), sign-up, login and history in the app; `ef56e43`, `30874e2`, `982afcc` (PR #6) and `98e3c3b`, `706694f` (PR #9).

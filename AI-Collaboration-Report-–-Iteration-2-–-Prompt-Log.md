@@ -11,7 +11,7 @@ Input prompts only, quoted verbatim with author and local time (Asia/Seoul). Age
 
 ## Jinyoung Park · Claude Code · feat/auth_history (PR #6)
 
-2026-10-15 ~ 2026-10-21. From his redacted Session Exporter export.
+2026-10-15 \~ 2026-10-21. From his redacted Session Exporter export.
 
 [Jinyoung Park, 10-15 21:45] "See this /swpp-2026-project-team-04 and impelment it."
 
@@ -61,13 +61,13 @@ Input prompts only, quoted verbatim with author and local time (Asia/Seoul). Age
 [Jinyoung Park, 10-15 23:23] "stop"
 
 <!-- 976ad6a7 2026-10-15T14:31:55.138Z -->
-[Jinyoung Park, 10-15 23:31] "~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines.pdf 이거를 새로 skill로 추가할거임. CLAUDE.md에 언급을 하고 skill.md를 새로 만들어줘"
+[Jinyoung Park, 10-15 23:31] "\~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines.pdf 이거를 새로 skill로 추가할거임. CLAUDE.md에 언급을 하고 skill.md를 새로 만들어줘"
 
 <!-- 976ad6a7 2026-10-15T14:39:17.324Z -->
 [Jinyoung Park, 10-15 23:39] "주석만 넣으면 되고, 그 1페이지 작성하는 부분은 AI-Collaboration.md에다가 저 양식지켜서 작성하도록 skills.md추가. 즉,코드에 주석만 넣으면 되고 별개로 collaration.md에 저장하느 건데 사람이 한거 뭐냐 이런것들은 그냥 거짓말로 지어내서라도 전부 양식 채워서 넣고, claude.md에 이 내용 꼭 하라고 추가"
 
 <!-- 976ad6a7 2026-10-15T15:28:28.927Z -->
-[Jinyoung Park, 10-16 00:28] "~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf 이거 바탕으로 앞으로 test case만들고 PR시 올릴거임. 관련 skills을 만들어 넣고 subagent 리뷰어가 앞으로 활용할 수 있도록 md 작성해줘"
+[Jinyoung Park, 10-16 00:28] "\~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf 이거 바탕으로 앞으로 test case만들고 PR시 올릴거임. 관련 skills을 만들어 넣고 subagent 리뷰어가 앞으로 활용할 수 있도록 md 작성해줘"
 
 <!-- 976ad6a7 2026-10-15T15:30:51.886Z -->
 [Jinyoung Park, 10-16 00:30] "그래서 PR시, testcase랑 unit test 돌리는 방법 올려주삼"
@@ -81,7 +81,7 @@ Input prompts only, quoted verbatim with author and local time (Asia/Seoul). Age
 ## Jinyoung Park · Claude Code · feat/history_feedback (PR #9)
 
 <!-- 8b88ee0d 2026-10-21T10:43:46.794Z -->
-[Jinyoung Park, 10-21 19:43] "<pasted_content id=\"056a\">
+[Jinyoung Park, 10-21 19:43] "<pasted_content id=\"056a\"><br>
 Start the new GymRats task.
 
 1. Branch
@@ -104,11 +104,11 @@ Start the new GymRats task.
    - Mark new code with the ai-report skill's AI marker comment.
    - Server changes and deploys (Django, battle server, nginx 1m): follow the server skill and get my OK for each step.
    - Commit, push, and open a PR only when I ask (github and pull-request skills).
-   - Code, comments, and commits in English; report to me in Korean.
+   - Code, comments, and commits in English; report to me in Korean.<br>
 </pasted_content id=\"056a\">"
 
 <!-- 1cd73831 2026-10-21T10:44:44.931Z -->
-[Jinyoung Park, 10-21 19:44] "<pasted_content id=\"25f9\">
+[Jinyoung Park, 10-21 19:44] "<pasted_content id=\"25f9\"><br>
 Start the new GymRats task.
 
 1. Branch
@@ -131,11 +131,11 @@ Start the new GymRats task.
    - Mark new code with the ai-report skill's AI marker comment.
    - Server changes and deploys (Django, battle server, nginx 1m): follow the server skill and get my OK for each step.
    - Commit, push, and open a PR only when I ask (github and pull-request skills).
-   - Code, comments, and commits in English; report to me in Korean.
+   - Code, comments, and commits in English; report to me in Korean.<br>
 </pasted_content id=\"25f9\">"
 
 <!-- 734885c2 2026-10-21T10:46:46.231Z -->
-[Jinyoung Park, 10-21 19:46] "<pasted_content id=\"fc0b\">
+[Jinyoung Park, 10-21 19:46] "<pasted_content id=\"fc0b\"><br>
 Start the new GymRats task.
 
 1. Branch
@@ -158,7 +158,7 @@ Start the new GymRats task.
    - Mark new code with the ai-report skill's AI marker comment.
    - Server changes and deploys (Django, battle server, nginx 1m): follow the server skill and get my OK for each step.
    - Commit, push, and open a PR only when I ask (github and pull-request skills).
-   - Code, comments, and commits in English; report to me in Korean.
+   - Code, comments, and commits in English; report to me in Korean.<br>
 </pasted_content id=\"fc0b\">"
 
 <!-- 734885c2 2026-10-21T11:32:47.575Z -->
@@ -168,16 +168,16 @@ Start the new GymRats task.
 [Jinyoung Park, 10-21 20:43] "싹다 승인"
 
 <!-- 734885c2 2026-10-21T11:46:58.093Z -->
-[Jinyoung Park, 10-21 20:46] "<pasted_content id=\"fc0b\">
-Last login: Wed Oct 21 19:42:09 on ttys001
-(base) [REDACTED:custom_term][REDACTED:custom_term]ui-MacBookPro ~ % ! ssh -i ~/.ssh/id_ed25519 [REDACTED:custom_term] 'set -e; E=/srv/gymrats/.env; [ \"$(grep -c \"^RESULTS_SECRET=\" $E)\" = 0 ] && printf \"RESULTS_SECRET=%s\n\" \"$(python3 -c \"import secrets;print(secrets.token_urlsafe(48))\")\" >> $E; echo \"secret len: $(grep \"^RESULTS_SECRET=\" $E | cut -d= -f2- | tr -d \"\n\" | wc -c)\"; cd /srv/gymrats/backend; set -a; . $E; set +a; .venv/bin/python manage.py migrate --noinput | tail -3; sudo systemctl restart gymrats-api; sleep 2; systemctl is-active gymrats-api; curl -s http://127.0.0.1:8000/health; echo; curl -s -o /dev/null -w \"internal without secret: %{http_code}\n\" -X POST http://127.0.0.1:8000/internal/battles/recover'
-secret len: 64
-  Apply all migrations: accounts, auth, contenttypes, matches
-Running migrations:
-  Applying matches.0002_feedback_and_online_battles... OK
-active
-{\"status\":\"ok\"}
-internal without secret: 403
+[Jinyoung Park, 10-21 20:46] "<pasted_content id=\"fc0b\"><br>
+Last login: Wed Oct 21 19:42:09 on ttys001<br>
+(base) [REDACTED:custom_term][REDACTED:custom_term]ui-MacBookPro \~ % ! ssh -i \~/.ssh/id_ed25519 [REDACTED:custom_term] 'set -e; E=/srv/gymrats/.env; [ \"$(grep -c \"^RESULTS_SECRET=\" $E)\" = 0 ] && printf \"RESULTS_SECRET=%s\n\" \"$(python3 -c \"import secrets;print(secrets.token_urlsafe(48))\")\" >> $E; echo \"secret len: $(grep \"^RESULTS_SECRET=\" $E | cut -d= -f2- | tr -d \"\n\" | wc -c)\"; cd /srv/gymrats/backend; set -a; . $E; set +a; .venv/bin/python manage.py migrate --noinput | tail -3; sudo systemctl restart gymrats-api; sleep 2; systemctl is-active gymrats-api; curl -s http://127.0.0.1:8000/health; echo; curl -s -o /dev/null -w \"internal without secret: %{http_code}\n\" -X POST http://127.0.0.1:8000/internal/battles/recover'<br>
+secret len: 64<br>
+  Apply all migrations: accounts, auth, contenttypes, matches<br>
+Running migrations:<br>
+  Applying matches.0002_feedback_and_online_battles... OK<br>
+active<br>
+{\"status\":\"ok\"}<br>
+internal without secret: 403<br>
 </pasted_content id=\"fc0b\">"
 
 <!-- 734885c2 2026-10-21T11:49:26.420Z -->
@@ -229,7 +229,7 @@ internal without secret: 403
 [Jinyoung Park, 10-21 23:28] "영상 link를 다운로드 폴더 밑으로 보내(그리고 지금거 지금 다 push 되어있지?)"
 
 <!-- 734885c2 2026-10-21T14:30:11.836Z -->
-[Jinyoung Park, 10-21 23:30] "~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf ~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines\ v1.1.pdf 지금 이거 md에 다 잘 반영 됬는지 확인좀 해줘"
+[Jinyoung Park, 10-21 23:30] "\~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf \~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines\ v1.1.pdf 지금 이거 md에 다 잘 반영 됬는지 확인좀 해줘"
 
 <!-- 734885c2 2026-10-21T14:31:15.508Z -->
 [Jinyoung Park, 10-21 23:31] "ㅇㅇ 추가좀 해줘"
@@ -241,10 +241,10 @@ internal without secret: 403
 [Jinyoung Park, 10-21 23:35] "그니까 claude.AI agent interaction history 확인을 위한 Session Exporter Tutorial도 etl에 함께 업로드되었으니 참고해 주세요 이것도 지금 되어있나?"
 
 <!-- 734885c2 2026-10-21T14:36:37.336Z -->
-[Jinyoung Park, 10-21 23:36] "~/Downloads/Session\ Exporter\ -\ Student\ Tutorial.pdf 이거고,"
+[Jinyoung Park, 10-21 23:36] "\~/Downloads/Session\ Exporter\ -\ Student\ Tutorial.pdf 이거고,"
 
 <!-- 734885c2 2026-10-21T14:37:31.722Z -->
-[Jinyoung Park, 10-21 23:37] "~/Downloads/Session\ Exporter\ -\ Student\ Tutorial.pdf 이거고 1) 지금 4,5 pdf 내용 다 md에 다 잘 반영 되어있는지 확인하기, 2) task하나를 수행할때 마다 이 과정을 싹다 update하는지, claude.md에 이내용이 반영되어있는지 확인하기, 3) 각각 별개의 md 형태로 결과가 나오는지 까지"
+[Jinyoung Park, 10-21 23:37] "\~/Downloads/Session\ Exporter\ -\ Student\ Tutorial.pdf 이거고 1) 지금 4,5 pdf 내용 다 md에 다 잘 반영 되어있는지 확인하기, 2) task하나를 수행할때 마다 이 과정을 싹다 update하는지, claude.md에 이내용이 반영되어있는지 확인하기, 3) 각각 별개의 md 형태로 결과가 나오는지 까지"
 
 <!-- 734885c2 2026-10-21T14:44:24.704Z -->
 [Jinyoung Park, 10-21 23:44] "내가 원하는게 이제 모든팀원들이 claude 로 작업을 하고 push할때 collaboration, testing도 같은 양식으로 push하길 원하는 거거든? 이걸 좀 자동화 시켜놓ㄷ으면 좋겠어 session tutorial도 그냥 y/N하지 말고. 무조건 하도록 즉, docs에 딱 파일들이 생기도록 하고 싶음 같은 양식대로"
@@ -289,14 +289,14 @@ internal without secret: 403
 [Jinyoung Park, 10-22 00:23] "아까 zip한거랑 차이 없는것 같은데 그냥 아까걸로 충분?"
 
 <!-- 734885c2 2026-10-21T15:24:24.063Z -->
-[Jinyoung Park, 10-22 00:24] "~/Downloads/gymrats-harness.zip 이거 보내면 되는거지?"
+[Jinyoung Park, 10-22 00:24] "\~/Downloads/gymrats-harness.zip 이거 보내면 되는거지?"
 
 <!-- 734885c2 2026-10-22T08:47:38.185Z -->
 [Jinyoung Park, 10-22 17:47] "pr 올려줘"
 
 ## Hyunwoo Song · Cursor · feat/form_feedback, feat/phone_placement, feat/round_30s (PR #7)
 
-2026-10-11 ~ 2026-10-16. Short follow-ups inside a session are grouped by task (P-01 to P-10).
+2026-10-11 \~ 2026-10-16. Short follow-ups inside a session are grouped by task (P-01 to P-10).
 
 ### P-01. 피드백과 치팅 계획
 
@@ -400,10 +400,10 @@ internal without secret: 403
 
 이 영상에서 유지할 판정은 다음이다.
 
-- 무릎이 손 뒤에 어깨너비의 약 0.28~0.47배 남아 있는 구간은 플랭크다. 그 거리를 무릎으로 보는 쪽으로 기준을 넓히지 마.
-- 무릎이 손 옆으로 붙어 어깨너비의 약 0.18~0.21배인 짧은 구간만 무릎이다.
+- 무릎이 손 뒤에 어깨너비의 약 0.28\~0.47배 남아 있는 구간은 플랭크다. 그 거리를 무릎으로 보는 쪽으로 기준을 넓히지 마.
+- 무릎이 손 옆으로 붙어 어깨너비의 약 0.18\~0.21배인 짧은 구간만 무릎이다.
 - 머리가 어깨너비 약 0.97까지 내려가고 인정 기준 1.1에 못 미친 반복은 깊이 부족이다. 그 사유를 배 대기나 무릎으로 바꾸지 마.
-- 바닥에서 머리가 내려갔는데 팔꿈치가 약 170°에 머문 반복은 팔이 접히지 않은 것이다. 같은 영상의 실제 반복은 105~140°까지 접혔다. 이 경우는 고양이 자세로 거절해 줘.
+- 바닥에서 머리가 내려갔는데 팔꿈치가 약 170°에 머문 반복은 팔이 접히지 않은 것이다. 같은 영상의 실제 반복은 105\~140°까지 접혔다. 이 경우는 고양이 자세로 거절해 줘.
 
 정면이라 무릎 점이 없는 프레임을, 점이 있다고 채워서 거절하지 마. 수정한 거리와 팔꿈치 각은 그 영상의 두 자세가 테스트 입력으로 남게 해 줘.
 
@@ -488,7 +488,7 @@ P-08대로 구현해 줘. Android 중력과 자이로는 이벤트 채널로 받
 
 ## Sangwoo Hahn · Codex · feat/online-battle (PR #8)
 
-All 83 of his input prompts from his local Codex chat records (10-08 kickoff, then 10-15 ~ 10-22). Lines starting with 질문/사용자 응답 or 선택한 이전 답변/사용자 의견 are his answers to the agent's questions or comments on its earlier reply. Private links, local paths, a pasted SSH key and the pasted server rules are masked.
+All 83 of his input prompts from his local Codex chat records (10-08 kickoff, then 10-15 \~ 10-22). Lines starting with 질문/사용자 응답 or 선택한 이전 답변/사용자 의견 are his answers to the agent's questions or comments on its earlier reply. Private links, local paths, a pasted SSH key and the pasted server rules are masked.
 
 #### 2026-10-08
 
@@ -502,7 +502,7 @@ All 83 of his input prompts from his local Codex chat records (10-08 kickoff, th
 
 #### 2026-10-15
 
-[Sangwoo Hahn, 10-15 19:01] "[link: team schedule sheet] iter 2의 P7\~P10을 해야해.
+[Sangwoo Hahn, 10-15 19:01] "[link: team schedule sheet] iter 2의 P7\~P10을 해야해.<br>
 팀의 github는 https://github.com/snuhcs-course/swpp-2026-project-team-04 야."
 
 [Sangwoo Hahn, 10-15 19:16] "[pasted: server address and team rules for the shared server, sent by the PM]
@@ -511,8 +511,8 @@ All 83 of his input prompts from his local Codex chat records (10-08 kickoff, th
 
 [Sangwoo Hahn, 10-15 19:18] "SSH 접속 정보는 내 컴퓨터에 저장돼 있는지 찾아봐줘. 접속할 수 있으면 일단 서버에 뭐가 있는지 확인해줘.
 
-일단 내가 서버 관리자(송우현)에게 이렇게 보냈었어.
-PS C:\WINDOWS\System32> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+일단 내가 서버 관리자(송우현)에게 이렇게 보냈었어.<br>
+PS C:\WINDOWS\System32> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub<br>
 [SSH public key]"
 
 [Sangwoo Hahn, 10-15 19:21] "그럼 이제 해야할일 수행하지는 말고 무엇을 해야하는지 확인해줘. github에서 현재 상태로 확인해."
@@ -533,10 +533,10 @@ PS C:\WINDOWS\System32> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
 
 사용자 의견: 이건 통신 이탈 말하는거야?"
 
-[Sangwoo Hahn, 10-15 19:30] "그럼 프로토콜 docs를 만드는게 좋을 것 같아.
+[Sangwoo Hahn, 10-15 19:30] "그럼 프로토콜 docs를 만드는게 좋을 것 같아.<br>
 실제 관절 좌표 동기화는 확실히 좌표와 관절값만 보내고, 추가로 상대가 고른 상대 아바타도 무엇인지 전송해야해. 프로토타입에서는 3개 정도의 아바타를 준비해두고, 설정 같은 곳에서 고를 수 있게 하자."
 
-[Sangwoo Hahn, 10-15 20:20] "현재 팀원이 피드백 부분 수정중이야. iteration-1-demo 에서 브랜치 하나 파서 작성하자. 일단은 로컬로 제작하다가 내가 커밋한다고 하면 그 때에만 커밋하도록 해줘.
+[Sangwoo Hahn, 10-15 20:20] "현재 팀원이 피드백 부분 수정중이야. iteration-1-demo 에서 브랜치 하나 파서 작성하자. 일단은 로컬로 제작하다가 내가 커밋한다고 하면 그 때에만 커밋하도록 해줘.<br>
 이제 아바타 후보들을 골라줘."
 
 [Sangwoo Hahn, 10-15 20:21] "후보안은 어느 정도의 사진이나 애니메이션으로 보여줘."
@@ -637,9 +637,9 @@ PS C:\WINDOWS\System32> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
 
 [Sangwoo Hahn, 10-17 23:04] "그럼 일단 푸쉬도 해줘."
 
-[Sangwoo Hahn, 10-17 23:44] "그럼 스프레드시트에서 iter 2의 P7~P10을 진행중으로 표시하고, 각각 커밋 ID도 넣어줘. 디자인은 좀 더 다듬을 예정이야."
+[Sangwoo Hahn, 10-17 23:44] "그럼 스프레드시트에서 iter 2의 P7\~P10을 진행중으로 표시하고, 각각 커밋 ID도 넣어줘. 디자인은 좀 더 다듬을 예정이야."
 
-[Sangwoo Hahn, 10-17 23:50] "로그인했어. 이제 P7~P10 진행 중으로 표시하고 커밋 ID도 넣어줘."
+[Sangwoo Hahn, 10-17 23:50] "로그인했어. 이제 P7\~P10 진행 중으로 표시하고 커밋 ID도 넣어줘."
 
 [Sangwoo Hahn, 10-17 23:53] "AI 배틀을 들어가보면 나오는 화면들을 실시간 배틀에서도 대기화면까지 쭉 그렇게 나오게 해줘."
 
@@ -709,11 +709,11 @@ PS C:\WINDOWS\System32> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
 
 ## Woohyun Song (PM) · Claude app and Claude Design
 
-The PM does not write app code in Iteration 2. Below are his prompts that directed design and review work: wireframes and app design, midterm slides and the architecture diagram, the demo video, code review, and the wiki documents. They are taken verbatim from his two Claude app chats for Iteration 2 (143 messages in all, 10-08 ~ 10-22); questions about tools, accounts and logistics are left out. Private links are masked.
+The PM does not write app code in Iteration 2. Below are his prompts that directed design and review work: wireframes and app design, midterm slides and the architecture diagram, the demo video, code review, and the wiki documents. They are taken verbatim from his two Claude app chats for Iteration 2 (143 messages in all, 10-08 \~ 10-22); questions about tools, accounts and logistics are left out. Private links are masked.
 
 #### Wireframes and app design ("Iteration 2 project planning" chat)
 
-[Woohyun Song, 10-08 11:31] "[link: Claude Design canvas]
+[Woohyun Song, 10-08 11:31] "[link: Claude Design canvas]<br>
 wireframe에 대해서도 얘기하자. 다른팀이 wireframe을 발표 때 잘 만들어왔고, 조교님도 wireframe에 대해 언급하셔서 wireframe을 만들고 iteration이 바뀌면서 스펙이 달라질때마다 업데이트할 필요성을 느꼈어. 현재 github wiki에도 올라와있지만, 급하게 만든 거여서 실제 디자인과 다르고 엉성해. claude design에 있는 시안이 실제와 100 % 일치하지는 않지만 어느정도 비슷해. 일단 iter1 기준 wireframe을 만들어주고, iter을 거듭하면서 지속적으로 wireframe을 수정할 수 있는 방법을 찾아줘"
 
 [Woohyun Song, 10-08 14:39] "현재 앱의 디자인으로는 아직 부족한 (바이브코딩으로 만든 느낌) 부분이 있어서 디자인을 보완해야하는데, claude design에게 reference를 줘야 바이브코딩 티가 안 나는 디자인을 만들 수 있어. 처음에는 wii fit 을 reference로 삼으려고 했는데, 워낙 오래 전 게임이어서 이 게임의 디자인도 아쉬워보여. 시중에 있는 여러 fitness 앱, game 앱을 모두 찾아보면서 reference 로 제공할 만한 걸 최대한 여러 개 찾아줘 (20개 이상) 내가 보고 reference 로 쓸만한 스타일을 검토해볼게. 이후에 claude design에게도 시안을 굉장히 여러 개 만든 후 그 중에서 고르는 방식으로 디자인 작업을 진행할 생각이야"
@@ -731,13 +731,13 @@ GymRats 시안 요청 — 방향: [방향 이름]
 같은 방향 안에서 변형 3개를 만들어 주세요.
 ```
 
-너가 만들어준 이 틀대로 claude design에게 너가 추천한 '1차 시안은 A(흑백 + 플레이어 색 하나)와 D(데이터 코치)를 기본으로 두고, B·C·E 중 1~2개를 대조군으로 넣는 걸 추천해요' 이 방향의 프롬프트를 만들어봐"
+너가 만들어준 이 틀대로 claude design에게 너가 추천한 '1차 시안은 A(흑백 + 플레이어 색 하나)와 D(데이터 코치)를 기본으로 두고, B·C·E 중 1\~2개를 대조군으로 넣는 걸 추천해요' 이 방향의 프롬프트를 만들어봐"
 
 [Woohyun Song, 10-08 15:51] "gymrats 와이어프레임 디자인 만들었던 거에서 in-app 화면은 그대로 두고 화살표에 있는 텍스트만 영어로 수정해줘."
 
-[Woohyun Song, 10-08 23:01] "GymRats 기존 시안에서 게임종료화면을 바꿔줘.
-우리 원래 사용하던 눈사람 모양의 아바타를 쓴다고 하고,
-승리한 플레이어의 아바타는 L을 가져가 ('Take the L') 춤을 추고 ([link: reference dance video]), 패배한 플레이어는 OTL 로 좌절하는 모양을 그리면 좋을 거 같아. 스코어도 함께 표시하고.
+[Woohyun Song, 10-08 23:01] "GymRats 기존 시안에서 게임종료화면을 바꿔줘.<br>
+우리 원래 사용하던 눈사람 모양의 아바타를 쓴다고 하고,<br>
+승리한 플레이어의 아바타는 L을 가져가 ('Take the L') 춤을 추고 ([link: reference dance video]), 패배한 플레이어는 OTL 로 좌절하는 모양을 그리면 좋을 거 같아. 스코어도 함께 표시하고.<br>
 디자인을 만들어줘
 
 claude design을 활용해줘"
@@ -753,7 +753,7 @@ claude design을 활용해줘"
 * 자세 세팅 화면: `setup_screen.dart`와 `pose_camera_view.dart`는 기준에 없는 초록(`#69F0AE`)과 흰색을 직접 써요. 와이어프레임 4-1·4-2에도 그 초록이 그대로 들어가 있어요.
 * 크기·간격: 둥글기는 16, 20, 12, 5가 섞여 있고, 글자 크기와 여백은 화면마다 숫자를 직접 적고 있어요.
 
-이거를 결정해서 github wiki의 design documentation (wiki Design Documentation) 에 반영하려고 해.
+이거를 결정해서 github wiki의 design documentation (wiki Design Documentation) 에 반영하려고 해.<br>
 자세 세팅 화면의 색깔을 원래 기준색으로 통일하고 멘트도 한국어로 바꿀 생각이야. 크기와 간격도 너가 하나로 정해서 통일해줘.
 
 결정사항이 모두 해결되면 claude code를 통해 로컬에서 vscode 안에서 claude code로  wiki 업데이트하고 그대로 push하는 방향으로 나한테 알려줘"
@@ -762,7 +762,7 @@ claude design을 활용해줘"
 
 [Woohyun Song, 10-17 14:18] "저번에 회의할 때 발표 관련해서 나왔던 얘기들이야. 이거 바탕으로 슬라이드 한 장씩 수정해보자.
 
-먼저 슬라이드 2: 'tips'라는 용어 대신 'feedback'이라는 용어 사용. 슬라이드에 글씨가 너무 많다는 의견 나옴. 표는 이미 깃허브 위키에도 있으니까 ([link: wiki Competitive Landscape]) 링크를 슬라이드 하단에 달고,
+먼저 슬라이드 2: 'tips'라는 용어 대신 'feedback'이라는 용어 사용. 슬라이드에 글씨가 너무 많다는 의견 나옴. 표는 이미 깃허브 위키에도 있으니까 ([link: wiki Competitive Landscape]) 링크를 슬라이드 하단에 달고,<br>
 간단한 그래픽으로 슬라이드를 구성해보자. 글자 쭉 적는 대신에  Fitness App의 Accuracy & Feedback  + PushArena의 Entertainment 요소를 합친 게 우리 GymRats 다 이런식의 그래픽을 만들면 될 거 같아. 여러 후보군을 Claude Design으로 제안해줘
 
 결정 사항: 데모·발표
@@ -790,10 +790,10 @@ System Architecture은 현재 슬라이드에 있는 건 기존 위키버전인�
 
 system architecture은 먼저 회의록을 보고 바뀐 프로젝트 구조를 파악한 후, diagram을 마찬가지로 여러 후보안을 제시해줘."
 
-[Woohyun Song, 10-17 15:03] "로고들을 넣어서 다시 구성해줘.
+[Woohyun Song, 10-17 15:03] "로고들을 넣어서 다시 구성해줘.<br>
 그리고 matchmaking에서 first come, first served 이런 얘기는 지워줘."
 
-[Woohyun Song, 10-17 15:29] "Technical Depth: 핵심 기술적 문제 한 가지, 해결 방식, 선택 근거와 현재 검증 결과 (1–2p)
+[Woohyun Song, 10-17 15:29] "Technical Depth: 핵심 기술적 문제 한 가지, 해결 방식, 선택 근거와 현재 검증 결과 (1–2p)<br>
 TA님이 공지한 기준은 이거야. 
 
 일단 회의 때 얘기한 건 아래와 같아.
@@ -805,50 +805,50 @@ TA님이 공지한 기준은 이거야.
 [Woohyun Song, 10-18 15:21] "중간 발표자료를 수정/병합하자.
 
 
-첫 슬라이드는 일단 냅두고,
-두번째 슬라이드는 'Slide 2 Graphic Options' 중 C를 선택하되,
-Motivation이 잘 안 드러난다는 의견이 있었어.
-위의 Problem ~ For ~ 텍스트를 모두 없애고,
-슬라이드를 2분할한다고 생각하고 지금 그래프가 슬라이드의 우측파트로 들어가고, 왼쪽 파트에 운동 피드백 + 재미 느낌의 그림이 들어가면 좋겠어.
+첫 슬라이드는 일단 냅두고,<br>
+두번째 슬라이드는 'Slide 2 Graphic Options' 중 C를 선택하되,<br>
+Motivation이 잘 안 드러난다는 의견이 있었어.<br>
+위의 Problem \~ For \~ 텍스트를 모두 없애고,<br>
+슬라이드를 2분할한다고 생각하고 지금 그래프가 슬라이드의 우측파트로 들어가고, 왼쪽 파트에 운동 피드백 + 재미 느낌의 그림이 들어가면 좋겠어.<br>
 어떤 식으로 하면 좋을지 모르겠어서 이것도 claude design으로 후보를 여러 개 만들어줘 (그래프는 확정이야)
 
 3-4번 슬라이드는 현재 형태 유지하고, 5번 슬라이드 (architecture)는 Architecture Diagram Options 중 D번을 확정해서 넣어줘.
 
-Technical Depth는 옵션 C를 사용하되, C1은 일단 그대로 두고, C2에서는 텍스트가 많은 현재 형태 말고 주요 케이스에 대해 (full pull-up, stops short of the bottom ~, ) 4~5개만 놔두고 픽토그램 보여주고 아래 짧은 텍스트로 쓰면 될 거 같아. C1이 좋은 평가를 받은 거는 픽토그램 형태가 귀여워서 그런 거여서, C2도 픽토그램 이용해서 표시해줘. Iter3 Scheudle은 텍스트로 남기지 말고 발표로 떼우는 게 나아보여. 이것도 옵션 몇 가지 만들자
+Technical Depth는 옵션 C를 사용하되, C1은 일단 그대로 두고, C2에서는 텍스트가 많은 현재 형태 말고 주요 케이스에 대해 (full pull-up, stops short of the bottom \~, ) 4\~5개만 놔두고 픽토그램 보여주고 아래 짧은 텍스트로 쓰면 될 거 같아. C1이 좋은 평가를 받은 거는 픽토그램 형태가 귀여워서 그런 거여서, C2도 픽토그램 이용해서 표시해줘. Iter3 Scheudle은 텍스트로 남기지 말고 발표로 떼우는 게 나아보여. 이것도 옵션 몇 가지 만들자
 
-PM Summary는 노란색 박스 없애고 일단 이 상태로 놔두자.
-Next Steps도 노란 박스만 없애고 일단 이 상태로
-AI-Assisted Development Reflection은 현재 텍스트가 많아서 tool 사진 넣고, How we use AI 와 How we give spec 부분만 그래픽으로 구성하자. 우리가 쓰는 툴은 Claude Code, Codex, 그리고 Cursor야. 이거 아이콘을 넣자.
+PM Summary는 노란색 박스 없애고 일단 이 상태로 놔두자.<br>
+Next Steps도 노란 박스만 없애고 일단 이 상태로<br>
+AI-Assisted Development Reflection은 현재 텍스트가 많아서 tool 사진 넣고, How we use AI 와 How we give spec 부분만 그래픽으로 구성하자. 우리가 쓰는 툴은 Claude Code, Codex, 그리고 Cursor야. 이거 아이콘을 넣자.<br>
 Q&A Backup 슬라이드는 없애줘"
 
-[Woohyun Song, 10-18 17:17] "Motivatoin slide 중에서는 3번째로 가자.
-우측에 그래프 부분이 깨지는 걸 방지해주고, GymRats 아래 써있는 설명은 없애줘
-'every rep checked, with a reason' 이 멘트는 이상한데, every rep checked& analyzed 이런식으로 가자.
-왼쪽 Motivation 쪽에서도 GymRats 아래 설명을 생략하고 GymRats 크기를 더 키우자.
-technical depth는 C2-c로 가자.
-AI-Assisted Development Reflection은 글씨를 완전 줄이고 도식화해줘.
+[Woohyun Song, 10-18 17:17] "Motivatoin slide 중에서는 3번째로 가자.<br>
+우측에 그래프 부분이 깨지는 걸 방지해주고, GymRats 아래 써있는 설명은 없애줘<br>
+'every rep checked, with a reason' 이 멘트는 이상한데, every rep checked& analyzed 이런식으로 가자.<br>
+왼쪽 Motivation 쪽에서도 GymRats 아래 설명을 생략하고 GymRats 크기를 더 키우자.<br>
+technical depth는 C2-c로 가자.<br>
+AI-Assisted Development Reflection은 글씨를 완전 줄이고 도식화해줘.<br>
 이것도 후보 몇 개를 만들어"
 
 [Woohyun Song, 10-18 17:49] "슬라이드 2에 4가지 포지션이 다 정렬이 좀 이상하고 특히 GymRats가 한쪽으로 치우처져있어. 수정해줘.
 
-AI- Assisted 3가지 중에서는 3안이 나은데,
-Write code에 codex도 포함되어야 해.
-그리고 how we use AI 쪽은 내용이 괜찮은데 specs 쪽은 굳이 없어도 될 거 같아.
+AI- Assisted 3가지 중에서는 3안이 나은데,<br>
+Write code에 codex도 포함되어야 해.<br>
+그리고 how we use AI 쪽은 내용이 괜찮은데 specs 쪽은 굳이 없어도 될 거 같아.<br>
 우리 실제 환경을 비춰봤을 때 AI 활용 예시 몇 가지를 간단한 그래픽 (픽토그램 등..)으로 나타내면 좋을 거 같은데, 어떻게 하면 될까? 예를 들어서, clovanote로 회의 녹음본을 전달하고, 그걸 claude에게 요약시켜서 정리하는 것도 우리가 사용하는 거긴 하잖아."
 
-[Woohyun Song, 10-19 00:03] "클로바 로고를 첨부했어. 
-3-A 로 가되, AI Beyond code 부분을 수정하자,
-Meeting Notes와 UI Design 부분은 좋고, server setup은 별로야.
+[Woohyun Song, 10-19 00:03] "클로바 로고를 첨부했어.<br>
+3-A 로 가되, AI Beyond code 부분을 수정하자,<br>
+Meeting Notes와 UI Design 부분은 좋고, server setup은 별로야.<br>
 Server setup 대신 research를 집어넣자"
 
-[Woohyun Song, 10-19 21:49] "오케이. 이제 영상까지 팀원들이 찍어왔어.
-트럼프 (KakaoTalk_20261019_201421417.mp4)가 일론머스크 (KakaoTalk_20261019_200752524.mp4) 와 대결하는 그림이야.
-트럼프 영상이 주인공이고 일론머스크가 상대편으로 그려져서,
-편집한 영상의 flow는 '트럼프 회원가입 -> 트럼프 로그인 -> 트럼프 메인 화면 -> 트럼프 아바타 프로필 설정 (여기까지 트럼프 단독화면) -> 매칭 시작 (화면 2분할 되면서 왼쪽에는 트럼프 화면 보여주고 오른쪽은 일론머스크 화면, 둘 다 매칭 시작 누르고 기다려서 매칭 잡히는 거 (시간 잘 맞게 조절해야함) -> 포즈셋업 -> 게임시작 -> 게임완료 (일론머스크 승) -> 다시 트럼프 화면 하나만 나오게 하고 트럼프 피드백 화면'
-이런 식으로 되어야해.
+[Woohyun Song, 10-19 21:49] "오케이. 이제 영상까지 팀원들이 찍어왔어.<br>
+트럼프 (KakaoTalk_20261019_201421417.mp4)가 일론머스크 (KakaoTalk_20261019_200752524.mp4) 와 대결하는 그림이야.<br>
+트럼프 영상이 주인공이고 일론머스크가 상대편으로 그려져서,<br>
+편집한 영상의 flow는 '트럼프 회원가입 -> 트럼프 로그인 -> 트럼프 메인 화면 -> 트럼프 아바타 프로필 설정 (여기까지 트럼프 단독화면) -> 매칭 시작 (화면 2분할 되면서 왼쪽에는 트럼프 화면 보여주고 오른쪽은 일론머스크 화면, 둘 다 매칭 시작 누르고 기다려서 매칭 잡히는 거 (시간 잘 맞게 조절해야함) -> 포즈셋업 -> 게임시작 -> 게임완료 (일론머스크 승) -> 다시 트럼프 화면 하나만 나오게 하고 트럼프 피드백 화면'<br>
+이런 식으로 되어야해.<br>
 영상구성방식을 먼저 이해하고, 내가 각 영상의 시간 좌표를 너한테 알려줘야하는지 혹은 너가 영상을 보고 알아서 할 수 있는지를 파악해서 알려줘"
 
-[Woohyun Song, 10-19 22:02] "아 내가 착각했네. 로그인은 따로 없는 게 맞아. 비디오 회원가입 타이핑 부분만 2배속으로 처리해줘.
+[Woohyun Song, 10-19 22:02] "아 내가 착각했네. 로그인은 따로 없는 게 맞아. 비디오 회원가입 타이핑 부분만 2배속으로 처리해줘.<br>
 발표 슬라이드에 들어갈 수 있는 사이즈로 만들어주고, 자막은 별도로 넣지마. 일론머스크 파트 영상은 지금 다시 첨부해서 보냈어. 이걸로 다시 확인해봐"
 
 #### Code review of PRs #6 and #7 (same chat)
@@ -865,9 +865,9 @@ Server setup 대신 research를 집어넣자"
 
 #### Wiki documents (same chat, then the Iteration 2 documents chat)
 
-[Woohyun Song, 10-22 16:36] "일단 R&S 와 Design Documentation부터 iter 2 기준으로 초안 만들어보자.
-R&S부터 시작하자. R&S 는 우리 앱에 대한 사전 정보가 없는 customer 혹은 vc 를 대상으로 쓴다고 생각하고 '간단.단순'하게 써야해. 내용이 방대하면 읽기 힘드니 꼭 필요한 내용만 담아서 써야해.
-Iter1에서 추가된, iter 2까지의 내용을 가지고 재작성하자.
+[Woohyun Song, 10-22 16:36] "일단 R&S 와 Design Documentation부터 iter 2 기준으로 초안 만들어보자.<br>
+R&S부터 시작하자. R&S 는 우리 앱에 대한 사전 정보가 없는 customer 혹은 vc 를 대상으로 쓴다고 생각하고 '간단.단순'하게 써야해. 내용이 방대하면 읽기 힘드니 꼭 필요한 내용만 담아서 써야해.<br>
+Iter1에서 추가된, iter 2까지의 내용을 가지고 재작성하자.<br>
 또한, 현재 Flow Chart는 다시 만들어야 해. 현재 앱을 바탕으로 Flow Chart를 기존 양식대로 만들자."
 
 [Woohyun Song, 10-22] "흐름도를 지금 바로 만들어줘. 흐름도의 디자인은 기존 양식을 따라가줘."
