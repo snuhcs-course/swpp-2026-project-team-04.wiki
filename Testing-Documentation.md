@@ -19,6 +19,7 @@
 |-------|----|-----------|
 |Rev.1.0|2026-10-22|Initial version: test responsibility and schedule; unit and integration test plan and the first results (Iteration 2)|
 |Rev.1.1|2026-10-23|Added the PR #10 results (phone tilt fix) to 4.2|
+|Rev.1.2|2026-10-23|App tests re-run on the final Iteration 2 `main` (`9e9a911`); second app coverage attempt on Windows; PR #11 (coverage script)|
 
 # 2. Overview
 
@@ -153,14 +154,15 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 | REST API (Django) | pytest, pytest-django, pytest-cov | 90% | **96%** (484 statements, 20 missed) | 10/22 | `bf141af` | `.venv/bin/python -m pytest --cov=…` |
 | Battle server (Dart) | flutter_test, loopback sockets | – | not measured | 10/21 | `706694f` | 34 tests in three files in `test/services/online/` |
 
-`bf141af` is `main` after the last Iteration 2 pull request (#9). The app coverage is from `706694f`, the PR #9 commit whose results were reported in the PR. On `bf141af` (10/22, Windows) the app tests were run again and pass, but app coverage could not be measured: `flutter test --coverage` stopped in coverage collection (`getSourceReport: Service has disappeared`), both as one run and one file at a time. Between the two commits the app code changed only in the sign-up password length check, plus two new test files (`auth_session_test.dart`, `token_store_test.dart`) and one updated test (`signup_viewmodel_test.dart`), so the 10/21 numbers still describe the code closely.
+`9e9a911` is `main` at the end of Iteration 2. Since `bf141af` (`main` after PR #9), only the app's phone-tilt code and its tests (PR #10) and `tools/coverage_by_layer.py` (PR #11) changed; the server did not, so the REST API results on `bf141af` also hold for `9e9a911`. The app coverage is from `706694f`, the PR #9 commit whose results were reported in the PR. On Windows, app coverage could not be measured on the later commits: `flutter test --coverage` stopped in coverage collection (`getSourceReport: Service has disappeared`) on `bf141af` (10/22), both as one run and one file at a time, and again on `9e9a911` (10/23) after `flutter clean` with `--concurrency=1`, in the first test file (`auth_flow_test.dart`). Since `706694f` the app code changed only in the sign-up password length check and the phone-tilt fix, each with new or updated tests, so the 10/21 numbers still describe the code closely.
 
 **Tests**
 
+* App, `9e9a911` (10/23, Windows, after `flutter clean`): `flutter test` 675 passed, 0 failed, 1 skipped.
 * App, `bf141af` (10/22, Flutter 3.47.5, Dart 3.13.4, Windows): `flutter test` 673 passed, 0 failed, 1 skipped (`public_wss_smoke_test`, the opt-in live check). `flutter analyze`: no issues.
 * App, `706694f` (10/21, Flutter 3.47.5, macOS): 663 passed, 0 failed, 1 skipped; `flutter analyze`: no issues. Coverage was measured one test file at a time, because a single `flutter test --coverage` run crashed (flutter_tester segfault).
 * REST API, `bf141af`: `pytest` 76 passed, 0 failed, 0 skipped (Python 3.12.3, Django 5.2.7).
-* Every layer meets its target. Gaps: app coverage was not re-measured on `bf141af` and has no report screenshot (plan: measure it one file at a time on macOS or Linux on the Iteration 3 commit and attach the `coverage_by_layer.py` report); the battle server has no line coverage number yet (it sits outside the Flutter package; plan: give it its own `pubspec.yaml` and measure it with `dart test --coverage`), and the REST API misses `wsgi.py` and the branches for two uploads of the same battle racing each other (`IntegrityError` in `matches/views.py` and `matches/internal.py`).
+* Every layer meets its target. Gaps: app coverage was not re-measured after `706694f` and has no report screenshot (plan: measure it one file at a time on macOS or Linux on the Iteration 3 commit and attach the `coverage_by_layer.py` report); the battle server has no line coverage number yet (it sits outside the Flutter package; plan: give it its own `pubspec.yaml` and measure it with `dart test --coverage`), and the REST API misses `wsgi.py` and the branches for two uploads of the same battle racing each other (`IntegrityError` in `matches/views.py` and `matches/internal.py`).
 
 **Results reported in pull requests** (each PR states its own run before merge)
 
@@ -171,6 +173,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 | #8 | `feat/online-battle` | – | passed | 571 passed, 1 skipped | – |
 | #9 | `feat/history_feedback` | `706694f` | no issues | 663 passed, 1 skipped | 74 passed; 76 passed after merging `main` |
 | #10 | `fix/phone-tilt-during-round` | `e7b0ab0` | not run on the author's machine; no issues on the PM's re-run (10/23) | 128 passed in the 5 related test files; 675 passed, 1 skipped on the PM's re-run (10/23) | not re-run (server unchanged) |
+| #11 | `docs/coverage-script` | `2b33aea` | – | – (adds `tools/coverage_by_layer.py` only) | – |
 
 **Evidence**
 
