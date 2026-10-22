@@ -1,4 +1,4 @@
-# Project: GymRats — Real-Time 1v1 Exercise Battles
+# Project: GymRats — Real-Time 1v1 Push-Up Battles
 
 ## Table of contents
 * [1. Document Revision History](#1-document-revision-history)
@@ -17,136 +17,266 @@
 |Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
 |Rev.1.2|2026-10-07|Added user interface requirements (wireframe and screen specification) and updated the round result requirement (5.3) to the battle flow|
 |Rev.1.3|2026-10-08|Replaced the wireframe images to match the app's current look and Korean on-screen text|
+|Rev.2.0|2026-10-22|Rewrote the page for Iteration 2: abstract limited to implemented features, target customer narrowed to home-workout beginners, seven user stories (account, matching, setup, fair rep counting, live online battle, result and feedback, history), 30-second battles, security and reliability requirements, new wireframe flows and screen table|
 
 ## 2. Project Abstract
 
-GymRats is an Android application that turns bodyweight exercises such as push-ups, pull-ups, and sit-ups into short, real-time 1v1 battles.
-Two users of a similar tier are matched, and each phone's camera runs an on-device pose estimation model that counts only valid repetitions using rule-based checks on joint angles.
-When a rep is rejected, the app immediately explains why (e.g., insufficient depth or incomplete extension) so users can correct their form during the match.
-Instead of streaming camera video, each player's rep count and a keypoint-based avatar are synced to the opponent over a persistent WebSocket connection, creating a shared workout experience while protecting privacy.
-The player with more valid reps wins, and match results update tier points on a ladder from Bronze to Master so that every user keeps facing opponents at their own level.
-After each match, the app analyzes the recorded pose data to show valid and invalid reps, accuracy, a pace comparison against the opponent, and concrete form feedback such as reduced depth in the late phase or left-right imbalance.
-A match history tracks how the user's technique improves over time, helping users improve beyond simply increasing their rep count.
+GymRats is an Android exergame that turns push-ups into a 30-second, real-time 1v1 battle.
+Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right.
+GymRats solves both: every workout becomes a short game against a live opponent, and every rep is checked.
+A user signs up, picks an avatar, and is matched with another player online, or practices against an AI rival.
+The phone stands on the floor, and its camera runs a pose model on the device, so video never leaves the phone.
+A rep counts only when the body goes low enough and the arms straighten again.
+A rejected rep shows the reason at once, such as "Go lower" or "Knees up", and moving the phone voids the rep.
+During the battle, each player sees both live scores and the opponent as a 3D avatar that copies the opponent's real movement.
+When time is up, the app shows who won and a form report with depth and elbow-angle charts, a per-rep record, and the top issues to fix.
+Every match and its report are saved to the user's history on the server, so progress can be checked on any phone.
 
 ## 3. Customer
 
 **General audience**
-* Anyone who wants to do simple bodyweight exercises at home but finds working out alone boring and hard to sustain.
+* Adults who want to exercise at home with no equipment, but find working out alone boring and hard to keep up.
+
+**Primary target: home-workout beginners**
+
+GymRats is designed for people who are new to exercise.
+Short 30-second battles, a simple rule for what counts as a rep, and plain feedback after each match are all chosen for beginners.
+Experienced lifters can play too, but they are not the group we design for.
 
 **Specific customer types**
-* **Fitness beginners:** People who want to start working out but feel self-conscious at the gym. They look for a fun, low-pressure way to exercise at home, want to learn correct form, and prefer to compete against opponents at their own level.
-* **Gym rats and competitive exercisers:** People who already work out regularly and are driven by competition. They want real opponents to push them harder, a tier ladder to climb, and detailed feedback to keep improving their technique.
+* **The bored quitter:** Knows push-ups are good for them but stops after a few days of solo workouts. Plays a quick match whenever they have a minute, and the live opponent gives them a reason to come back.
+* **The unsure beginner:** Worries about doing push-ups wrong (half reps, knees on the floor) and does not want a gym or a personal trainer. Uses the rep-by-rep judging and the post-match feedback to learn proper form.
 
 ## 4. Competitive Landscape
 
-We compare GymRats with **Push Up Arena**, a push-up 1v1 battle, and **Kemtai**, an AI form-correction fitness app.
-Push Up Arena offers 1v1 push-up matches but does not teach form, while Kemtai corrects form but has no competition.
-GymRats combines both and shows the opponent as a pose-based avatar.
+We compare GymRats with **Push Up Arena**, a 1v1 push-up battle app, and **Kemtai**, an AI form-correction fitness app.
+Push Up Arena is competitive but only counts reps, while Kemtai coaches form but is a solo workout.
+GymRats is an exergame that combines both: a live 1v1 game with fair, explained rep judging.
 
-| | Push Up Arena | Kemtai | Ours |
+| | Push Up Arena | Kemtai | GymRats |
 |---|:---:|:---:|:---:|
-| Real-time 1v1 match | O | X | O |
-| Opponent shown as a pose-based avatar | X | X | O |
-| Immediate reason for rejected reps | X | O | O |
-| Post-match form feedback | X | O | O |
-| Pace comparison against the opponent | O | X | O |
+| Real-time 1v1 match against another person | O | X | O |
+| Opponent shown as an avatar that follows their real movement | X | X | O |
+| Reason shown right away when a rep is not counted | X | O | O |
+| Form feedback after the workout | X | O | O |
 
 ## 5. Functional Requirements
 
-### 5.1 Setting Up the Camera Before a Push-Up Round
+### 5.1 Creating an Account and Logging In
 
-**User Story:**
-
-As a user exercising at home, I want the app to tell me how to position myself in front of the phone and confirm that my body is fully visible, so that my push-ups are counted correctly once the round starts.
+**User Story:** As a new user, I want to create an account, so that my match records stay with me even if I change phones.
 
 **Acceptance Criteria:**
 
-1. **Positioning Guide**
-   - Given the setup screen is open and the camera is running
-   - When the user is not positioned correctly
-   - Then GymRats shows what to do next, such as "Step into the camera view", "Move back a little", "Move closer to the camera", "Face the camera", or which body parts are not visible
+1. **Sign up**
+   - Given the sign-up screen is open
+   - When I enter a nickname (up to 12 characters), an ID (4–20 lowercase letters, digits, or `_`), and a password (8 or more characters) twice, and tap "Sign up"
+   - Then GymRats creates my account, logs me in, and opens Home
 
-2. **Becoming Ready and Starting**
-   - Given the user is facing the camera with all required body parts visible
-   - When the user holds the position for a short moment
-   - Then GymRats marks the user as "Ready" and starts the round when the user taps "Start" or, without a tap, after a 3-second countdown ("Starting in 3...")
+2. **Invalid or taken ID**
+   - Given the sign-up screen is open
+   - When a field breaks its rule or the ID is already in use
+   - Then GymRats shows the problem under that field (e.g., "This ID is already in use") and does not create the account
 
-3. **Camera Permission Denied**
-   - Given the user has not allowed camera access
+3. **Wrong password**
+   - Given the log-in screen is open
+   - When I enter a wrong ID or password
+   - Then GymRats shows "The ID or password is incorrect" and stays on the log-in screen
+
+4. **Staying logged in**
+   - Given I logged in before and did not log out
+   - When I open the app again
+   - Then GymRats skips the log-in screen and opens Home
+
+---
+
+### 5.2 Finding an Opponent
+
+**User Story:** As a beginner who wants a quick workout, I want the app to find me an opponent, so that I can start a match without arranging one.
+
+**Acceptance Criteria:**
+
+1. **Online match**
+   - Given I am on Home
+   - When I tap "Online 1v1 battle"
+   - Then GymRats pairs me with the player who has been waiting longest and shows both nicknames on the match-found screen
+
+2. **Practice against AI**
+   - Given I am on Home
+   - When I tap "1v1 vs AI"
+   - Then GymRats starts a match against the AI rival RepBot
+
+3. **Cancel search**
+   - Given GymRats is searching for an opponent
+   - When I tap "Cancel matching", or press Back and confirm
+   - Then GymRats takes me out of the queue and returns to Home
+
+4. **Match cancelled before start**
+   - Given an online match has been found
+   - When either player leaves, or a player is not ready within 60 seconds
+   - Then GymRats cancels the match for both players and shows "Match cancelled"
+
+---
+
+### 5.3 Setting Up the Phone and Pose
+
+**User Story:** As a user exercising at home, I want the app to tell me how to place my phone and myself, so that my reps are counted correctly once the battle starts.
+
+**Acceptance Criteria:**
+
+1. **Placement guide**
+   - Given the pose setup screen is open
+   - When the phone is not standing up enough (under 60° from the floor), is shaking, or my head, shoulders, elbows, and wrists are not all visible
+   - Then GymRats tells me what to fix (e.g., "Stand the phone up more", "Move back a little", "Left wrist not visible")
+
+2. **Ready and start**
+   - Given my phone is placed correctly
+   - When I hold a push-up position with straight arms for about 1.5 seconds
+   - Then GymRats marks me ready by itself after a 3-second countdown, and the battle starts 3 seconds after both players are ready
+
+3. **Camera permission denied**
+   - Given I have not allowed camera access
    - When the setup screen opens
-   - Then GymRats explains that the camera is needed and that the video never leaves the phone, and offers "Try again" or "Open settings"
+   - Then GymRats tells me to allow the camera and offers a button that opens the phone's settings
 
 ---
 
-### 5.2 Counting Push-Ups with Immediate Feedback on Rejected Reps
+### 5.4 Counting Only Fair Reps
 
-**User Story:**
-
-As a fitness beginner, I want the app to count only correctly performed push-ups and tell me right away why a rep was not counted, so that I can fix my form during the round.
+**User Story:** As a beginner, I want only correct push-ups to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance Criteria:**
 
-1. **Counting a Valid Rep**
-   - Given a round is in progress and the user starts from extended arms
-   - When the user lowers their body deep enough and pushes back up to full extension with level shoulders
-   - Then GymRats increases the valid rep count by one
+1. **Valid rep**
+   - Given a battle is running and I start with straight arms
+   - When I lower my body far enough and push back up until my arms are straight
+   - Then my score goes up by one and a beep plays
 
-2. **Rejecting an Incorrect Rep**
-   - Given a round is in progress
-   - When the user performs a rep without enough depth, without full arm extension, with tilted shoulders, or too fast
-   - Then GymRats does not count the rep, increases the invalid rep count, and immediately shows the reason ("Go lower", "Lock out your arms", "Keep shoulders level", or "Slow down")
+2. **Rejected rep**
+   - Given a battle is running
+   - When a rep is too shallow, my arms do not straighten, my shoulders tilt, my knees or belly are on the floor, or my arms never bend
+   - Then the rep is not counted and the reason appears at once (e.g., "Go lower", "Knees up")
 
-3. **User Not Detected**
-   - Given a round is in progress
-   - When the user's head leaves the camera view in the middle of a rep
-   - Then GymRats discards that attempt without counting it as valid or invalid, and waits for extended arms before counting again
+3. **Phone moved**
+   - Given a battle is running
+   - When the phone tilts or shakes
+   - Then reps finished during that time are not counted and GymRats shows "Hold the phone still"
 
 ---
 
-### 5.3 Finishing a Battle and Checking the Result
+### 5.5 Battling an Opponent in Real Time
 
-**User Story:**
-
-As a user in a 1v1 push-up battle, I want the battle to end after a fixed time and see who won and how many of my reps counted, so that I know how well I did against my opponent.
+**User Story:** As a user in an online battle, I want to see my opponent move and score live, so that it feels like working out against a real person.
 
 **Acceptance Criteria:**
 
-1. **Time Up**
-   - Given a battle is in progress with a 60-second timer
+1. **Live opponent**
+   - Given an online battle is running
+   - When my opponent moves or scores a rep
+   - Then I see their avatar copy their movement and their score go up, without any camera video being sent
+
+2. **My avatar**
+   - Given I chose one of the 25 avatars in Profile
+   - When I join my next online match
+   - Then my opponent sees me as that avatar
+
+3. **Short network drop**
+   - Given an online battle is running
+   - When my connection drops
+   - Then GymRats shows "Reconnecting" while the timer keeps running; if I am not back within 10 seconds, I lose by disconnection
+
+4. **Leaving the battle**
+   - Given an online battle has started
+   - When I press Back and tap "Leave game"
+   - Then I forfeit and the match is recorded as my loss
+
+---
+
+### 5.6 Seeing the Result and Form Feedback
+
+**User Story:** As a beginner, I want to see who won and what to fix in my form after each battle, so that I improve next time instead of only counting reps.
+
+**Acceptance Criteria:**
+
+1. **Time up**
+   - Given a 30-second battle is running
    - When the timer reaches zero
-   - Then GymRats stops counting, turns off the camera, saves the battle, and shows "TIME UP" with the final score and the result ("You win!", "So close! You lost", or "Draw")
+   - Then GymRats stops counting and shows win, loss, or draw with both final scores
 
-2. **Leaving Early**
-   - Given a battle is in progress
-   - When the user presses Back and taps "Leave game" in the "Leave the game?" dialog
-   - Then GymRats ends the battle and goes back to Home without saving it
+2. **Form feedback**
+   - Given the result is shown
+   - When I tap "See form feedback"
+   - Then GymRats shows my counted and rejected reps, my top form issues (e.g., losing depth late in the round, left-right imbalance) each with one tip to fix it, head-depth and elbow-angle charts, reps over time, and a per-rep record
 
-3. **Result Summary**
-   - Given "TIME UP" is shown
-   - When the user taps "See result"
-   - Then GymRats shows WIN, LOSE, or DRAW with the margin, both players' scores, and the user's counted reps, rejected reps, and accuracy
+---
+
+### 5.7 Checking My Match History
+
+**User Story:** As a returning user, I want to see my past matches and their feedback, so that I can track my progress.
+
+**Acceptance Criteria:**
+
+1. **Home summary**
+   - Given I am logged in
+   - When I open Home
+   - Then I see my personal best and my 3 latest matches, each with a one-line feedback summary
+
+2. **History tab**
+   - Given I am logged in
+   - When I open the History tab and tap a match
+   - Then GymRats lists all my matches from newest to oldest and opens the saved form feedback of the match I tapped
+
+3. **Saving fails**
+   - Given the server cannot be reached when a battle ends
+   - When I return to Home
+   - Then GymRats shows how many matches are not saved yet and saves them when the connection is back
 
 ## 6. Non-Functional Requirements
 
 | Category | Requirement |
 |---|---|
-| Performance | On-device pose estimation must run at 15 FPS or higher during setup and a round on the Samsung Galaxy S22 and Galaxy S23. |
-| Response Latency | The result of a rep (count increase or rejection reason) must appear on the screen within 300 ms after the rep is completed. |
-| Accuracy | For correctly performed push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps (e.g., half reps) must be rejected. |
-| Privacy | Camera video and images must never leave the device. Pose estimation and rep judging run entirely on the phone. |
+| Performance | On-device pose estimation must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. |
+| Response Latency | The result of my own rep (score increase or rejection reason) must appear on screen within 300 ms after the rep is completed. |
+| Opponent Sync | The opponent's score and avatar must update on my screen within 1 second of their movement. |
+| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. |
+| Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen avatar, and rep results are sent to the server. |
+| Security | All app–server traffic uses HTTPS and WSS. Passwords are stored on the server only as bcrypt hashes, and the login token is stored encrypted on the phone. |
+| Reliability | An online battle continues through a network drop of up to 10 seconds without losing either player's score. |
 
 ## 7. User Interface Requirements
 
-The wireframe follows the screens implemented on the `main` branch and shows the app's Korean on-screen text as it appears in the app.
-Each screen has an ID (e.g., **4-2**) that is used in 7.2, where button names are given in English.
+The wireframe follows the screens implemented in Iteration 2 and shows the app's Korean on-screen text as it appears in the app.
+Each screen has an ID (e.g., **4-2**) that is used in the table below, where button names are given in English.
+The flows show an online battle; a battle against the AI rival RepBot follows the same steps (see the note in Flow 2).
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
 * **Red dashed arrow:** failure case
-* **Blue tag:** a screen shown in the other flow image
+* **Blue tag:** a screen shown in another flow image
 
 #### Flow 1. Starting a match
 ![Flow 1: Starting a match](images/wireframe/flow-1-start-match.png)
 
 #### Flow 2. Battle and result
 ![Flow 2: Battle and result](images/wireframe/flow-2-battle-result.png)
+
+#### Flow 3. Sign up and log in
+![Flow 3: Sign up and log in](images/wireframe/flow-3-sign-up-log-in.png)
+
+#### Flow 4. History and profile
+![Flow 4: History and profile](images/wireframe/flow-4-history-profile.png)
+
+#### Screens
+
+| ID | Screen | What the user can do | Failure handling |
+|---|---|---|---|
+| 8-1 ~ 8-4 | Log in, Sign up | Log in with ID and password, or create an account (logged in right after); a saved login skips this screen | 8-3: wrong ID or password, or no connection; 8-4: a message under each invalid field or a taken ID; an expired login returns to 8-1 |
+| 1-1 ~ 1-3 | Home (Home tab) | Start an online battle or an AI battle; see personal best and the 3 latest matches; open Profile; log out (1-3) | 1-2: "Could not load your info" with "Try again" |
+| 2-1 ~ 2-3 | Matching | Wait for the next waiting player (or RepBot); cancel | 2-2: connection lost, "Find online opponent" to retry; 2-3: cancel dialog on Back |
+| 3-1, 3-2 | Match found | See both nicknames and the rules; start pose setup | 3-2: leaving before the start cancels the match for both players |
+| 4-1 ~ 4-5 | Pose setup | Follow placement hints; become ready automatically after holding the pose; wait for the opponent | 4-4: camera access denied or pose error ("Prepare camera again"); 4-5: match cancelled if a player leaves or is not ready in 60 s |
+| 5-1 ~ 5-5 | Battle | Do push-ups; see both scores, the timer, the opponent's avatar, and rejection reasons; leave (5-5) | 5-3: camera failed; 5-4: reconnecting, a loss if not back in 10 s; leaving after the start is a forfeit |
+| 6-1, 7-1 | Time up, Result | See win, loss, or draw with both scores; open form feedback; go Home | 7-3: "Match void" when the battle server restarted |
+| 7-2 | Form feedback | See counted and rejected reps, average depth, top form issues with tips, depth and elbow-angle charts, pace, and a per-rep record | 9-4: "Could not load feedback" with "Try again" when opened from history |
+| 9-1 ~ 9-4 | History (History tab) | Scroll all matches; tap one to open its saved feedback | 9-2: "Could not load records" with "Try again"; 9-3: empty state before the first match |
+| 10-1, 10-2 | Profile | Choose 1 of 25 avatars with search, category filter, and 3D preview | 10-2: "Could not save" message, choose again |
