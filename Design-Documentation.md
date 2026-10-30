@@ -32,6 +32,7 @@
 |Rev.1.2|2026-10-10|Added 2.5 UI Design System: colors, fonts, text sizes, spacing, corner radius, components, and the pose setup screen changes|
 |Rev.2.0|2026-10-22|Iteration 2: new system architecture (phones, Dart battle server, Django REST API and SQLite on AWS Lightsail) with architectural decisions and external libraries; three class diagrams (client battle, client accounts and history, backend); rewrote 2.3 for the online battle protocol, rep judging, setup and phone placement, form feedback, REST API, database, avatars, security and ownership; listed the design patterns in use (2.4); marked what of 2.5 is in the code and what is still planned|
 |Rev.2.1|2026-10-23|Setup and battle share one phone tilt monitor (PR #10), so a lean during the round is rejected (2.2.1, 2.3.3)|
+|Rev.2.2|2026-10-30|Safety warning when a match is found (PR #15): `SafeWarningDialog` on `VersusScreen` and the `assets/images/` folder (2.2.1, 2.5.7, 2.5.9)|
 
 # 2. System Design
 
@@ -101,6 +102,7 @@ The three figures show the main classes and the interfaces between them, so that
 * AI battle: `BattleScreen` creates `BattleViewModel`, which gets the other side's reps from `OpponentSource` (`BotOpponent`).
 * Online battle: `OnlineBattleScreen` drives `RepCounterViewModel` and `OnlineBattleSession` directly, because the server owns the clock and the score.
 * Changes to the judging rules stay inside `RepJudge` (and `SetupChecker` for setup). Screens only read `RepEvent` and `RejectReason`.
+* Safety warning: for every match, bot or online, `VersusScreen` opens `SafeWarningDialog` (`widgets/safe_warning_dialog.dart`, pushed with `safeWarningRoute` / `showSafeWarning`) before the pose setup, and the setup starts only after it closes. Online, `OnlineLobbyScreen` passes `warningAutoClose` (5 s), so the warning never uses up the 60 s ready deadline (2.3.1). Back on the warning asks whether to leave, as back on the screen does.
 
 **Figure 2. Accounts, home, history, and profile**
 
@@ -421,6 +423,8 @@ Values in the older screens that are not steps (1, 2, 3, 5, 6, 7, 10, 14, 18, 28
 * **Cards:** the theme's `Card` (`card` fill, 1 px `border`, radius 18) with 16 padding. History rows use `MatchRecordCard`.
 * **Input fields:** the theme's input decoration: filled with `card`, radius 12, `border` outline, `accent` when focused, `warning` with the error text below.
 * **Messages:** `CenteredMessage` for loading errors and empty lists (title, detail, optional 다시 시도); `FormErrorMessage` (amber icon and text) for a form-wide error.
+* **Dialogs:** `card` fill, 1 px `border`, radius 24 (`AppRadius.sheet`), at most 360 wide, a `FilledButton` for the main answer (and a `TextButton` for the other, if any). Examples: `ExitDialog` (게임에서 나갈까요?) and `SafeWarningDialog` (무리하지 마세요), whose picture is `assets/images/safe_warning.png` (1x, 2.0x, 3.0x; drawn for this app).
+* **Images:** app pictures other than avatars go in `assets/images/`, with `2.0x/` and `3.0x/` variants next to the 1x file.
 * **Icons:** 24 px (28 px inside `AccentButton`). Every tap target is at least 48 × 48.
 
 ### 2.5.8 Pose setup screens (4-1 to 4-4) — planned, not yet in the code
@@ -473,6 +477,6 @@ The phone placement messages (폰을 더 세워 주세요., 폰이 흔들리지 
 
 ### 2.5.9 Keeping to the standard
 
-* **Test:** `test/design_tokens_test.dart` reads the screen and widget files on its list and fails when it finds a raw color, `fontSize:`, or a bare number in padding, gaps, or radius. It runs with the other unit tests. The list now covers the log-in, sign-up, history, home shell and saved-feedback screens and the auth form and history row widgets; the older screens join it as they move onto the tokens. Most other screens and widgets (home, matching, battle, result, feedback, online battle and lobby, pose setup, the score panel, even `AccentButton`'s padding) still have raw values.
+* **Test:** `test/design_tokens_test.dart` reads the screen and widget files on its list and fails when it finds a raw color, `fontSize:`, or a bare number in padding, gaps, or radius. It runs with the other unit tests. The list now covers the log-in, sign-up, history, home shell and saved-feedback screens and the auth form and history row widgets and the safety warning dialog; the older screens join it as they move onto the tokens. Most other screens and widgets (home, matching, battle, result, feedback, online battle and lobby, pose setup, the score panel, even `AccentButton`'s padding) still have raw values.
 * **Pull requests:** the reviewer compares the changed screens with the wireframe and this section.
 * **Coding agents (planned):** an instruction file at the repository root (`CLAUDE.md` or `AGENTS.md`) that points to this section, so generated code uses the same names. It is not in the repository yet.
