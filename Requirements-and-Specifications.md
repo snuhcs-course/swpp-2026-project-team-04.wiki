@@ -18,6 +18,7 @@
 |Rev.1.2|2026-10-07|Added user interface requirements (wireframe and screen specification) and updated the round result requirement (5.3) to the battle flow|
 |Rev.1.3|2026-10-08|Replaced the wireframe images to match the app's current look and Korean on-screen text|
 |Rev.2.0|2026-10-22|Rewrote the page for Iteration 2: abstract limited to implemented features, target customer narrowed to home-workout beginners, seven user stories (account, matching, setup, fair rep counting, live online battle, result and feedback, history), 30-second battles, security and reliability requirements, new wireframe flows and screen table|
+|Rev.2.1|2026-11-01|Added 5.8 Squat battle and 5.9 Fever time; marked the six UAT key stories (5.3, 5.4, 5.5, 5.6, 5.8, 5.9) chosen for acceptance testing, frozen from 2026-11-06; 5.6 criterion 1 also ends a battle by KO; 5.4 notes the Average game points of a nearly deep enough push-up|
 
 ## 2. Project Abstract
 
@@ -120,6 +121,8 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.3 Setting Up the Phone and Pose
 
+*UAT key story (UAT-1, criteria 1–3): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
+
 **User Story:** As a user exercising at home, I want the app to tell me how to place my phone and myself, so that my reps are counted correctly once the battle starts.
 
 **Acceptance Criteria:**
@@ -143,6 +146,8 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.4 Counting Only Fair Reps
 
+*UAT key story (UAT-2, criteria 1–3): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
+
 **User Story:** As a beginner, I want only correct push-ups to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance Criteria:**
@@ -162,9 +167,13 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - When the phone tilts or shakes
    - Then reps finished during that time are not counted and GymRats shows "Hold the phone still"
 
+*Note (Iteration 3, not part of the UAT): a push-up rejected only for depth ("Go lower") whose elbows bent to 120° or less still earns the Average game points (5, doubled in fever) and raises the health bar; it is not counted as a rep. Game points (Average 5, Good 10, Excellent 15, combo, fever, KO) are defined in the battle rules of the Design Documentation.*
+
 ---
 
 ### 5.5 Battling an Opponent in Real Time
+
+*UAT key story (UAT-3, criteria 1, 3, 4 and 5.2 criterion 1): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
 
 **User Story:** As a user in an online battle, I want to see my opponent move and score live, so that it feels like working out against a real person.
 
@@ -194,13 +203,15 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.6 Seeing the Result and Form Feedback
 
+*UAT key story (UAT-4, criteria 1–2): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
+
 **User Story:** As a beginner, I want to see who won and what to fix in my form after each battle, so that I improve next time instead of only counting reps.
 
 **Acceptance Criteria:**
 
-1. **Time up**
+1. **Round ends**
    - Given a 30-second battle is running
-   - When the timer reaches zero
+   - When the timer reaches zero, or one player gets 100 game points ahead (KO)
    - Then GymRats stops counting and shows win, loss, or draw with both final scores
 
 2. **Form feedback**
@@ -230,6 +241,58 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - Given the server cannot be reached when a battle ends
    - When I return to Home
    - Then GymRats shows how many matches are not saved yet and saves them when the connection is back
+
+---
+
+### 5.8 Squat Battle
+
+*UAT key story (UAT-5, criteria 1–3): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
+
+**User Story:** As a beginner who cannot do many push-ups yet, I want to battle with squats too, so that I can compete with an exercise I am able to do.
+
+**Acceptance Criteria:**
+
+1. **Choosing squat**
+   - Given I am on Home
+   - When I choose squat and start a match against the AI rival
+   - Then the setup, battle, and result screens are for squats and name the exercise
+
+2. **Squat setup**
+   - Given the squat setup screen is open
+   - When my whole body is not visible or I am not standing
+   - Then GymRats tells me what to fix; when I stand fully in view, the battle starts as in 5.3
+
+3. **Fair squats**
+   - Given a squat battle is running
+   - When I squat low enough and stand back up
+   - Then my count goes up by one; when a squat is too shallow, it is not counted and the reason appears at once (e.g., "Sit lower")
+
+*Online squat battles are not part of this story or the UAT.*
+
+---
+
+### 5.9 Fever Time
+
+*UAT key story (UAT-6, criteria 1–3): chosen for acceptance testing in Iteration 3 and frozen from 2026-11-06. The test plan is in [Testing Documentation 6](Testing-Documentation#6-acceptance-testing).*
+
+**User Story:** As a user who is behind near the end of a battle, I want a fever time where my reps score double, so that the battle stays exciting until the last second and I still have a chance to win.
+
+**Acceptance Criteria:**
+
+1. **Fever starts**
+   - Given a battle is running
+   - When the fever time begins near the end of the round (at 20 s of the 30-second round)
+   - Then the screen clearly shows that fever is on until the round ends
+
+2. **Double score**
+   - Given fever is on
+   - When I complete a valid rep
+   - Then it earns twice the game points the same rep earns before fever, and the health bar moves toward me accordingly
+
+3. **Rejected rep**
+   - Given fever is on
+   - When a rep is rejected with the knees on the floor
+   - Then it earns no points and my score does not change, the same as before fever
 
 ## 6. Non-Functional Requirements
 
