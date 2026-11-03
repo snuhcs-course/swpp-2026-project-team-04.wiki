@@ -13,6 +13,7 @@
 >> * [2.3.2 Rep judging (on-device AI module)](#232-rep-judging-on-device-ai-module)
 >> * [2.3.3 Pose setup and phone placement](#233-pose-setup-and-phone-placement)
 >> * [2.3.4 Battle against the AI](#234-battle-against-the-ai)
+>> * [2.3.4a Battle game rules (Iteration 3)](#234a-battle-game-rules-iteration-3)
 >> * [2.3.5 Form feedback](#235-form-feedback)
 >> * [2.3.6 REST API](#236-rest-api)
 >> * [2.3.7 Database](#237-database)
@@ -33,6 +34,7 @@
 |Rev.2.0|2026-10-22|Iteration 2: new system architecture (phones, Dart battle server, Django REST API and SQLite on AWS Lightsail) with architectural decisions and external libraries; three class diagrams (client battle, client accounts and history, backend); rewrote 2.3 for the online battle protocol, rep judging, setup and phone placement, form feedback, REST API, database, avatars, security and ownership; listed the design patterns in use (2.4); marked what of 2.5 is in the code and what is still planned|
 |Rev.2.1|2026-10-23|Setup and battle share one phone tilt monitor (PR #10), so a lean during the round is rejected (2.2.1, 2.3.3)|
 |Rev.2.2|2026-10-30|Safety warning when a match is found (PR #15): `SafeWarningDialog` on `VersusScreen` and the `assets/images/` folder (2.2.1, 2.5.7, 2.5.9)|
+|Rev.2.3|2026-11-03|Iteration 3 as merged (PRs #13–#29, `main` `e6b16fe`): 2.1 architecture rows and decisions for the game layer shared by phone and server, squats and matching per exercise; 2.2 new classes (game, bot levels, exercise judge interface, help, sheets); 2.3.1 protocol fields for the exercise, grades, points, KO and game score; 2.3.2 `accurate` model, PR #22 judge rules, the exercise interface and the squat judge; 2.3.3 squat setup; 2.3.4 bot levels; new 2.3.4a battle game rules; 2.3.5 feedback after KO, push-up only; 2.3.6 API rows for points, bests and squat; 2.3.7 score columns; 2.3.8 three SOMA avatars and the 45° opponent view; 2.3.11 Iteration 3 owners; 2.4 strategy and adapter; 2.5 fever and danger colors, new components, the token test list; screen flow in 2.2.1|
 
 # 2. System Design
 
@@ -46,15 +48,15 @@ GymRats is a client–server system. Everything that touches the camera runs on 
 
 | Part | Runs on | Does | Code |
 |---|---|---|---|
-| App (Phone A and Phone B) | Android phone · Flutter · MVVM | Camera, ML Kit pose estimation, rep judging with the motion sensors, form feedback after the match, AI battle against RepBot | `gymrats_app/lib` |
-| Battle server | AWS Lightsail · Dart | First-come-first-served matching, ready and start sync, relays rep events and pose keypoints between the two phones, keeps the clock and the score, decides the result | `server/lib`, `server/bin` |
-| REST API | AWS Lightsail · Django REST Framework | Sign-up and log-in (JWT), profile, match history, saved form feedback | `server/accounts`, `server/matches` |
+| App (Phone A and Phone B) | Android phone · Flutter · MVVM | Camera, ML Kit pose estimation, push-up and squat rep judging with the motion sensors, the game score of a bot battle, form feedback after a push-up match, the AI rival at three levels, the rules screen | `gymrats_app/lib` |
+| Battle server | AWS Lightsail · Dart | First-come-first-served matching per exercise, ready and start sync, relays rep events and pose keypoints between the two phones, keeps the clock, grades the reps into game points with the app's own game code, ends a KO, decides the result | `server/lib`, `server/bin` |
+| REST API | AWS Lightsail · Django REST Framework | Sign-up and log-in (JWT), profile with the best per exercise, match history with game points, saved form feedback | `server/accounts`, `server/matches` |
 | Database | SQLite on the same server | Users, matches, form feedback, online battle status | `server/*/models.py` |
 
 The phone talks to the server over two channels. Both go through nginx with HTTPS on one Lightsail instance in Seoul.
 
 * **REST (HTTPS, `/api/`)** is request and response. The app sends its JWT in the `Authorization` header.
-* **WebSocket (WSS, `/ws/v1/battle`)** is one connection that stays open from the lobby to the result. It carries rep events and pose keypoints (at most 10 frames per second, up to 33 joints), never camera video or audio. The full message list is in `docs/iteration-2-protocol.md`.
+* **WebSocket (WSS, `/ws/v1/battle`)** is one connection that stays open from the lobby to the result. It carries rep events with their grade, the server's answer with combo, points and game score, and pose keypoints (at most 10 frames per second, up to 33 joints), never camera video or audio. The full message list is in `docs/iteration-2-protocol.md` (section "Iteration 3 changes" for the game fields).
 
 The battle server also calls Django directly on the same machine (`127.0.0.1`). It checks each player's JWT with the `users/me` endpoint, and it saves the final result through the `internal/` endpoints, which only accept loopback requests with a shared secret. nginx does not forward `/api/internal/` from outside.
 
@@ -66,6 +68,8 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 | WebSocket for the battle, REST for everything else | During a battle both phones push small messages to each other at any time. Accounts and history are plain request and response. |
 | A separate Dart battle server next to Django | The battle server keeps sockets, timers and match state in memory, while Django stays a stateless REST API. Writing it in Dart lets it import the same message definitions as the app (`gymrats_app/lib/shared/battle_protocol.dart`). |
 | The server owns the clock and the score | Both phones start at the same server time and see the same final score, and a rep that arrives after the end does not count. The phone still decides whether a rep is valid, so this version does not protect against a modified app. |
+| One game-scoring code for the phone and the server | `lib/services/game/` and `lib/models/battle_rules.dart` are pure Dart (no Flutter import). `BattleViewModel` scores a bot battle with them on the phone, and the battle server imports the same files, so both sides grade, combo, fever and KO the same way. The server build therefore packs `battle_rules.dart`, `game_score.dart` and `player_game_score.dart` with `server/` (`source.tar` in `server/deploy/install-battle.sh`). Deploy order: Django (`migrate`) → battle server → app. |
+| One judge interface for every exercise | `ExerciseRepJudge` (`update`, `reset`, `abandon`, `minLikelihood`, `passDepth`) with `judgeFor(exercise)`: the push-up judge through `PushUpJudgeAdapter`, the squat judge `SquatRepJudge`. The counter, the game layer and the bot read only the interface, so a third exercise needs a judge and a setup rule, nothing else. |
 | SQLite | Iteration 2 testing expects fewer than five players at once on one server, and SQLite needs no separate database process. The database URL is a setting (`dj-database-url`), so it can move to PostgreSQL later. |
 | MVVM with interfaces at the edges | Screens get their state from view models. Services sit behind interfaces (`UserRepository`, `AuthRepository`, `Matchmaker`, `OpponentSource` and the stores), so tests and offline versions swap the implementation without touching the screens. The online battle screen uses `OnlineBattleSession` directly, because the server owns that battle's clock and score. |
 
@@ -82,6 +86,7 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 | `permission_handler` | Camera permission and the shortcut to Android settings |
 | `webview_flutter` + bundled three.js | 3D avatars (opponent in battle, preview in Profile) |
 | `fl_chart` | Charts on the form feedback screen |
+| (no new package in Iteration 3) | `pubspec.yaml` only adds the `assets/images/` folder; CI runs Flutter 3.47.5 / Dart 3.13.4 and Python 3.12 (`.github/workflows/tests.yml`) |
 | Django, Django REST Framework, SimpleJWT, bcrypt, gunicorn, dj-database-url | REST API, JWT log-in, password hashing, app server, database URL setting |
 
 ---
@@ -102,6 +107,11 @@ The three figures show the main classes and the interfaces between them, so that
 * AI battle: `BattleScreen` creates `BattleViewModel`, which gets the other side's reps from `OpponentSource` (`BotOpponent`).
 * Online battle: `OnlineBattleScreen` drives `RepCounterViewModel` and `OnlineBattleSession` directly, because the server owns the clock and the score.
 * Changes to the judging rules stay inside `RepJudge` (and `SetupChecker` for setup). Screens only read `RepEvent` and `RejectReason`.
+* Game layer (Iteration 3, `services/game/`): `BattleGame` turns each `RepEvent` into a `GameRepScore` (`GameGrade` average / good / excellent, combo bonus, fever multiplier) and keeps a `PlayerGameScore` per side; `BattleRules` (`models/battle_rules.dart`) holds the numbers (2.3.4a). `BattleViewModel` runs it for a bot battle and ends the round on a KO through `RepCounterViewModel.finish()`; online, `OnlineBattleSession` only mirrors the server's `combo`, `points` and `game_score` and reads `fever_start_ms`, `ko_lead` and `average_points` from `match.found`. `RepCounterViewModel(exercise:, exerciseJudge:)` exposes `passDepth`, which the game and the bot use for the Excellent depth.
+* Exercises: `ExerciseType.pushUp | squat` runs through the whole flow (`SetupViewModel(exercise:)`, `SetupChecker(exercise:)`, `RepCounterViewModel(exercise:)`, `BattleScreen`, `OnlineLobbyScreen(exercise:)`, `ResultScreen`). The bot squat battle uses `SquatDemoJudge`, the online squat battle `judgeFor(squat)` → `SquatRepJudge`; both report `passDepth` 0.75 (2.3.2).
+* Bot levels: `BotDifficulty` (beginner / intermediate / expert, 2.3.4) travels as `BotMatchRequest(exercise, difficulty)` into `MatchingViewModel`, `Opponent.difficulty` and `BotOpponent.forMatchup(matchup, passDepth:)`; `Matchup.rematch` keeps both for "다시 매칭".
+* Rules screen: `HelpScreen` (three `HelpPage`s from `widgets/help_rules.dart`, pictures in `widgets/help_pictures.dart`) is shown by `GymRatsApp` once after sign-up through `HelpViewModel` / `HelpGate` (`checking → rules → home`) backed by `RulesSeenStore` (`SecureRulesSeenStore` per account, `MemoryRulesSeenStore` in tests), and from "?" on Home through the `/help` route.
+* Home and sheets: `HomeScreen` shows two `BattleModeCard`s; `showExerciseSheet` (`ExerciseSheet`, `ExercisePictogram`, the best per exercise from `UserProfile.bests`) and `showBotDifficultySheet` (`BotDifficultySheet`, `BotDifficultyPicture`) are modal bottom sheets that return the choice; `HomeScreen` skips its reload while a sheet is open.
 * Safety warning: for every match, bot or online, `VersusScreen` opens `SafeWarningDialog` (`widgets/safe_warning_dialog.dart`, pushed with `safeWarningRoute` / `showSafeWarning`) before the pose setup, and the setup starts only after it closes. Online, `OnlineLobbyScreen` passes `warningAutoClose` (5 s), so the warning never uses up the 60 s ready deadline (2.3.1). Back on the warning asks whether to leave, as back on the screen does.
 
 **Figure 2. Accounts, home, history, and profile**
@@ -110,7 +120,8 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" />
 </p>
 
-* `main()` creates the repositories once and passes them to `GymRatsApp`, which hands `UserRepository`, `Matchmaker` and the form report store down with Provider. Screens do not create repositories.
+* `main()` creates the repositories once and passes them to `GymRatsApp`, which hands `UserRepository`, `Matchmaker`, `RulesSeenStore` and the form report store down with Provider. Screens do not create repositories.
+* **Screen flow (Iteration 3).** `LoginScreen` → (sign-up) `HelpScreen` once → `HomeShellScreen` (tabs 홈, 기록). Home card 온라인 1v1 → `ExerciseSheet` → `/online-battle` (`OnlineLobbyScreen` searches at once) → `VersusScreen` → `SafeWarningDialog` (closes after 5 s) → `OnlineBattleScreen` (setup, battle, result in one screen) → `FeedbackScreen`. Home card AI 1v1 → `ExerciseSheet` → `BotDifficultySheet` → `/matching` → `/versus` → `SafeWarningDialog` → `/match-setup` (`SetupScreen`) → `/battle` → `/result` ("다시 매칭" → `/matching` with `Matchup.rematch`) → `/feedback`. History rows → `/feedback` (push-up rows only). Home "?" → `/help`; Home profile icon → `/profile`. Closing a sheet stays on Home.
 * Every REST call goes through `ApiClient` (the battle WebSocket is opened by `OnlineBattleSession`). `ServerAuthRepository` and `ServerUserRepository` turn JSON into models, so view models never see JSON.
 * A 401 from any request clears the saved token and returns the app to the log-in screen.
 
@@ -122,6 +133,7 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: backend" src="images/class-diagram/backend.png" />
 </p>
 
+* `Match` gained `my_score` and `opponent_score` (nullable, migration `0003_match_scores`), `exercise` may be `squat`, `reason` may be `ko`; `MeView` computes `bests` per exercise with `Max`. The battle server posts `exercise` and each player's `game_score` with the result.
 * `Match` and `MatchFeedback` both belong to a `User` and are joined on `(user, client_id)`. For an online battle, the battle server writes one `Match` row per player with `client_id = result_id`, and the phone uploads the form report under the same id.
 * `OnlineBattle` is written when a battle starts, so after a battle-server restart the lost battles are marked void instead of getting a guessed result.
 * The battle server keeps matches in memory (`_Match`, `_Player`). It reaches Django only through `ApiAuthenticator` (JWT check) and `HttpResultStore` (results).
@@ -140,7 +152,7 @@ Two phones and the battle server follow the message sequence below. The full con
 
 | Item | Value | Set in |
 |---|---|---|
-| Battle length | 30 s, timed by the server | `BattleServer.durationMs` |
+| Battle length | 30 s, timed by the server: 20 s base, then fever ×2 to the end | `BattleServer.durationMs`, `BattleRules.feverStart` |
 | Start countdown | 3 s after both players are ready | `countdownMs` |
 | Ready deadline | 60 s after `match.found`; otherwise `match.cancelled` (`ready_timeout`) | `readyTimeoutMs` |
 | Reconnect grace | 10 s; the battle clock keeps running | `reconnectMs` |
@@ -154,13 +166,14 @@ Rules both sides rely on:
 
 * **Identity:** the server takes the player id and nickname from the JWT, which it checks with Django's `users/me` endpoint on the same machine, never from a message. A second connection with the same account closes the first, so a player cannot match against himself.
 * **Rep numbers:** `rep_seq` starts at 1 for each player in each match and counts valid and rejected reps. The server accepts only the next number. A repeated number with the same content gets the stored answer again (different content gets `REP_CONFLICT`). A gap gets `REP_OUT_OF_ORDER`, and the phone resends its unanswered reps in order. Scores are counted by the server; the phone never sends a score.
+* **Exercise and grade (Iteration 3):** `queue.join` carries `exercise` (`push_up` | `squat`) and players are paired only within the same exercise, first come first served; `match.found` and `match.snapshot` carry `exercise`, `fever_start_ms` (20000), `ko_lead` (100) and `average_points` (5), and the app turns the game UI on only when `fever_start_ms` is present. `rep.submit` may carry `grade` (`average` | `good` | `excellent`; `average` only with `valid: false` and `reason: insufficient_depth`, else `INVALID_PAYLOAD`; no grade on a valid rep means `good`). `rep.accepted` and `rep.updated` answer with `combo`, `points` and `game_score`. The avatar allow-list adds `soma_training`, `soma_active`, `soma_studio`; `battleReasons` adds `shallow_squat` and `stand_up_fully`.
 * **Time:** the phone estimates the server clock with three `clock.sync` round trips and uses the fastest one. A rep counts only if the server receives it before `end_at_ms`.
-* **Results:** `time_up` gives the win to more valid reps, or a draw. Leaving after the start is a `forfeit` loss. Not coming back within 10 s is a `disconnect_timeout` loss. Both players gone, or a server restart, makes the battle `void`: no score is saved, and the battle is marked void in `OnlineBattle`.
+* **Results:** the server ends the battle with `ko` as soon as one player leads by `ko_lead` points (a later `rep.submit` gets `INVALID_STATE`); at `time_up` the higher game score wins, then the higher valid-rep count, else a draw (`PlayerGameScore.compareTo`). Leaving after the start is a `forfeit` loss. Not coming back within 10 s is a `disconnect_timeout` loss. Both players gone, or a server restart, makes the battle `void`: no score is saved, and the battle is marked void in `OnlineBattle`. `match.finished.players[]` carries `game_score`, and the result posted to Django carries `exercise` and both `game_score`s.
 * **Pose frames:** joint coordinates are divided by the camera image size (0 to 1 inside the frame; the server accepts −2 to 3), with depth and a likelihood per joint. The server checks them and relays them to the opponent only; it does not store them.
 
 ### 2.3.2 Rep judging (on-device AI module)
 
-The pose model is Google ML Kit Pose Detection, used as it is (base model, stream mode, no retraining). Our work is deciding which movement counts as one push-up.
+The pose model is Google ML Kit Pose Detection, used as it is (`accurate` model since PR #22, stream mode, no retraining; the `base` model read a straight plank's hip at 127–139° where `accurate` reads 157–170°, at 23–25 instead of 27 fps). Our work is deciding which movement counts as one push-up, and since Iteration 3 one squat.
 
 **Pipeline:** `CameraService` frame → `PoseEstimator` (ML Kit; a frame that arrives while the previous one is still being processed is dropped) → `PoseFrame` with 33 landmarks → `RepJudge.update()` → `RepEvent` → `rejectIfPhoneMoved()` → `RepCounterViewModel.reps`.
 
@@ -172,7 +185,7 @@ The pose model is Google ML Kit Pose Detection, used as it is (base model, strea
 |---|---|---|
 | idle / lost | Elbows (average of both arms, or the one seen) at 155° or more for 0.3 s; the top pose is stored | up |
 | up | Depth 0.35 or more | descending |
-| descending | Depth 1.1 or more | bottom |
+| descending | Depth 1.1 or more, and the shoulders at least 0.68 shoulder widths below the top pose (`minShoulderDrop`, PR #22: a head nod alone is not a bottom) | bottom |
 | descending | Back to depth 0.25 or less | up (rep closed, see below) |
 | bottom | Back to depth 0.25 or less with straight arms | up (rep closed) |
 | any | No frame with the nose for more than 0.5 s, or an attempt longer than 12 s | lost or idle (attempt dropped) |
@@ -186,9 +199,9 @@ The pose model is Google ML Kit Pose Detection, used as it is (base model, strea
 | Result | Rule | Message (online / AI battle) |
 |---|---|---|
 | `armsStraight` | Hips folded (the first or third `kneesDown` rule) and the elbows never went below 160° during the rep (cat pose) | Bend your arms / 팔을 굽혀서 내려요 |
-| `kneesDown` | Hip angle below 110° in 3 frames in a row; or knees next to the hands (−0.22 to 1.0 shoulder widths) in 3 frames in a row; or, at the top, hips folded 20° more than the user's own plank (the median of the first three straight-arm plank frames; 25° until three are seen; with none seen yet, below 155°) | Knees up / 무릎을 바닥에서 떼요 |
+| `kneesDown` | Knees next to the hands (−0.22 to 1.0 shoulder widths) in 3 frames in a row; or a kneeling bow (hips far behind the hands, `bowHipHandGap` −0.6, with the torso dropped at most 0.3 and the hips risen, `bowHipRise`); or shins lifted off the floor at the top (`maxShinLiftGap` −0.2); or, at the top, hips folded 20° more than the user's own plank (the median of the first three straight-arm plank frames; 25° until three are seen; with none seen yet, below 155°). The old "hip angle below 110°" rule was removed in PR #22 | Knees up / 무릎을 바닥에서 떼요 |
 | `notFloorPushUp` | At least 3 frames with the hips seen, and in all of them the torso upright (torso drop above 1.2), as in a wall push-up | Floor push-up / 바닥에서 푸시업해요 |
-| `bellyDown` | At least 3 bottom frames with the hips seen, and the lowest hip position at hand height (−0.05 to 0.45 shoulder widths) | Hips up / 배를 바닥에서 떼요 |
+| `bellyDown` | At least 3 bottom frames with the hips seen, the lowest hip position at hand height (−0.05 to 0.45 shoulder widths), and the torso sagged at least 1.1 (`minBellyTorsoDrop`, PR #22) | Hips up / 배를 바닥에서 떼요 |
 | `shouldersNotLevel` | Shoulder line steeper than 15° (smoothed, so a one-frame spike is ignored) | Keep shoulders level / 어깨를 수평으로 맞춰요 |
 | `phoneMoved` | Otherwise valid, but the rep closed while the phone was flagged as moved (2.3.3) | Hold the phone still / 폰을 고정해 주세요 |
 | Valid | None of the above | +1 and a beep |
@@ -198,6 +211,10 @@ The messages for the first two cases are Go lower / 가슴을 더 내려요 (`in
 A fast descent is not a reason to reject a rep; it appears in the form feedback instead (2.3.5). `RepJudge` no longer produces `tooFast`; it stays in `RejectReason` so that older records still parse.
 
 `RepJudge` and `SetupChecker` are pure Dart with an injected clock, so the unit tests feed them synthetic frames.
+
+**Recorded cases (PR #22, #16).** `lib/demo/rep_judge_demo.dart` records a set as a `gymrats-pushup-case` v1 file (landmarks, phone tilt and gyroscope per frame, the live verdicts; never an image). `test/fixtures/pushup_cases/` holds 12 labelled sets replayed by `test/services/pose/pushup_error_cases_test.dart` (8 known errors are listed there and in `docs/iteration-3/pushup-error-cases.md`), and `test/ai_eval/` holds the frozen evaluation set of 32 cases with the metrics M1–M3 ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)).
+
+**Exercise interface and the squat judge (PR #18, #19, #27).** `ExerciseRepJudge` has `update(frame)`, `reset()`, `abandon()`, `minLikelihood` and `passDepth`; `judgeFor(ExerciseType)` returns `PushUpJudgeAdapter` (over `RepJudge`, `passDepth` = `bottomDepth` 1.1) or `SquatRepJudge`. The squat is judged from the front: depth = 1 − (thigh length now ÷ thigh length standing), so 0 is standing and 1.0 has the hips at knee height; `passDepth` 0.75, smoothing 65 ms and a 500 ms standing baseline as for push-ups; the reasons are `shallowSquat` (Sit lower / 엉덩이를 무릎 높이까지 내려요) and `standUpFully` (Stand up tall / 끝까지 일어나요). A squat `RepEvent` has no elbow angle, so a squat never earns Average points, and Excellent is `maxDepth ≥ 1.6 × 0.75 = 1.2` (`SquatDemoJudge` records `maxDepth` since PR #27). The design note with the figures is `docs/iteration-3/squat-judge-design.md`.
 
 ### 2.3.3 Pose setup and phone placement
 
@@ -211,7 +228,8 @@ A fast descent is not a reason to reject a rep; it appears in the form feedback 
 | Distance | Body box between 35% and 90% of the frame | Move back a little. / Move closer to the camera. |
 | Facing | Nose and both eyes seen, the eyes on opposite sides of the nose, and the nose within a quarter shoulder width of the shoulder midpoint | Face the camera. |
 | Body parts | Head, both shoulders, elbows and hands visible | e.g. Hands not visible. / Elbows and hands not visible. |
-| Push-up position | Both elbows at 155° or more; with hips seen, not upright | Get into a push-up with straight arms. |
+| Push-up position | Both elbows at 155° or more; with hips seen, not upright (torso drop at most 1.5 since PR #22) | Get into a push-up with straight arms. |
+| Squat position (Iteration 3) | Head, shoulders, hips, knees and feet visible, standing upright (`SetupReason.notStanding`); the phone upright 2–3 m in front | 정면을 보고 전신이 보이도록 서 주세요. |
 
 All checks passing for 1.5 s makes the player ready; failing for 0.5 s clears it. In the AI battle the round starts by itself 3 s after ready (or on Start). In the online battle the phone sends `match.ready` by itself after 3 s, and the server starts the battle when both players are ready.
 
@@ -219,11 +237,38 @@ When the round starts, `PhoneTiltMonitor.lock()` stores the angle; reopening the
 
 ### 2.3.4 Battle against the AI
 
-The AI battle runs entirely on the phone. `BotMatchmaker` "finds" RepBot after 3 s. `BotOpponent.planRound()` plans the whole round at the start: 10 to 14 valid reps in 30 s, 0 to 2 rejected ones, gaps that widen towards the end (the bot tires), and no rep in the first 2 s or the last 1.5 s. The 30-second round is timed on the phone by `RepCounterViewModel`. At time up `BattleViewModel` saves the match with `UserRepository.saveMatch()` (`POST /api/matches`, a random `client_id` made on the phone, the form report attached).
+The AI battle runs entirely on the phone. `BotMatchmaker` "finds" the bot after 3 s. `BotOpponent.planRound()` plans the whole round at the start by the chosen level (`BotDifficulty`, PR #24): gaps that widen towards the end (the bot tires), no rep in the first 2 s or the last 1.5 s, and a depth drawn from `passDepth` of the chosen exercise.
+
+| Level | Valid reps | Rejected | Excellent share | Combo chance | Mean score (20 000 rounds) |
+|---|---|---|---|---|---|
+| 초보 (beginner) | 5–7 | 1–3 | 0 % | 0 | 76 |
+| 중수 (intermediate) | 8–10 | 0–2 | 10 % | 0.08 | 123 |
+| 고수 (expert) | 10–14 | 0–2 | 20 % | – | 174 (the Iteration 2 RepBot) |
+
+The bot is named "AI 봇 · 초보" (중수, 고수) on the match-found, battle, result and history screens. The 30-second round is timed on the phone by `RepCounterViewModel`, and `BattleViewModel` scores it with `BattleGame` (2.3.4a); a KO ends the round through `counter.finish()`. At the end `BattleViewModel` saves the match with `UserRepository.saveMatch()` (`POST /api/matches` with `my_score`, `opponent_score`, `outcome` and `reason`, a random `client_id` made on the phone, the form report attached for a push-up battle; a squat battle is saved without a report).
+
+### 2.3.4a Battle game rules (Iteration 3)
+
+Defined in `docs/iteration-3/battle-rules.md` (Woohyun, decided 2026-10-28, Average added 2026-11-01) and coded in `lib/models/battle_rules.dart`; the same rules apply to the bot battle (scored on the phone) and the online battle (scored by the server).
+
+| Item | Value | `BattleRules` |
+|---|---|---|
+| Round | 30 s = 20 s base + 10 s fever | `battleDuration`, `feverStart` 20 s |
+| Good | a counted rep, 10 points | `goodPoints` |
+| Excellent | a counted rep with `maxDepth ≥ 1.6 × passDepth` (push-up 1.76, squat 1.2), 15 points | `excellentPoints`, `excellentDepthRatio` |
+| Average | a push-up rejected for depth whose elbows bent to 120° or less, 5 points, not a counted rep | `averagePoints`, `averageMaxElbowAngle` |
+| Combo | +5 for a counted rep within 1.5 s of the previous counted rep; a rejected or Average rep breaks it | `comboBonus`, `comboWindow` |
+| Fever | every point ×2 from 20 s to the end | `feverMultiplier` |
+| Health bar | starts at 50:50, moves 0.5 percentage points per point of difference | `barShare()` |
+| Danger | the screen edge flashes red while 60 or more points behind | `dangerLead` |
+| KO | the round ends as soon as one player leads by 100 | `koLead` |
+| Winner at time-up | game score, then counted reps, then draw | `PlayerGameScore.compareTo` |
+
+Rep times are round elapsed times (`RepRecord.at`, `elapsed_ms`), not `RepEvent.at`. Rep points: (grade + combo) × fever, so Good 10 / 20, Good with combo 15 / 30, Excellent 15 / 30, Excellent with combo 20 / 40, Average 5 / 10. Widgets: `GameHealthBar`, `GameFeverChip`, `GameDangerEdge`, the "+15 GOOD · 콤보 6" label in `BattleScorePanel`, the K.O. overlay in `TimeUpOverlay`.
 
 ### 2.3.5 Form feedback
 
-While the battle runs, `RepCounterViewModel` records a `FormSample` every 100 ms (depth, both elbow angles, shoulder tilt, torso drop, hip angle, shoulder drop, elbow spread, hand span), up to 40 stick-figure poses of the reps, and up to 4 example poses for the findings. At the end `BattleViewModel` (AI battle) or `OnlineBattleScreen` (online battle, only when it ends by `time_up`) builds a `FormReport` with one `RepRecord` per judged rep. No image is ever stored.
+While the battle runs, `RepCounterViewModel` records a `FormSample` every 100 ms (depth, both elbow angles, shoulder tilt, torso drop, hip angle, shoulder drop, elbow spread, hand span), up to 40 stick-figure poses of the reps, and up to 4 example poses for the findings. At the end `BattleViewModel` (AI battle) or `OnlineBattleScreen` (online battle, when it ends by `time_up` or `ko`) builds a `FormReport` with one `RepRecord` per judged rep; a KO shortens the report's round length to the whole seconds played. Push-up battles only: a squat battle has no form report and no feedback screen (Iteration 4). No image is ever stored.
 
 `FormAnalyzer.analyze()` turns the report into findings. A rule without enough data says nothing instead of guessing.
 
@@ -251,19 +296,19 @@ Base URL `https://52.78.38.225/api`. Every request except sign-up, log-in and `/
 |---|---|---|---|
 | POST | `/auth/signup` | `nickname` (1–12), `login_id` (`^[a-z0-9_]{4,20}$`), `password` (8–64) | 201 `{token, user}`; 409 `login_id_taken` |
 | POST | `/auth/login` | `login_id`, `password` | 200 `{token, user}`; 401 `invalid_credentials` (same answer for a wrong id or password) |
-| GET | `/users/me` | – | `{id, login_id, nickname, best_reps, last_match}` |
-| GET | `/matches` | `limit` (1–50, default 20), `before` (cursor) | `{items: [match + has_feedback + feedback_summary], next_before}`, newest first; 400 `invalid_cursor` for an unknown cursor |
-| POST | `/matches` | `client_id`, `exercise` (`push_up`), `opponent_name`, `my_reps`, `opponent_reps`, `played_at`, optional `feedback` | 201 created, 200 if the same `client_id` was already saved (safe to retry); 409 `online_result` for an online battle's id |
+| GET | `/users/me` | – | `{id, login_id, nickname, best_reps, bests, last_match}`; `bests` is `{"push_up": {"score": 150, "reps": 20}, "squat": {...}}` with one entry per exercise played (score and reps may come from different battles); `best_reps` stays for older apps |
+| GET | `/matches` | `limit` (1–50, default 20), `before` (cursor) | `{items: [match + has_feedback + feedback_summary], next_before}`, newest first; each match carries `my_score` and `opponent_score` (null for rows saved before Iteration 3); 400 `invalid_cursor` for an unknown cursor |
+| POST | `/matches` | `client_id`, `exercise` (`push_up` or `squat`), `opponent_name` (up to 40, e.g. "AI 봇 · 초보"), `my_reps`, `opponent_reps`, `played_at`, optional `my_score` and `opponent_score` (both or neither, 0–100000), optional `outcome` (`win`/`loss`/`draw`) and `reason` (`time_up`/`ko`), optional `feedback` | 201 created, 200 if the same `client_id` was already saved (safe to retry); 409 `online_result` for an online battle's id; 422 `both scores or neither`. Without `outcome` the server derives it from the reps |
 | PUT | `/matches/feedback/{client_id}` | `summary`, `report` (at most 512 KB) | 201 or 200; 404 for a malformed `client_id` |
 | GET | `/matches/{id}/feedback` | – | `{match_id, summary, report}`; 404 `not_found` |
-| POST | `/internal/battles/start`, `/internal/results`, `/internal/battles/void`, `/internal/battles/recover` | battle server only, not under `/api` | Called on `127.0.0.1:8000` with the shared secret in `X-Results-Secret` (no JWT); nginx returns 404 for `/api/internal/` |
+| POST | `/internal/battles/start`, `/internal/results`, `/internal/battles/void`, `/internal/battles/recover` | battle server only, not under `/api`; `/internal/results` carries `exercise`, `reason` (may be `ko`) and each player's optional `game_score` (saved only when both players have it) | Called on `127.0.0.1:8000` with the shared secret in `X-Results-Secret` (no JWT); nginx returns 404 for `/api/internal/` |
 
 ### 2.3.7 Database
 
 SQLite through the Django ORM (`server/accounts/models.py`, `server/matches/models.py`); Figure 3 shows the tables.
 
 * **User:** `login_id` is unique; the password is stored as a bcrypt hash (`BCryptSHA256PasswordHasher`).
-* **Match:** one row per player per battle. `(user, client_id)` is unique, which makes saving idempotent. History reads by `(user, -played_at, -id)`, which has an index.
+* **Match:** one row per player per battle. `(user, client_id)` is unique, which makes saving idempotent. History reads by `(user, -played_at, -id)`, which has an index. Iteration 3 (migration `0003_match_scores`, 2026-11-02) adds `my_score` and `opponent_score` (`PositiveIntegerField`, null for rows saved before), `exercise` may be `squat`, and `reason` gains `ko`; nothing is backfilled.
 * **MatchFeedback:** keyed like `Match` by `(user, client_id)` and joined on read, so the report may arrive before or after the match row.
 * **OnlineBattle:** written as `active` at `match.start`. When the battle server restarts, it asks `/internal/battles/recover`, and the battles it lost become `void` instead of getting a guessed result.
 
@@ -271,8 +316,8 @@ SQLite through the Django ORM (`server/accounts/models.py`, `server/matches/mode
 
 The opponent is never shown from video. Each phone sends its joint coordinates (`pose.frame`), and the other phone draws the opponent's chosen avatar in that pose.
 
-* 25 avatars (`AvatarModel`, protocol ids `avatar_01` to `avatar_25`): free models by third-party authors (CC0 and CC BY 4.0, including Kenney packs), credited in `assets/avatar/ATTRIBUTION.txt`. The choice is saved per account on the phone and sent with `queue.join`; the server accepts only known ids.
-* `PoseAvatarView` renders the GLB model with a bundled three.js page inside a WebView. Nothing is loaded from the network.
+* Three SOMA sportswear avatars since PR #25 (`AvatarModel.somaTraining`, `somaActive`, `somaStudio`: SOMA 네이비 트레이닝 / 코랄 액티브 / 세이지 스튜디오, category 운동복, SOMA · NVIDIA · CC BY 4.0, `assets/avatar/SOMA-LICENSE.txt`). Profile offers only these three; a saved choice among the 25 older models (`avatar_01` to `avatar_25`, CC0 and CC BY 4.0, credited in `assets/avatar/ATTRIBUTION.txt`) is moved to navy when Profile opens, while the server still accepts the old ids for older apps. The choice is saved per account on the phone and sent with `queue.join`.
+* `PoseAvatarView(exercise:, opponentView:)` renders the GLB model with a bundled three.js page inside a WebView. Nothing is loaded from the network. Since PR #26 the opponent is shown from about a 45° side view: for push-ups the avatar moves on a fixed-contact rig (hands and feet on the floor) driven by the opponent's shoulder depth (`ShoulderDepthTracker`, 5 samples over 450 ms) and a knee estimate (`LiveKneeTracker`) from `avatar_pose_payload.dart`; for squats it follows the live pose.
 * When no new frame arrives for 500 ms, the avatar stops following and the panel shows the waiting state.
 
 ### 2.3.9 Privacy, security, and latency
@@ -307,6 +352,8 @@ The owner reviews changes to their area, and a change across areas goes through 
 | Matching, battle server, online battle UI, avatars, HTTPS | `services/online/`, `shared/battle_protocol.dart`, `server/lib/`, `server/bin/`, avatar widgets, `server/deploy/` (battle service, nginx HTTPS, certificate renewal) | Sangwoo Hahn |
 | AWS server, wiki documents, wireframe, test plan | The Lightsail instance, the wiki | Woohyun Song (PM) |
 
+Iteration 3 owners, from the merged pull requests: Woohyun Song — battle rules (#13), safety warning (#15), battle game (#20), Average (#23), rules screen (#21), bot levels (#24), score history (#28), Home (#29); Sangwoo Hahn — squat design and judge (#18, #19), squat battles and matching per exercise (#17, #27), SOMA avatars (#25), opponent view (#26); Hyunwoo Song — push-up recordings and judge accuracy (#22); Jinyoung Park (PM) — CI (#14), the AI evaluation plan and set (#16, #30), merges, server deploys and these documents. Cross-owner edits were agreed in the PRs (e.g. #20 in `server/matches/`, #28 in `server/accounts/views.py`).
+
 ---
 
 ## 2.4 Design Patterns
@@ -315,7 +362,8 @@ The full write-up, with code and the reasons for each choice, comes in Iteration
 
 * **MVVM:** screens (`screens/`) show state and forward taps; view models (`viewmodels/`, `ChangeNotifier`) hold the state; services and models do the work. The exception is `OnlineBattleScreen`, which also builds and uploads its form report.
 * **Repository:** `AuthRepository` and `UserRepository` hide where data lives (server or memory) from the view models.
-* **Strategy through interfaces:** `OpponentSource`, `Matchmaker`, `FormReportStore`, `TokenStore`, `AvatarStore` and, on the server, `BattleResultStore` each have a production implementation and a test or offline one.
+* **Strategy through interfaces:** `OpponentSource`, `Matchmaker`, `FormReportStore`, `TokenStore`, `AvatarStore`, `RulesSeenStore` and, on the server, `BattleResultStore` each have a production implementation and a test or offline one. `ExerciseRepJudge` with `judgeFor(exercise)` chooses the judge per exercise, and `BotDifficulty` chooses the bot's plan.
+* **Adapter:** `PushUpJudgeAdapter` wraps the existing `RepJudge` behind `ExerciseRepJudge` without changing it (candidate for the Iteration 5 write-up, with the strategy above).
 * **Observer:** view models notify screens through `ChangeNotifier` and Provider; reps flow as a `Stream<RepEvent>`.
 * **State machine:** `RepJudge` (`RepPhase`) and the battle server's match status (`preparing → scheduled → playing → finished | cancelled | void`).
 
@@ -325,7 +373,7 @@ The full write-up, with code and the reasons for each choice, comes in Iteration
 
 Every screen uses one set of colors, fonts, text sizes, spacing, and corner radius. The source of truth in code is `gymrats_app/lib/theme/app_theme.dart`. The wireframe in [Requirements 7](Requirements-and-Specifications#7-user-interface-requirements) shows where things go on each screen; this section says which color, font, size, and spacing to use. When the two disagree, this section wins and the wireframe is updated.
 
-**Status (2026-10-22).** In the code: the colors, fonts, `AppSpacing`, `AppRadius`, the card and input themes, and a token test for the newer screens (2.5.9). Not yet in the code: the text size scale (2.5.4), the pose setup screen changes (2.5.8), and the move of most older screens and widgets onto the tokens (2.5.9). Until then, some screens break the rules below, e.g. the online battle timer does not turn amber in the last 5 seconds.
+**Status (2026-11-03).** In the code: the colors (with `fever` and `danger` since PR #20), fonts, `AppSpacing`, `AppRadius`, the card and input themes, and a token test that now also covers the rules screen, the safety warning, the game widgets, the bot level and exercise sheets and the battle mode card (2.5.9). Not yet in the code: the text size scale (2.5.4), the pose setup screen changes (2.5.8), and the move of the older screens onto the tokens (2.5.9).
 
 ### 2.5.1 Rules
 
@@ -350,9 +398,11 @@ Every screen uses one set of colors, fonts, text sizes, spacing, and corner radi
 | `AppColors.accent` | `#C6FF3D` | Lime. The player ("me"), the main action, a counted rep, the ready state |
 | `AppColors.opponent` | `#FF4F81` | Pink. The opponent only |
 | `AppColors.warning` | `#FFB547` | Amber. A rejected rep, "needs improvement", the last 5 seconds of a battle, form errors, camera and permission problems |
+| `AppColors.fever` | `#3DE8FF` | Cyan. The clock and the time bar during fever (until the last 5 seconds) and the "FEVER ×2" chip |
+| `AppColors.danger` | `#FF3B30` | Red. Only the battle's danger edge and its icon on the rules screen |
 
 * Lime always means the player or the next action. Pink always means the opponent (a LOSE badge in history is pink too) and is never used for buttons or errors.
-* There is no green and no red. Success is lime, and every problem is amber.
+* There is no green. Success is lime, every form or connection problem is amber, and red is reserved for the danger edge of the game (being 60 points behind), never for errors or buttons.
 * Over the camera preview, use `background` at 0.6 alpha behind buttons and at 0.85 alpha behind panels.
 
 ### 2.5.3 Fonts
@@ -418,9 +468,12 @@ Values in the older screens that are not steps (1, 2, 3, 5, 6, 7, 10, 14, 18, 28
 
 ### 2.5.7 Components
 
-* **Main action:** `AccentButton` (lime, radius 18, `headlineSmall` label, optional `bodyMedium` hint, 28 px arrow). At most one per screen, at the bottom. Examples: 온라인 1v1 대결, 로그인, 가입하기.
-* **Other buttons:** Material `FilledButton` (lime fill, `background` text) for actions in dialogs and error states, such as 다시 시도; `OutlinedButton` for a second choice, such as AI와 1v1 대결; `TextButton` for links, such as 처음이신가요? 회원가입.
-* **Cards:** the theme's `Card` (`card` fill, 1 px `border`, radius 18) with 16 padding. History rows use `MatchRecordCard`.
+* **Main action:** `AccentButton` (lime, radius 18, `headlineSmall` label, optional `bodyMedium` hint, 28 px arrow). At most one per screen, at the bottom. Examples: 자세 세팅 시작, 로그인, 가입하기, 다음 / 시작하기 on the rules screen. Home has none since PR #29: its main action is the lime-edged `BattleModeCard`.
+* **Battle mode cards (Home):** `BattleModeCard` with a picture band over a title and one line; the main card (온라인 1v1) has a 2 px `accent` border and an `accent` band at 0.08 alpha, the other (AI 1v1) a `cardHigh` band. A tap anywhere on the card acts.
+* **Bottom sheets:** `showExerciseSheet` and `showBotDifficultySheet` (`showModalBottomSheet`, `card` fill, drag handle, radius `AppRadius.sheet`, `headlineMedium` title with a `bodyMedium` subtitle), with one `cardHigh` card per choice (drawing, name, best or rep range); the choice closes the sheet, closing without a choice returns null. Two deliberate deviations from the card rule: `cardHigh` fill at rest and 8 side padding.
+* **Game widgets:** `GameHealthBar` (lime versus pink with "나 N% / 상대 N%" and "+N" pops), `GameFeverChip` (dark text on `fever`), `GameDangerEdge` (a red flashing frame; steady when animations are off), the grade label "+15 GOOD · 콤보 6" and the rejection banner "카운트 안 됨 · 이유" in `BattleScorePanel`, the K.O. text in `TimeUpOverlay`.
+* **Other buttons:** Material `FilledButton` (lime fill, `background` text) for actions in dialogs and error states, such as 다시 시도 and 확인 on the safety reminder; `OutlinedButton` for a second choice, such as 홈으로 and 자세 피드백 보기 on the result; `TextButton` for links, such as 처음이신가요? 회원가입 and 건너뛰기.
+* **Cards:** the theme's `Card` (`card` fill, 1 px `border`, radius 18) with 16 padding. History rows and the Home list use `MatchRecordCard`: a 승 / 패 badge, "vs <opponent>" over "<exercise> · <date>" and the feedback summary, and both scores on the right as game points ("150 : 90") or, for a match without points, reps ("3회 : 5회").
 * **Input fields:** the theme's input decoration: filled with `card`, radius 12, `border` outline, `accent` when focused, `warning` with the error text below.
 * **Messages:** `CenteredMessage` for loading errors and empty lists (title, detail, optional 다시 시도); `FormErrorMessage` (amber icon and text) for a form-wide error.
 * **Dialogs:** `card` fill, 1 px `border`, radius 24 (`AppRadius.sheet`), at most 360 wide, a `FilledButton` for the main answer (and a `TextButton` for the other, if any). Examples: `ExitDialog` (게임에서 나갈까요?) and `SafeWarningDialog` (무리하지 마세요), whose picture is `assets/images/safe_warning.png` (1x, 2.0x, 3.0x; drawn for this app).
@@ -477,6 +530,6 @@ The phone placement messages (폰을 더 세워 주세요., 폰이 흔들리지 
 
 ### 2.5.9 Keeping to the standard
 
-* **Test:** `test/design_tokens_test.dart` reads the screen and widget files on its list and fails when it finds a raw color, `fontSize:`, or a bare number in padding, gaps, or radius. It runs with the other unit tests. The list now covers the log-in, sign-up, history, home shell and saved-feedback screens and the auth form and history row widgets and the safety warning dialog; the older screens join it as they move onto the tokens. Most other screens and widgets (home, matching, battle, result, feedback, online battle and lobby, pose setup, the score panel, even `AccentButton`'s padding) still have raw values.
+* **Test:** `test/design_tokens_test.dart` reads the screen and widget files on its list and fails when it finds a raw color, `fontSize:`, or a bare number in padding, gaps, or radius. It runs with the other unit tests. The list covers the log-in, sign-up, history, home shell, saved-feedback and rules screens and the auth form, history row, safety warning, game (health bar, fever chip, danger edge), bot level sheet, exercise sheet and battle mode card widgets; the older screens join it as they move onto the tokens. Most other screens and widgets (home, matching, battle, result, feedback, online battle and lobby, pose setup, the score panel, even `AccentButton`'s padding) still have raw values.
 * **Pull requests:** the reviewer compares the changed screens with the wireframe and this section.
 * **Coding agents (planned):** an instruction file at the repository root (`CLAUDE.md` or `AGENTS.md`) that points to this section, so generated code uses the same names. It is not in the repository yet.
