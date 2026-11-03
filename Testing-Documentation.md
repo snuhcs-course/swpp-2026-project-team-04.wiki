@@ -29,6 +29,7 @@
 |Rev.2.1|2026-11-03|Added the Iteration 3 results so far to 4.2 (all team-plan PRs merged, `main` `e6b16fe`, the heuristic-evaluation build); 5. AI Module Testing: the frozen set, labels and runner (5.1) and the first run with its failure analysis (5.2)|
 |Rev.2.2|2026-11-03|5.2: the run on the pinned `main` commit `dccd84a` (PR #30 merged) and the re-run after the judge tuning of PR #32 (tuned on the same set); 5.3: what the AI testing changed in the app (judge rules and pose model from the first recordings, the Good / Excellent / Average points from the recorded depths and elbow angles, the setup relaxation for far placements, the four judge changes of #32 from the evaluation, the HE clothing advice) and what it leaves to Iteration 4|
 |Rev.2.3|2026-11-03|3.2: the CI revision of PR #14 noted; 4.2 Iteration 3 results moved to the final Iteration 3 `main` (`f03a460`, CI on `a643088`) with the coverage screenshot; 5.1: no additions since freezing|
+|Rev.2.4|2026-11-03|4.2: the test-case bullet shortened to a pointer; 5.2: the two run headings in the per-push format of the members' notes|
 
 # 2. Overview
 
@@ -248,7 +249,7 @@ Commands as in 4.1, run on a clean checkout of `f03a460` (macOS, Flutter 3.47.5 
 <img width="800" alt="GitHub Actions coverage comment on PR #32 (a643088): per-layer table and Django coverage" src="images/testing/iter3-ci-coverage-a643088.png" />
 </p>
 
-- Test cases added or changed in Iteration 3 are listed per PR in the PR bodies (#14–#17, #19–#32) and per push in each member's `docs/testing/iteration-3/<github-id>.md` (`g1fted13.md`, `hyun-1210.md`, `Sangwoo-Hahn.md`, `ishlove77.md` for the PM's CI and AI-evaluation steps). The AI evaluation branch adds `gymrats_app/test/ai_eval/eval_cases_test.dart` (loader: set from kind and position, every placement format, unknown pairs rejected, 4 people × 8 sets, every case labelled rep by rep, set 4 ends counted, scoring, case and set tables, error column) and `ai_eval_test.dart` (the run), 27 tests in `test/ai_eval` with the scorer's; no change under `lib/`.
+- Test cases added or changed in Iteration 3 are listed per PR in the PR bodies and per push in each member's notes under `docs/testing/iteration-3/`.
 
 # 5. AI Module Testing
 
@@ -262,7 +263,7 @@ Plan committed before the first run: `gymrats_app/test/ai_eval/README.md` and `e
 
 ## 5.2 Results
 
-### Re-run after the judge tuning of PR #32 · 2026-11-03 · `main` `269eba7` — tuned on the same set
+#### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the judge tuning of PR #32 (tuned on the same set)
 The four judge changes of PR #32 (5.3) were chosen from these same 32 recordings, so this run is **in-sample**; it is reported beside the first run, not instead of it, and a check on new recordings at other phone angles is Iteration 4 work. Full report: `gymrats_app/test/ai_eval/results/2026-11-03_main-269eba7_after-pr32.md`; Hyunwoo's own run on the branch gave the same numbers.
 
 | Metric | First run (`dccd84a`) | After #32 (`269eba7`) | Threshold | Result |
@@ -273,7 +274,7 @@ The four judge changes of PR #32 (5.3) were chosen from these same 32 recordings
 
 Per person M1: JP 14.3 → 90 %, SWH 20 → 53 %, HS 87.5 → 88 %, HSW 81.8 → 82 %. Per set: set 1 M1 63.3 → 86.7 %, set 7 34.5 → 75.9 %, set 4 M1 0 → 50 % and M3 9.4 → 34.4 %, sets 2, 3 and 5 unchanged (set 2 M3 100 → 94.3 %), set 6 (belly down) unchanged at M2 62.9 %. Cost on the 12 earlier fixtures: 3 cheat reps now count (two head nods, one bow). Still open: belly-down reps (13 of 35 counted, phone angle suspected), the lower-body jitter of SWH set 7, the set 4 and set 8 reasons.
 
-### Run on the pinned `main` commit · 2026-11-03 · `main` `dccd84a` (PR #30 merged)
+#### 2026-11-03 · code at commit `dccd84a` · AI module evaluation, first run on `main` (PR #30 merged)
 Re-run on `main` right after the merge, on the branch `test/ai_eval_results` (full report with the per-set and per-case tables: `gymrats_app/test/ai_eval/results/2026-11-03_main-dccd84a.md`). The numbers are identical to the first run below, as the judge code did not change between `e6b16fe` and `dccd84a`, and to Hyunwoo's independent run during the review of PR #30.
 
 ### First run · 2026-11-03 · branch `test/ai_eval_cases` (labels `08bd2e9`, judge code = `main` `e6b16fe`)
