@@ -7,7 +7,7 @@ Input prompts only, quoted verbatim with author and local time (Asia/Seoul). Age
 | Jinyoung Park (PM) | Claude Code (Fable 5.1, Opus 5.5) | Course Session Exporter archives of the PM sessions, redacted | 97 |
 | Woohyun Song | Claude Code (Opus 5.5) | Course Session Exporter, per step (`docs/ai-collaboration/iteration-3/g1fted13-Prompt-Log.md`) | 76 |
 | Hyunwoo Song | Claude Code (Opus 5.5) | Course Session Exporter (`docs/ai-collaboration/iteration-3/hyun-1210-Prompt-Log.md`) | 127 |
-| Sangwoo Hahn | Claude Code, Codex | Course Session Exporter for Claude Code; Codex prompts copied by the author (`docs/ai-collaboration/iteration-3/Sangwoo-Hahn-Prompt-Log.md`) | 7 |
+| Sangwoo Hahn | Claude Code, Codex | Course Session Exporter for the S1 Claude Code session (7, with time); Codex prompts copied by the author from the chat (12, no time; `docs/ai-collaboration/iteration-3/Sangwoo-Hahn-Prompt-Log.md`). TODO(Sangwoo Hahn): run the Session Exporter for the S3, S3b and S4 sessions | 19 |
 
 ## Jinyoung Park (PM)
 
