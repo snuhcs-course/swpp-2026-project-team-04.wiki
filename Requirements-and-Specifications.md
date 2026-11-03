@@ -24,15 +24,13 @@
 ## 2. Project Abstract
 
 GymRats is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
-Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right.
-GymRats solves both: every workout becomes a short game against a live opponent, and every rep is checked.
-A user signs up, reads the rules once, picks an avatar, chooses push-ups or squats, and is matched with another player online or plays the AI rival at one of three levels.
-The phone stands on the floor, and its camera runs a pose model on the device, so video never leaves the phone.
-A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once, such as "Go lower" or "Knees up".
+Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymRats makes every workout a short game against a live opponent and checks every rep.
+A user signs up, reads the rules once, picks an avatar, chooses push-ups or squats, and is matched online or plays the AI rival at one of three levels.
+The phone stands on the floor and its camera runs a pose model on the device, so video never leaves the phone.
+A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
 Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
-Each player sees a health bar between the scores and the opponent as a 3D avatar copying their real movement.
-At the end, the app shows who won and, for push-ups, a form report with the top issues to fix.
-Every match is saved to the user's history.
+Each player sees a health bar between the scores and the opponent as a 3D avatar copying their movement.
+The result shows who won and, for push-ups, a form report; every match is saved to the user's history.
 
 ## 3. Customer
 
