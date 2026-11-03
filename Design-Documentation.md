@@ -93,7 +93,7 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 
 ## 2.2 Class Diagrams
 
-The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference.
+The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference. The figures are from Iteration 2; the classes added in Iteration 3 (game layer, exercise judge interface and squat judge, bot levels, rules screen, sheets and game widgets) are described in the bullets below and in 2.3, and the figures are redrawn at the close of Iteration 3.
 
 ### 2.2.1 Frontend
 
@@ -340,6 +340,11 @@ The opponent is never shown from video. Each phone sends its joint coordinates (
 | Saving results | Idempotent `client_id` / `result_id` | A retried request after a timeout never saves a battle twice. |
 | History paging | Cursor (`before` = last id), not page numbers | A new battle saved while scrolling does not shift the pages. |
 | Online scores | Counted by the server | Both phones end with the same result. |
+| Pose model (Iteration 3) | ML Kit `accurate` instead of `base` | The base model misread a straight plank's hip angle (127–139°) and rejected normal reps as knees down; `accurate` costs about 2–4 fps and stays above the 15 fps requirement. |
+| Game scoring code (Iteration 3) | One pure-Dart library used by the phone and the battle server | A bot battle and an online battle must give the same points for the same reps; copying the rules into the server would drift. |
+| Bot plan (Iteration 3) | The whole round is planned at the start from the chosen level | The bot's pace, mistakes and combos are reproducible for a seed, which keeps the three levels testable and fair. |
+| Matching per exercise (Iteration 3) | One queue per exercise, first come first served | A push-up player must never be paired with a squat player; a shared queue with a filter would starve the rarer exercise. |
+| Personal best (Iteration 3) | Computed by the server from the saved matches (`bests`) | No extra table to keep in sync; old rows without points fall back to reps. |
 
 ### 2.3.11 Who owns what
 

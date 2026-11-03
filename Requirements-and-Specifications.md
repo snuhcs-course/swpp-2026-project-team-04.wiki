@@ -26,14 +26,13 @@
 GymRats is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
 Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right.
 GymRats solves both: every workout becomes a short game against a live opponent, and every rep is checked.
-A user signs up, reads the game rules once, picks one of three sportswear avatars, chooses push-ups or squats, and is matched with another player online or plays the AI rival RepBot at one of three levels.
-The phone stands on the floor (or 2 to 3 m away for squats), and its camera runs a pose model on the device, so video never leaves the phone.
-A rep counts only when the body goes low enough and comes all the way back up.
-A rejected rep shows the reason at once, such as "Go lower" or "Knees up", and moving the phone voids the rep.
-Every counted rep earns game points by how well it was done, a combo adds more, the last 10 seconds are a fever time that doubles every point, and a lead of 100 points ends the battle by KO.
-During the battle, each player sees a health bar between the two scores and the opponent as a 3D avatar that copies the opponent's real movement.
-When time is up, the app shows who won with both scores and, for push-ups, a form report with depth and elbow-angle charts, a per-rep record, and the top issues to fix.
-Every match and its report are saved to the user's history on the server, so progress can be checked on any phone.
+A user signs up, reads the rules once, picks an avatar, chooses push-ups or squats, and is matched with another player online or plays the AI rival RepBot at one of three levels.
+The phone stands on the floor, and its camera runs a pose model on the device, so video never leaves the phone.
+A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once, such as "Go lower" or "Knees up".
+Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
+Each player sees a health bar between the two scores and the opponent as a 3D avatar that copies their real movement.
+At the end, the app shows who won and, for push-ups, a form report with charts, a per-rep record, and the top issues to fix.
+Every match is saved to the user's history on the server.
 
 ## 3. Customer
 
@@ -49,6 +48,7 @@ Experienced lifters can play too, but they are not the group we design for.
 **Specific customer types**
 * **The bored quitter:** Knows push-ups are good for them but stops after a few days of solo workouts. Plays a quick match whenever they have a minute, and the live opponent gives them a reason to come back.
 * **The unsure beginner:** Worries about doing push-ups wrong (half reps, knees on the floor) and does not want a gym or a personal trainer. Uses the rep-by-rep judging and the post-match feedback to learn proper form.
+* **The not-yet-able:** Cannot do many push-ups yet. Starts with squat battles and the beginner-level AI rival, and moves up as the bar and the points show progress.
 
 ## 4. Competitive Landscape
 
@@ -62,6 +62,9 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 | Opponent shown as an avatar that follows their real movement | X | X | O |
 | Reason shown right away when a rep is not counted | X | O | O |
 | Form feedback after the workout | X | O | O |
+| Reps graded and scored as a game (combo, fever, KO) | X | X | O |
+| A second exercise (squats) judged with its own rules | X | O | O |
+| AI rival with selectable levels for solo practice | X | X | O |
 
 ## 5. Functional Requirements
 
@@ -410,7 +413,7 @@ Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle
 * **Blue tag:** a screen shown in another flow image
 
 #### Flow 1. Starting a match (Iteration 3)
-Home → exercise sheet → bot level sheet (AI) or online lobby → matching → match found with the safety reminder → pose setup.
+Home → exercise sheet → bot level sheet (AI) or online lobby → matching → match found with the safety reminder → pose setup; failure cases: Home load failed, connection lost while searching, leaving a match.
 
 ![Flow 1: Starting a match](images/wireframe/iter3/flow-1-start-match.png)
 
