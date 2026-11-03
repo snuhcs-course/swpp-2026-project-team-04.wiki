@@ -34,6 +34,7 @@
 |Rev.2.0|2026-10-22|Iteration 2: new system architecture (phones, Dart battle server, Django REST API and SQLite on AWS Lightsail) with architectural decisions and external libraries; three class diagrams (client battle, client accounts and history, backend); rewrote 2.3 for the online battle protocol, rep judging, setup and phone placement, form feedback, REST API, database, avatars, security and ownership; listed the design patterns in use (2.4); marked what of 2.5 is in the code and what is still planned|
 |Rev.2.1|2026-10-23|Setup and battle share one phone tilt monitor (PR #10), so a lean during the round is rejected (2.2.1, 2.3.3)|
 |Rev.2.2|2026-10-30|Safety warning when a match is found (PR #15): `SafeWarningDialog` on `VersusScreen` and the `assets/images/` folder (2.2.1, 2.5.7, 2.5.9)|
+|Rev.2.4|2026-11-03|2.3.2: the four push-up judge changes of PR #32 from the AI evaluation (bottom by bent elbows, lock-out by the less extended arm, kneel-before-plank check off, bow line −0.9)|
 |Rev.2.3|2026-11-03|Iteration 3 as merged (the architecture figure and the three class diagrams updated with the Iteration 3 classes) (PRs #13–#29, `main` `e6b16fe`): 2.1 architecture rows and decisions for the game layer shared by phone and server, squats and matching per exercise; 2.2 new classes (game, bot levels, exercise judge interface, help, sheets); 2.3.1 protocol fields for the exercise, grades, points, KO and game score; 2.3.2 `accurate` model, PR #22 judge rules, the exercise interface and the squat judge; 2.3.3 squat setup; 2.3.4 bot levels; new 2.3.4a battle game rules; 2.3.5 feedback after KO, push-up only; 2.3.6 API rows for points, bests and squat; 2.3.7 score columns; 2.3.8 three SOMA avatars and the 45° opponent view; 2.3.11 Iteration 3 owners; 2.4 strategy and adapter; 2.5 fever and danger colors, new components, the token test list; screen flow in 2.2.1|
 
 # 2. System Design
@@ -185,9 +186,9 @@ The pose model is Google ML Kit Pose Detection, used as it is (`accurate` model 
 |---|---|---|
 | idle / lost | Elbows (average of both arms, or the one seen) at 155° or more for 0.3 s; the top pose is stored | up |
 | up | Depth 0.35 or more | descending |
-| descending | Depth 1.1 or more, and the shoulders at least 0.68 shoulder widths below the top pose (`minShoulderDrop`, PR #22: a head nod alone is not a bottom) | bottom |
+| descending | Depth 1.1 or more and the shoulders at least 0.68 shoulder widths below the top pose (`minShoulderDrop`, PR #22: a head nod alone is not a bottom); or, since PR #32, the elbows at 100° or less with the head at least 0.8 down (`deepElbowAngle`: one tester's normal reps bent the elbows to 68–89° while the head went down only 1.03–1.34; head-nod half reps read 103° or more) | bottom |
 | descending | Back to depth 0.25 or less | up (rep closed, see below) |
-| bottom | Back to depth 0.25 or less with straight arms | up (rep closed) |
+| bottom | Back to depth 0.25 or less with straight arms: the arm average at 155° or more and, since PR #32, the less extended arm at 172° or more in that frame (`lockoutArmAngle`; the average let one bent arm hide behind the other). Coming up short and going down again is `incompleteExtension` | up (rep closed) |
 | any | No frame with the nose for more than 0.5 s, or an attempt longer than 12 s | lost or idle (attempt dropped) |
 
 **How a rep is judged.** It depends on how the attempt ends. An attempt shorter than 100 ms is tracking noise and is dropped in every case.
@@ -199,7 +200,7 @@ The pose model is Google ML Kit Pose Detection, used as it is (`accurate` model 
 | Result | Rule | Message (online / AI battle) |
 |---|---|---|
 | `armsStraight` | Hips folded (the first or third `kneesDown` rule) and the elbows never went below 160° during the rep (cat pose) | Bend your arms / 팔을 굽혀서 내려요 |
-| `kneesDown` | Knees next to the hands (−0.22 to 1.0 shoulder widths) in 3 frames in a row; or a kneeling bow (hips far behind the hands, `bowHipHandGap` −0.6, with the torso dropped at most 0.3 and the hips risen, `bowHipRise`); or shins lifted off the floor at the top (`maxShinLiftGap` −0.2); or, at the top, hips folded 20° more than the user's own plank (the median of the first three straight-arm plank frames; 25° until three are seen; with none seen yet, below 155°). The old "hip angle below 110°" rule was removed in PR #22 | Knees up / 무릎을 바닥에서 떼요 |
+| `kneesDown` | Knees next to the hands (−0.22 to 1.0 shoulder widths) in 3 frames in a row; or a kneeling bow (hips far behind the hands, `bowHipHandGap` −0.6, with the torso dropped at most 0.3 and the hips risen, `bowHipRise`); or shins lifted off the floor at the top (`maxShinLiftGap` −0.2); or, at the top, hips folded 20° more than the user's own plank (the median of the first three straight-arm plank frames; 25° until three are seen). The check before any plank is seen (155°, `defaultKneeHip`) is off since PR #32: one frame latched normal reps whose planks read 160–162°. The bow line is −0.9 since PR #32 (`bowHipHandGap`; with the phone at 79–85° normal reps read −0.74). The old "hip angle below 110°" rule was removed in PR #22 | Knees up / 무릎을 바닥에서 떼요 |
 | `notFloorPushUp` | At least 3 frames with the hips seen, and in all of them the torso upright (torso drop above 1.2), as in a wall push-up | Floor push-up / 바닥에서 푸시업해요 |
 | `bellyDown` | At least 3 bottom frames with the hips seen, the lowest hip position at hand height (−0.05 to 0.45 shoulder widths), and the torso sagged at least 1.1 (`minBellyTorsoDrop`, PR #22) | Hips up / 배를 바닥에서 떼요 |
 | `shouldersNotLevel` | Shoulder line steeper than 15° (smoothed, so a one-frame spike is ignored) | Keep shoulders level / 어깨를 수평으로 맞춰요 |
