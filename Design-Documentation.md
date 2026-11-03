@@ -34,7 +34,7 @@
 |Rev.2.0|2026-10-22|Iteration 2: new system architecture (phones, Dart battle server, Django REST API and SQLite on AWS Lightsail) with architectural decisions and external libraries; three class diagrams (client battle, client accounts and history, backend); rewrote 2.3 for the online battle protocol, rep judging, setup and phone placement, form feedback, REST API, database, avatars, security and ownership; listed the design patterns in use (2.4); marked what of 2.5 is in the code and what is still planned|
 |Rev.2.1|2026-10-23|Setup and battle share one phone tilt monitor (PR #10), so a lean during the round is rejected (2.2.1, 2.3.3)|
 |Rev.2.2|2026-10-30|Safety warning when a match is found (PR #15): `SafeWarningDialog` on `VersusScreen` and the `assets/images/` folder (2.2.1, 2.5.7, 2.5.9)|
-|Rev.2.3|2026-11-03|Iteration 3 as merged (figures: the architecture and the three class diagrams redrawn with the Iteration 3 classes) (PRs #13–#29, `main` `e6b16fe`): 2.1 architecture rows and decisions for the game layer shared by phone and server, squats and matching per exercise; 2.2 new classes (game, bot levels, exercise judge interface, help, sheets); 2.3.1 protocol fields for the exercise, grades, points, KO and game score; 2.3.2 `accurate` model, PR #22 judge rules, the exercise interface and the squat judge; 2.3.3 squat setup; 2.3.4 bot levels; new 2.3.4a battle game rules; 2.3.5 feedback after KO, push-up only; 2.3.6 API rows for points, bests and squat; 2.3.7 score columns; 2.3.8 three SOMA avatars and the 45° opponent view; 2.3.11 Iteration 3 owners; 2.4 strategy and adapter; 2.5 fever and danger colors, new components, the token test list; screen flow in 2.2.1|
+|Rev.2.3|2026-11-03|Iteration 3 as merged (the architecture figure and the three class diagrams updated with the Iteration 3 classes) (PRs #13–#29, `main` `e6b16fe`): 2.1 architecture rows and decisions for the game layer shared by phone and server, squats and matching per exercise; 2.2 new classes (game, bot levels, exercise judge interface, help, sheets); 2.3.1 protocol fields for the exercise, grades, points, KO and game score; 2.3.2 `accurate` model, PR #22 judge rules, the exercise interface and the squat judge; 2.3.3 squat setup; 2.3.4 bot levels; new 2.3.4a battle game rules; 2.3.5 feedback after KO, push-up only; 2.3.6 API rows for points, bests and squat; 2.3.7 score columns; 2.3.8 three SOMA avatars and the 45° opponent view; 2.3.11 Iteration 3 owners; 2.4 strategy and adapter; 2.5 fever and danger colors, new components, the token test list; screen flow in 2.2.1|
 
 # 2. System Design
 
@@ -44,12 +44,6 @@ GymRats is a client–server system. Everything that touches the camera runs on 
 
 <p align="center">
 <img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
-</p>
-
-What Iteration 3 added inside the same components (lime in the figure below): the squat judge and the game score on the phone, the AI rival at three levels, the rules screen and safety reminder, matching per exercise and the game scored on the battle server, and points in the database.
-
-<p align="center">
-<img width="1000" alt="System architecture: Iteration 3 changes" src="images/architecture/iter3/system-architecture.png" />
 </p>
 
 | Part | Runs on | Does | Code |
@@ -99,14 +93,14 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 
 ## 2.2 Class Diagrams
 
-The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference. Redrawn for Iteration 3 (`main` `e6b16fe`): a lime header marks a class added in Iteration 3, and `·3` marks a member added to an existing class. The Iteration 2 figures are kept in `images/class-diagram/` and the draw.io sources in `images/class-diagram/iter3/`.
+The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference. Updated for Iteration 3 (`main` `e6b16fe`, 2026-11-03); the draw.io sources are next to the images.
 
 ### 2.2.1 Frontend
 
-**Figure 1. Battle, rep judging, game score, and opponents**
+**Figure 1. Battle, rep judging, and opponents**
 
 <p align="center">
-<img width="1150" alt="Class diagram: client battle, Iteration 3" src="images/class-diagram/iter3/client-battle.png" />
+<img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" />
 </p>
 
 * During a battle, `RepCounterViewModel` owns the camera, ML Kit (`PoseEstimator`) and `RepJudge`, and both battle modes reuse it. The setup screen's `SetupViewModel` has its own camera and estimator. Both use one shared `PhoneTiltMonitor` (`PhoneTiltMonitor.platform()`), because Android delivers the gravity stream to only one listener.
@@ -120,10 +114,10 @@ The three figures show the main classes and the interfaces between them, so that
 * Home and sheets: `HomeScreen` shows two `BattleModeCard`s; `showExerciseSheet` (`ExerciseSheet`, `ExercisePictogram`, the best per exercise from `UserProfile.bests`) and `showBotDifficultySheet` (`BotDifficultySheet`, `BotDifficultyPicture`) are modal bottom sheets that return the choice; `HomeScreen` skips its reload while a sheet is open.
 * Safety warning: for every match, bot or online, `VersusScreen` opens `SafeWarningDialog` (`widgets/safe_warning_dialog.dart`, pushed with `safeWarningRoute` / `showSafeWarning`) before the pose setup, and the setup starts only after it closes. Online, `OnlineLobbyScreen` passes `warningAutoClose` (5 s), so the warning never uses up the 60 s ready deadline (2.3.1). Back on the warning asks whether to leave, as back on the screen does.
 
-**Figure 2. Accounts, rules, home, history, and profile**
+**Figure 2. Accounts, home, history, and profile**
 
 <p align="center">
-<img width="1150" alt="Class diagram: client accounts, rules, home and history, Iteration 3" src="images/class-diagram/iter3/client-account.png" />
+<img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" />
 </p>
 
 * `main()` creates the repositories once and passes them to `GymRatsApp`, which hands `UserRepository`, `Matchmaker`, `RulesSeenStore` and the form report store down with Provider. Screens do not create repositories.
@@ -136,7 +130,7 @@ The three figures show the main classes and the interfaces between them, so that
 **Figure 3. Django REST API, database, and battle server**
 
 <p align="center">
-<img width="1150" alt="Class diagram: backend, Iteration 3" src="images/class-diagram/iter3/backend.png" />
+<img width="1150" alt="Class diagram: backend" src="images/class-diagram/backend.png" />
 </p>
 
 * `Match` gained `my_score` and `opponent_score` (nullable, migration `0003_match_scores`), `exercise` may be `squat`, `reason` may be `ko`; `MeView` computes `bests` per exercise with `Max`. The battle server posts `exercise` and each player's `game_score` with the result.
