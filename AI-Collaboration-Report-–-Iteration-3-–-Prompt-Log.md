@@ -4,7 +4,7 @@ Input prompts only, quoted verbatim with author and local time (Asia/Seoul). Age
 
 | Member | Tool | Source of the prompts | Prompts |
 |---|---|---|---|
-| Jinyoung Park (PM) | Claude Code (Fable 5.1, Opus 5.5) | Course Session Exporter archives of the PM sessions, redacted | 97 |
+| Jinyoung Park (PM) | Claude Code (Fable 5.1, Opus 5.5) | Course Session Exporter archives of the PM sessions, redacted | 101 |
 | Woohyun Song | Claude Code (Opus 5.5) | Course Session Exporter, per step (`docs/ai-collaboration/iteration-3/g1fted13-Prompt-Log.md`) | 76 |
 | Hyunwoo Song | Claude Code (Opus 5.5) | Course Session Exporter (`docs/ai-collaboration/iteration-3/hyun-1210-Prompt-Log.md`) | 127 |
 | Sangwoo Hahn | Claude Code, Codex | Course Session Exporter for the S1 Claude Code session (7, with time); Codex prompts copied by the author from the chat (12, no time; `docs/ai-collaboration/iteration-3/Sangwoo-Hahn-Prompt-Log.md`). TODO(Sangwoo Hahn): run the Session Exporter for the S3, S3b and S4 sessions | 19 |
@@ -374,6 +374,16 @@ Rev.2.2    2026-11-03 이거 순서 틀렸음 Rev 번호 정렬좀 또한 iterat
 [Jinyoung Park, 11-03 20:36] "그리고 set당 몇개인지도 해야되고 pdf에서 명시하라는거는 다 명시함?"
 
 [Jinyoung Park, 11-03 20:40] "~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf 여기에 있는거 다 명시도 했는지도 검토좀"
+
+### 2026-11-03 · Jinyoung Park · docs/ai_report_iter3 (team AI report)
+[Jinyoung Park, 11-03 20:44] "너가해"
+
+[Jinyoung Park, 11-03 20:48] "머지됐으면 progress.md랑 demo branch도 맞춰줘 그리고 마지막으로 ai-collaboration도 작성 시작하자 ~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines\ v1.1.pdf 이걸 지켜야 하고, 우현이가 만든양식을 그대로 쓰고 싶어. 이미 알다시피 팀원들이 자기 로그나 기타 등등을 다 올려줬을거라 (각 brnach docs안에) 그걸 잘 추합하면 됨 내꺼랑"
+
+### 2026-11-03 · Jinyoung Park · docs/final_audit (guideline audit of both pages)
+[Jinyoung Park, 11-03 21:16] "최종적으로 merge 하자"
+
+[Jinyoung Park, 11-03 21:18] "~/Downloads/4\ -\ Testing\ Documentation\ Guidelines.pdf ~/Downloads/5\ -\ AI\ Collaboration\ Report\ Guidelines\ v1.1.pdf 이거 2개다 양식 맞는지 최종적으로 검토"
 
 
 ## Woohyun Song
