@@ -8,3 +8,5 @@
 **AI Collaboration Reports**
 * [Iteration 2](AI-Collaboration-Report-–-Iteration-2)
   * [Prompt Log](AI-Collaboration-Report-–-Iteration-2-–-Prompt-Log)
+* [Iteration 3](AI-Collaboration-Report-–-Iteration-3)
+  * [Prompt Log](AI-Collaboration-Report-–-Iteration-3-–-Prompt-Log)
