@@ -400,9 +400,9 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 ## 7. User Interface Requirements
 
 The wireframe follows the screens as merged for Iteration 3 (`main` `e6b16fe`, 2026-11-03) and shows the app's Korean on-screen text as it appears in the app.
-The screens are captured from the Iteration 3 build (1080 × 2400); screens that did not change since Iteration 2 (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images.
+The screens are captured from the Iteration 3 build (1080 × 2400); screens that did not change since Iteration 2 (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images. Flow 5 uses frames from Woohyun's phone recordings of an online battle against the emulator's synthetic opponent (debug build, 2026-11-03), with faces pixelated.
 Each screen has an ID (e.g., **4-2**) that is used in the table below, where button names are given in English.
-A battle against the AI rival is shown; an online battle follows the same steps after the lobby (see the notes in each flow).
+Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle for push-ups and for squats.
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
@@ -429,6 +429,11 @@ Home → History tab with game points → saved form feedback; Home → Profile 
 
 ![Flow 4: History and profile](images/wireframe/iter3/flow-4-history-profile.png)
 
+#### Flow 5. Online battle, push-up and squat (Iteration 3)
+Pose setup → waiting for the opponent → the battle with the opponent's avatar, grades and fever → the result on the same screen.
+
+![Flow 5: Online battle](images/wireframe/iter3/flow-5-online-battle.png)
+
 The Iteration 2 flows stay for reference: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
 
 #### Screens
@@ -445,7 +450,10 @@ The Iteration 2 flows stay for reference: [Flow 1](images/wireframe/flow-1-start
 | 3-0 | Safety reminder | Read "무리하지 마세요" and tap "확인" (online: closes by itself after 5 s) | Back asks whether to leave the game |
 | 3-1, 3-2 | Match found | See both names ("AI 봇 · 초보" or the opponent's nickname) and the rules; start pose setup | 3-2: leaving before the start cancels the match for both players |
 | 4-1 ~ 4-5 | Pose setup | Follow placement hints (push-up: head, shoulders, elbows and wrists in view; squat: stand with the whole body in view); become ready automatically after holding the pose; wait for the opponent | 4-3: camera access denied; 4-4: pose error ("카메라 다시 준비"); 4-5: match cancelled if a player leaves or is not ready in 60 s |
+| 4-6 ~ 4-8 | Pose setup, online | Push-up (4-6) or squat (4-7) ready: "자세 확인! 3초 후 자동으로 준비해요", then "준비 완료" while waiting for the opponent (4-8) | The hints keep running; leaving cancels the match |
 | 5-1 ~ 5-7 | Battle | Do push-ups or squats; see both game scores and counted reps, the timer, the health bar ("나 57% / 상대 43%"), the lead pill ("+15 리드", "−60 추격 중"), the grade label ("+15 GOOD · 콤보 6") or the rejection reason ("카운트 안 됨 · 깊이 부족"), the opponent's avatar; the danger edge when 60 points behind (5-3); "FEVER ×2" from 20 s (5-4); leave (5-7) | 5-5: camera failed; 5-6: reconnecting, a loss if not back in 10 s; leaving after the start is a forfeit |
+| 5-8, 5-9 | Online battle | Same panel as 5-1 ~ 5-4 with the opponent's avatar above (push-up rig from the side, or the live squat pose), "+5 AVERAGE", "+15 EXCELLENT", "+20 GOOD · 점수 2배" | 5-6: reconnecting; leaving after the start is a forfeit |
+| 7-4 | Online result | On the battle screen: 승리 / 패배 / 무승부, how it ended ("K.O.로 끝났어요", "종료 사유: time_up"), both scores and counted reps, Excellent / Good / Average; "자세 피드백 보기" (push-up only), "홈으로 돌아가기" | 7-3: "Match void" when the battle server restarted |
 | 6-1, 6-2 | Time up, K.O. | See "승리! / 아쉽게 졌어요 / 무승부" with both scores, or "K.O." when a 100-point lead ends the round; tap "결과 보기" | 7-3: "Match void" when the battle server restarted |
 | 7-1 | Result | See WIN / LOSE / DRAW, how it ended ("KO로 이겼어요!"), both scores and counted reps, counted / rejected / accuracy, Excellent / Good / Average counts; open form feedback (push-up only); "홈으로"; "다시 매칭" with the same exercise and level | – |
 | 7-2 | Form feedback | See counted and rejected reps, average depth, top form issues with tips and an example animation, depth and elbow-angle charts, pace, and a per-rep record | 9-4: "Could not load feedback" with "Try again" when opened from history |
