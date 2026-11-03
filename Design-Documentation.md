@@ -40,10 +40,16 @@
 
 ## 2.1 System Architecture
 
-GymRats is a client–server system. Everything that touches the camera runs on the phone; the server only pairs players, relays small messages between them, scores the game, and stores accounts and results. Lime boxes in the figure are what Iteration 3 added or changed; the Iteration 2 figure is kept at `images/architecture/system-architecture.png`.
+GymRats is a client–server system. Everything that touches the camera runs on the phone; the server only pairs players, relays small messages between them, scores the game, and stores accounts and results.
 
 <p align="center">
-<img width="1000" alt="System architecture, Iteration 3" src="images/architecture/iter3/system-architecture.png" />
+<img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
+</p>
+
+What Iteration 3 added inside the same components (lime in the figure below): the squat judge and the game score on the phone, the AI rival at three levels, the rules screen and safety reminder, matching per exercise and the game scored on the battle server, and points in the database.
+
+<p align="center">
+<img width="1000" alt="System architecture: Iteration 3 changes" src="images/architecture/iter3/system-architecture.png" />
 </p>
 
 | Part | Runs on | Does | Code |
