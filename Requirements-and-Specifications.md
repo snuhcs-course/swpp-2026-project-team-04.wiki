@@ -26,6 +26,7 @@
 |Rev.2.6|2026-11-04|Flow 5 push-up row (4-6, 5-8, 5-8b, 5-8c, 7-1) replaced with frames of the same demo video (push-up battle against RepBot); faces pixelated in both rows|
 |Rev.2.7|2026-11-04|The six "Note" paragraphs under the user stories (5.2, 5.4, 5.5, 5.6, 5.8, 5.9) removed; the stories keep only their acceptance criteria|
 |Rev.2.8|2026-11-04|UAT stories revised after the heuristic evaluation: 5.3 criterion 1 renamed "Phone placement guide" and a "Pose guide" (body silhouette) criterion added; 5.5 adds "Both set up before the start" and "Game elements with a live opponent"; 5.6 renamed "Result and Feedback" with "Feedback over time" (all records, month, week); 5.8 Squat battle is no longer a UAT story; 5.9 Fever time merged into 5.10, now 5.9 "Game Points, the Health Bar and Fever Time" (UAT-5); 5.11 and 5.12 renumbered 5.10 and 5.11; new 5.12 "Understanding the Game through the Tutorial" (UAT-6)|
+|Rev.2.9|2026-11-04|Every UAT story covers both exercises: the six UAT marks say "for push-ups and squats", and 5.3, 5.4, 5.5, 5.6, 5.9 and 5.12 name the squat variant of each criterion (whole body standing, hip depth, "Sit lower", live standing pose, squat form issues)|
 
 ## 2. Project Abstract
 
@@ -145,7 +146,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.3 Setting Up the Phone and Pose
 
-*UAT key story — UAT-1, criteria 1–3, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-1, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
 **User Story:** As a user exercising at home, I want the app to tell me how to place my phone and myself, so that my reps are counted correctly once the battle starts.
 
@@ -153,17 +154,17 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 1. **Phone placement guide**
    - Given the pose setup screen is open
-   - When the phone is not standing up enough (under 60° from the floor), is shaking, or my head, shoulders, elbows, and wrists are not all visible
+   - When the phone is not standing up enough (under 60° from the floor), is shaking, or the body parts the exercise needs are not all visible (push-up: head, shoulders, elbows and wrists; squat: the whole body, standing 2 to 3 m away)
    - Then GymRats tells me what to fix (e.g., "Stand the phone up more", "Move back a little", "Left wrist not visible")
 
 2. **Pose guide**
    - Given the phone is placed correctly
    - When the setup screen shows my camera view
-   - Then a body silhouette (cut-out guide) shows where my head, shoulders and hands should be for the chosen exercise, and the hints tell me how to match it (e.g., "Move back a little", "Face the camera")
+   - Then a body silhouette (cut-out guide) for the chosen exercise shows where my body should be (push-up: head, shoulders and hands on the floor; squat: standing, whole body), and the hints tell me how to match it (e.g., "Move back a little", "Face the camera")
 
 3. **Ready and start**
    - Given my phone is placed correctly and I match the pose guide
-   - When I hold a push-up position with straight arms for about 1.5 seconds
+   - When I hold the start position for about 1.5 seconds (push-up: straight arms; squat: standing still)
    - Then GymRats marks me ready by itself after a 3-second countdown, and the battle starts 3 seconds after both players are ready
 
 4. **Camera permission denied**
@@ -175,21 +176,21 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.4 Counting Only Fair Reps
 
-*UAT key story — UAT-2, criteria 1–3, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-2, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a beginner, I want only correct push-ups to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
+**User Story:** As a beginner, I want only correct push-ups and squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance Criteria:**
 
 1. **Valid rep**
-   - Given a battle is running and I start with straight arms
-   - When I lower my body far enough and push back up until my arms are straight
-   - Then my score goes up by one and a beep plays
+   - Given a battle is running and I am in the start position (push-up: straight arms; squat: standing)
+   - When I lower my body far enough and come back up to the start position (push-up: arms straight again; squat: standing again)
+   - Then my count goes up by one and a beep plays
 
 2. **Rejected rep**
    - Given a battle is running
-   - When a rep is too shallow, my arms do not straighten, my shoulders tilt, my knees or belly are on the floor, or my arms never bend
-   - Then the rep is not counted and the reason appears at once (e.g., "Go lower", "Knees up")
+   - When a rep is too shallow, or for push-ups my arms do not straighten, my shoulders tilt, my knees or belly are on the floor, or my arms never bend, or for squats I do not stand back up
+   - Then the rep is not counted and the reason appears at once (e.g., "Go lower", "Knees up", "Sit lower")
 
 3. **Phone moved**
    - Given a battle is running
@@ -200,16 +201,16 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.5 Battling an Opponent in Real Time
 
-*UAT key story — UAT-3, criteria 1–3, 5, 6 and 5.2 criterion 1, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-3, criteria 1–3, 5, 6 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a user in an online battle, I want to see my opponent move and score live, so that it feels like working out against a real person.
+**User Story:** As a user in an online push-up or squat battle, I want to see my opponent move and score live, so that it feels like working out against a real person.
 
 **Acceptance Criteria:**
 
 1. **Live opponent**
    - Given an online battle is running
    - When my opponent moves or scores a rep
-   - Then I see their avatar copy their movement and their score go up, without any camera video being sent
+   - Then I see their avatar copy their movement (push-up: on the push-up rig from the side; squat: the live standing pose) and their score go up, without any camera video being sent
 
 2. **Both set up before the start**
    - Given a match has been found
@@ -240,9 +241,9 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.6 Result and Feedback
 
-*UAT key story — UAT-4, criteria 1–3, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-4, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a beginner, I want to see who won and what to fix in my form after each battle, so that I improve next time instead of only counting reps.
+**User Story:** As a beginner, I want to see who won and what to fix in my form after each push-up or squat battle, so that I improve next time instead of only counting reps.
 
 **Acceptance Criteria:**
 
@@ -254,12 +255,12 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 2. **Form feedback**
    - Given the result is shown
    - When I tap "See form feedback"
-   - Then GymRats shows my counted and rejected reps, my top form issues (e.g., losing depth late in the round, left-right imbalance) each with one tip to fix it, head-depth and elbow-angle charts, reps over time, and a per-rep record
+   - Then GymRats shows my counted and rejected reps, my top form issues (push-up: e.g., losing depth late in the round, left-right imbalance; squat: e.g., not deep enough, knees caving in) each with one tip to fix it, depth and joint-angle charts, reps over time, and a per-rep record
 
 3. **Feedback over time**
    - Given I have played several battles
    - When I open the feedback statistics from the History tab and choose all records, this month or this week
-   - Then GymRats shows my average counted reps, a date–reps graph and how often each form issue occurred in that period
+   - Then GymRats shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
 
 ---
 
@@ -313,7 +314,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.9 Game Points, the Health Bar and Fever Time
 
-*UAT key story — UAT-5, criteria 2, 4–6, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-5, criteria 2, 4–6, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
 **User Story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my reps score double, so that the battle feels like a game and stays exciting until the last second.
 
@@ -327,7 +328,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 2. **Graded reps and combo**
    - Given a battle is running
    - When I complete a counted rep
-   - Then it earns Good 10 points, or Excellent 15 when it went 1.6 times deeper than the pass depth, plus a combo bonus of 5 when it comes within 1.5 s of my previous counted rep, and the label ("+15 GOOD · 콤보 6", "+30 GOOD · 콤보 6 · 점수 2배") appears at once
+   - Then it earns Good 10 points, or Excellent 15 when it went 1.6 times deeper than the pass depth (push-up: head depth; squat: hip depth), plus a combo bonus of 5 when it comes within 1.5 s of my previous counted rep, and the label ("+15 GOOD · 콤보 6", "+30 GOOD · 콤보 6 · 점수 2배") appears at once
 
 3. **Danger**
    - Given a battle is running
@@ -388,7 +389,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.12 Understanding the Game through the Tutorial
 
-*UAT key story — UAT-6, criteria 1–3, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-6, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
 **User Story:** As a new user, I want a tutorial that shows me the correct form and how a battle works before my first match, so that I understand what counts as a rep and what the screen is telling me.
 
@@ -406,7 +407,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 3. **Try one rep**
    - Given the tutorial's practice step is open and the phone is placed as in 5.3
-   - When I do one rep in front of the camera
+   - When I do one rep of the chosen exercise in front of the camera
    - Then GymRats shows the same grade label or rejection reason it would show in a battle, and I can repeat or finish the tutorial
 
 ## 6. Non-Functional Requirements
