@@ -37,7 +37,7 @@
 |Rev.2.3|2026-11-03|Iteration 3 as merged (the architecture figure and the three class diagrams updated with the Iteration 3 classes) (PRs #13–#29, `main` `e6b16fe`): 2.1 architecture rows and decisions for the game layer shared by phone and server, squats and matching per exercise; 2.2 new classes (game, bot levels, exercise judge interface, help, sheets); 2.3.1 protocol fields for the exercise, grades, points, KO and game score; 2.3.2 `accurate` model, PR #22 judge rules, the exercise interface and the squat judge; 2.3.3 squat setup; 2.3.4 bot levels; new 2.3.4a battle game rules; 2.3.5 feedback after KO, push-up only; 2.3.6 API rows for points, bests and squat; 2.3.7 score columns; 2.3.8 three SOMA avatars and the 45° opponent view; 2.3.11 Iteration 3 owners; 2.4 strategy and adapter; 2.5 fever and danger colors, new components, the token test list; screen flow in 2.2.1|
 |Rev.2.4|2026-11-03|2.3.2: the four push-up judge changes of PR #32 from the AI evaluation (bottom by bent elbows, lock-out by the less extended arm, kneel-before-plank check off, bow line −0.9)|
 |Rev.2.5|2026-11-03|Revision rows in order; iteration wording taken out of the body (the page describes the current design)|
-|Rev.2.6|2026-11-04|Readability (TA feedback): file and folder paths, branch names, commit hashes and pull-request numbers taken out of the body; components are named by class or role instead; the API, protocol, design-token and class names stay|
+|Rev.2.6|2026-11-04|Readability (TA feedback): file paths, branch names, commit hashes and pull-request numbers taken out of the body; components named by class or role instead|
 
 # 2. System Design
 
