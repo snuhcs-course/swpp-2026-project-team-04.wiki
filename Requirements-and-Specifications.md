@@ -20,17 +20,17 @@
 |Rev.2.0|2026-10-22|Rewrote the page for Iteration 2: abstract limited to implemented features, target customer narrowed to home-workout beginners, seven user stories (account, matching, setup, fair rep counting, live online battle, result and feedback, history), 30-second battles, security and reliability requirements, new wireframe flows and screen table|
 |Rev.2.1|2026-11-01|Added 5.8 Squat battle and 5.9 Fever time; marked the six UAT key stories (5.3, 5.4, 5.5, 5.6, 5.8, 5.9) chosen for acceptance testing, frozen from 2026-11-06; 5.6 criterion 1 also ends a battle by KO; 5.4 notes the Average game points of a nearly deep enough push-up|
 |Rev.2.2|2026-11-03|Iteration 3 as merged (PRs #13–#29, `main` `e6b16fe`): title and abstract cover push-ups and squats, the battle game and the three bot levels; 5.1 adds the rules screen after sign-up; 5.2 rewritten for the Home cards, the exercise sheet, matching per exercise, the bot level sheet and the safety reminder; Iteration 3 notes under 5.3–5.9 without changing the frozen UAT criteria; new stories 5.10 Game points and the health bar, 5.11 Choosing the bot's level, 5.12 Learning the rules; non-functional rows for the pose model, the AI module evaluation and safety; 7 redrawn with the Iteration 3 wireframe flows and screen table; 5.4 note: the judge changes of PR #32 (bottom by bent elbows, lock-out by the less extended arm); Revision rows in order; the UAT marks shortened to one line each; iteration wording taken out of the body (sections 5–7 describe the current app)|
-|Rev.2.3|2026-11-04|Flow 5 squat row (4-7, 4-8, 5-9, 5-9b, 7-4b) replaced with frames of the two-phone online squat battle from the Iteration 3 demo video; 4-8 shows both phones ready and the countdown, 7-4b the time-up win; Flow 5 push-up row (4-6, 5-8, 5-8b, 5-8c, 7-1) replaced with frames of the same demo video (push-up battle against RepBot); faces pixelated in both rows; The six "Note" paragraphs under the user stories (5.2, 5.4, 5.5, 5.6, 5.8, 5.9) removed; the stories keep only their acceptance criteria; UAT stories revised after the heuristic evaluation: 5.3 criterion 1 renamed "Phone placement guide" and a "Pose guide" (body silhouette) criterion added; 5.5 adds "Both set up before the start" and "Game elements with a live opponent"; 5.6 renamed "Result and Feedback" with "Feedback over time" (all records, month, week); 5.8 Squat battle is no longer a UAT story; 5.9 Fever time merged into 5.10, now 5.9 "Game Points, the Health Bar and Fever Time" (UAT-5); 5.11 and 5.12 renumbered 5.10 and 5.11; new 5.12 "Understanding the Game through the Tutorial" (UAT-6); Every UAT story covers both exercises: the six UAT marks say "for push-ups and squats", and 5.3, 5.4, 5.5, 5.6, 5.9 and 5.12 name the squat variant of each criterion (whole body standing, hip depth, "Sit lower", live standing pose, squat form issues)|
+|Rev.2.3|2026-11-04|Flow 5 squat row (4-7, 4-8, 5-9, 5-9b, 7-4b) replaced with frames of the two-phone online squat battle from the Iteration 3 demo video; 4-8 shows both phones ready and the countdown, 7-4b the time-up win; Flow 5 push-up row (4-6, 5-8, 5-8b, 5-8c, 7-1) replaced with frames of the same demo video (push-up battle against RepBot); faces pixelated in both rows; The six "Note" paragraphs under the user stories (5.2, 5.4, 5.5, 5.6, 5.8, 5.9) removed; the stories keep only their acceptance criteria; UAT stories revised after the heuristic evaluation: 5.3 criterion 1 renamed "Phone placement guide" and a "Pose guide" (body silhouette) criterion added; 5.5 adds "Both set up before the start" and "Game elements with a live opponent"; 5.6 renamed "Result and Feedback" with "Feedback over time" (all records, month, week); 5.8 Squat battle is no longer a UAT story; 5.9 Fever time merged into 5.10, now 5.9 "Game Points, the Health Bar and Fever Time" (UAT-5); 5.11 and 5.12 renumbered 5.10 and 5.11; new 5.12 "Understanding the Game through the Tutorial" (UAT-6); Every UAT story covers both exercises: the six UAT marks say "for push-ups and squats", and 5.3, 5.4, 5.5, 5.6, 5.9 and 5.12 name the squat variant of each criterion (whole body standing, hip depth, "Sit lower", live standing pose, squat form issues); 5.5: the opponent's avatar copying my movement is dropped (criteria "Live opponent" and "My avatar" removed, "Game elements with a live opponent" first), the abstract, 3 and 6 say so; 5.8 Squat battle removed (squats are inside every UAT story), later stories renumbered 5.8–5.11; 5.11 tutorial rewritten as four pages (game modes, phone and pose setup, rules in the battle, feedback and records)|
 
 ## 2. Project Abstract
 
 GymRats is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
 Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymRats makes every workout a short game against a live opponent and checks every rep.
-A user signs up, reads the rules once, picks an avatar, chooses push-ups or squats, and is matched online or plays the AI rival at one of three levels.
+A user signs up, reads the rules once, chooses push-ups or squats, and is matched online or plays the AI rival at one of three levels.
 The phone stands on the floor and its camera runs a pose model on the device, so video never leaves the phone.
 A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
 Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
-Each player sees a health bar between the scores and the opponent as a 3D avatar copying their movement.
+Each player sees a health bar between the scores and the opponent's reps and score as they happen.
 The result shows who won and, for push-ups, a form report; every match is saved to the user's history.
 
 ## 3. Customer
@@ -58,7 +58,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 | | Push Up Arena | Kemtai | GymRats |
 |---|:---:|:---:|:---:|
 | Real-time 1v1 match against another person | O | X | O |
-| Opponent shown as an avatar that follows their real movement | X | X | O |
+| Live opponent on a shared health bar, reps and grades as they happen | X | X | O |
 | Reason shown right away when a rep is not counted | X | O | O |
 | Form feedback after the workout | X | O | O |
 | Reps graded and scored as a game (combo, fever, KO) | X | X | O |
@@ -195,38 +195,28 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ### 5.5 Battling an Opponent in Real Time
 
-*UAT key story — UAT-3, criteria 1–3, 5, 6 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-3, criteria 1–4 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a user in an online push-up or squat battle, I want to see my opponent move and score live, so that it feels like working out against a real person.
+**User Story:** As a user in an online push-up or squat battle, I want to see my opponent's reps and score live on a shared health bar, so that it feels like competing against a real person.
 
 **Acceptance Criteria:**
 
-1. **Live opponent**
+1. **Game elements with a live opponent**
    - Given an online battle is running
-   - When my opponent moves or scores a rep
-   - Then I see their avatar copy their movement (push-up: on the push-up rig from the side; squat: the live standing pose) and their score go up, without any camera video being sent
+   - When either player's rep is counted or rejected
+   - Then the shared health bar, the grade labels (Average, Good, Excellent, combo), the fever time and the KO rule of 5.8 apply to both players on both phones within a second, the server keeps one clock and one score, and no camera video is sent
 
 2. **Both set up before the start**
    - Given a match has been found
    - When one of the two players has not finished the pose setup
    - Then the battle does not start and the other player sees "준비 완료" with a waiting note; it starts 3 seconds after both are ready, and a player who is not ready within 60 seconds cancels the match for both
 
-3. **Game elements with a live opponent**
-   - Given an online battle is running
-   - When either player's rep is counted or rejected
-   - Then the shared health bar, the grade labels (Average, Good, Excellent, combo), the fever time and the KO rule of 5.9 apply to both players on both phones, and the server keeps one clock and one score
-
-4. **My avatar**
-   - Given I chose one of the three SOMA sportswear avatars in Profile (네이비 트레이닝, 코랄 액티브, 세이지 스튜디오)
-   - When I join my next online match
-   - Then my opponent sees me as that avatar
-
-5. **Short network drop**
+3. **Short network drop**
    - Given an online battle is running
    - When my connection drops
    - Then GymRats shows "Reconnecting" while the timer keeps running; if I am not back within 10 seconds, I lose by disconnection
 
-6. **Leaving the battle**
+4. **Leaving the battle**
    - Given an online battle has started
    - When I press Back and tap "Leave game"
    - Then I forfeit and the match is recorded as my loss
@@ -281,32 +271,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ---
 
-### 5.8 Squat Battle
-
-**User Story:** As a beginner who cannot do many push-ups yet, I want to battle with squats too, so that I can compete with an exercise I am able to do.
-
-**Acceptance Criteria:**
-
-1. **Choosing squat**
-   - Given I am on Home
-   - When I choose squat and start a match against the AI rival
-   - Then the setup, battle, and result screens are for squats and name the exercise
-
-2. **Squat setup**
-   - Given the squat setup screen is open
-   - When my whole body is not visible or I am not standing
-   - Then GymRats tells me what to fix; when I stand fully in view, the battle starts as in 5.3
-
-3. **Fair squats**
-   - Given a squat battle is running
-   - When I squat low enough and stand back up
-   - Then my count goes up by one; when a squat is too shallow, it is not counted and the reason appears at once (e.g., "Sit lower")
-
-*Online squat battles are not part of this story.*
-
----
-
-### 5.9 Game Points, the Health Bar and Fever Time
+### 5.8 Game Points, the Health Bar and Fever Time
 
 *UAT key story — UAT-5, criteria 2, 4–6, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
@@ -346,7 +311,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ---
 
-### 5.10 Choosing the Bot's Level
+### 5.9 Choosing the Bot's Level
 
 **User Story:** As a beginner, I want to pick how strong the AI rival is, so that I can win sometimes and still be challenged later.
 
@@ -364,7 +329,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 
 ---
 
-### 5.11 Learning the Rules
+### 5.10 Learning the Rules
 
 **User Story:** As a new user, I want to read the game rules once before my first battle and find them again later, so that I understand the bar, the points and the safety advice.
 
@@ -381,28 +346,33 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - Then the same pages open with "확인" at the end, and Back returns to Home
 
 
-### 5.12 Understanding the Game through the Tutorial
+### 5.11 Understanding the Game through the Tutorial
 
-*UAT key story — UAT-6, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-6, criteria 1–4, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a new user, I want a tutorial that shows me the correct form and how a battle works before my first match, so that I understand what counts as a rep and what the screen is telling me.
+**User Story:** As a new user, I want a tutorial that walks me through the game from choosing a mode to reading my feedback, so that I know what to do before my first battle.
 
 **Acceptance Criteria:**
 
-1. **Form tutorial**
-   - Given I open the tutorial from the rules pages or from "?" on Home
+1. **Game modes**
+   - Given I open the tutorial after sign-up or from "?" on Home
+   - When I read the first page
+   - Then it shows the kinds of game there are: online 1v1 against a person or AI 1v1 against RepBot at one of three levels, each with push-ups or squats, and what a 30-second battle is
+
+2. **Phone and pose setup**
+   - Given I go on to the setup page
    - When I choose push-up or squat
-   - Then GymRats plays a model-form animation of one correct rep and names the things that get a rep rejected (knees on the floor, not deep enough, arms not locked out, belly down, arms straight)
+   - Then it shows, with pictures, where to put the phone (push-up: on the floor about 1 m ahead, propped at 60° or steeper; squat: upright 2 to 3 m ahead) and how to stand or lie so that the pose guide of 5.3 is matched, and what the setup messages mean
 
-2. **Battle walkthrough**
-   - Given the tutorial is open
-   - When I go to the next pages
-   - Then they explain, with example screens, the health bar, the Average / Good / Excellent points and the combo, the fever time and the KO, in the order they happen in a battle
+3. **Rules in the battle**
+   - Given I go on to the rules pages
+   - When I read them
+   - Then they explain, with example screens, what counts as a rep and the rejection reasons, the health bar, the Average / Good / Excellent points and the combo, the fever time at 20 s and the KO at a 100-point lead, in the order they happen in a battle
 
-3. **Try one rep**
-   - Given the tutorial's practice step is open and the phone is placed as in 5.3
-   - When I do one rep of the chosen exercise in front of the camera
-   - Then GymRats shows the same grade label or rejection reason it would show in a battle, and I can repeat or finish the tutorial
+4. **Feedback and records after the battle**
+   - Given I go on to the last page
+   - When I read it
+   - Then it shows where the result, the form feedback and the match history are (the result screen, "자세 피드백 보기", the 기록 tab and its statistics), and "완료" takes me to Home
 
 ## 6. Non-Functional Requirements
 
@@ -410,7 +380,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 |---|---|
 | Performance | On-device pose estimation (ML Kit `accurate` model since PR #22) must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. Measured 17–26 FPS on the 32 recordings of the AI evaluation set (S22, S23 Ultra, S26 FE, S947N). |
 | Response Latency | The result of my own rep (score increase or rejection reason) must appear on screen within 300 ms after the rep is completed. |
-| Opponent Sync | The opponent's score and avatar must update on my screen within 1 second of their movement. |
+| Opponent Sync | The opponent's score and rep results must update on my screen within 1 second of their rep. |
 | Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%, so M1 and M3 are not met yet. |
 | Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen avatar, rep results with their grade and game points, and the form report (measurements and a few normalized poses) are sent to the server. |
 | Safety | Every match shows the reminder "무리하지 마세요" before the setup, and the rules screen ends with the safety page. A rep done with the form broken is never counted, and there is no reward for speed beyond the 1.5 s combo window. |
