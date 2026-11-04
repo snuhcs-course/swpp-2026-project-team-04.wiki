@@ -22,6 +22,7 @@
 |Rev.2.2|2026-11-03|Iteration 3 as merged (PRs #13–#29, `main` `e6b16fe`): title and abstract cover push-ups and squats, the battle game and the three bot levels; 5.1 adds the rules screen after sign-up; 5.2 rewritten for the Home cards, the exercise sheet, matching per exercise, the bot level sheet and the safety reminder; Iteration 3 notes under 5.3–5.9 without changing the frozen UAT criteria; new stories 5.10 Game points and the health bar, 5.11 Choosing the bot's level, 5.12 Learning the rules; non-functional rows for the pose model, the AI module evaluation and safety; 7 redrawn with the Iteration 3 wireframe flows and screen table|
 |Rev.2.3|2026-11-03|5.4 note: the judge changes of PR #32 (bottom by bent elbows, lock-out by the less extended arm)|
 |Rev.2.4|2026-11-03|Revision rows in order; the UAT marks shortened to one line each; iteration wording taken out of the body (sections 5–7 describe the current app)|
+|Rev.2.5|2026-11-04|Flow 5 squat row (4-7, 4-8, 5-9, 5-9b, 7-4b) replaced with frames of the two-phone online squat battle from the Iteration 3 demo video; 4-8 shows both phones ready and the countdown, 7-4b the time-up win|
 
 ## 2. Project Abstract
 
@@ -403,7 +404,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 ## 7. User Interface Requirements
 
 The wireframe follows the screens as merged (`main` `e6b16fe`, 2026-11-03) and shows the app's Korean on-screen text as it appears in the app.
-The screens are captured from the current build (1080 × 2400); screens that did not change since the previous wireframe (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images. Flow 5 uses frames from Woohyun's phone recordings of an online battle against the emulator's synthetic opponent (debug build, 2026-11-03), with faces pixelated.
+The screens are captured from the current build (1080 × 2400); screens that did not change since the previous wireframe (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images. In Flow 5 the push-up row uses frames from Woohyun's phone recordings of an online battle against the emulator's synthetic opponent (debug build, 2026-11-03, faces pixelated), and the squat row uses frames of the two-phone online battle in the Iteration 3 demo video (2026-11-04, 720p).
 Each screen has an ID (e.g., **4-2**) that is used in the table below, where button names are given in English.
 Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle for push-ups and for squats.
 
