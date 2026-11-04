@@ -24,6 +24,7 @@
 |Rev.2.4|2026-11-03|Revision rows in order; the UAT marks shortened to one line each; iteration wording taken out of the body (sections 5–7 describe the current app)|
 |Rev.2.5|2026-11-04|Flow 5 squat row (4-7, 4-8, 5-9, 5-9b, 7-4b) replaced with frames of the two-phone online squat battle from the Iteration 3 demo video; 4-8 shows both phones ready and the countdown, 7-4b the time-up win|
 |Rev.2.6|2026-11-04|Flow 5 push-up row (4-6, 5-8, 5-8b, 5-8c, 7-1) replaced with frames of the same demo video (push-up battle against RepBot); faces pixelated in both rows|
+|Rev.2.7|2026-11-04|The six "Note" paragraphs under the user stories (5.2, 5.4, 5.5, 5.6, 5.8, 5.9) removed; the stories keep only their acceptance criteria|
 
 ## 2. Project Abstract
 
@@ -164,8 +165,6 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - When the setup screen opens
    - Then GymRats tells me to allow the camera and offers a button that opens the phone's settings
 
-*Note (not part of the UAT): for a squat battle the phone stands upright 2 to 3 m in front of the player, and setup needs the whole body, head to ankles, in view and standing ("정면을 보고 전신이 보이도록 서 주세요."); the search screen already says where to put the phone. The safety reminder (5.2 criterion 5) comes before the setup for every match.*
-
 ---
 
 ### 5.4 Counting Only Fair Reps
@@ -190,8 +189,6 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - Given a battle is running
    - When the phone tilts or shakes
    - Then reps finished during that time are not counted and GymRats shows "Hold the phone still"
-
-*Note (not part of the UAT): a counted rep also earns game points, Good 10 or Excellent 15 when it went 1.6 times deeper than the pass depth, plus a combo bonus of 5 when it comes within 1.5 s of the previous counted rep (5.10). A push-up rejected only for depth ("Go lower") whose elbows bent to 120° or less still earns the Average game points (5, doubled in fever) and raises the health bar; it is not counted as a rep. Since PR #22 the judge also requires the shoulders to drop at least 0.68 shoulder widths (a head nod alone is "Go lower") and rejects a kneeling bow or lifted shins at the top as "Knees up"; since PR #32 (from the AI evaluation) elbows bent to 100° or less also count as the bottom, and a rep closes only when the less extended arm straightens to 172°. Game points (Average 5, Good 10, Excellent 15, combo, fever, KO) are defined in the battle rules of the Design Documentation.*
 
 ---
 
@@ -223,8 +220,6 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - When I press Back and tap "Leave game"
    - Then I forfeit and the match is recorded as my loss
 
-*Note (not part of the UAT): the opponent's avatar is shown from about a 45° side view so that depth is visible; for push-ups it moves on a fixed-contact rig driven by the opponent's measured shoulder depth, for squats it follows the opponent's live pose. The battle screen also shows both game scores, the health bar, the grade of each rep ("+15 GOOD", "콤보 6") and the fever and danger states of 5.10.*
-
 ---
 
 ### 5.6 Seeing the Result and Form Feedback
@@ -244,8 +239,6 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - Given the result is shown
    - When I tap "See form feedback"
    - Then GymRats shows my counted and rejected reps, my top form issues (e.g., losing depth late in the round, left-right imbalance) each with one tip to fix it, head-depth and elbow-angle charts, reps over time, and a per-rep record
-
-*Note (not part of the UAT): the result shows both game scores large with the counted reps under them, how the battle ended ("KO로 이겼어요!", "N점 차이로 이겼어요!", "유효 횟수로 이겼어요!"), the counted, rejected and accuracy figures, and the number of Excellent, Good and Average reps. At time-up the higher game score wins, then the higher counted reps, else a draw. The form report exists for push-up battles only; a squat battle has no "자세 피드백 보기" button and its history row reads "피드백 없음". "다시 매칭" starts a new search with the same exercise and bot level.*
 
 ---
 
@@ -295,7 +288,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - When I squat low enough and stand back up
    - Then my count goes up by one; when a squat is too shallow, it is not counted and the reason appears at once (e.g., "Sit lower")
 
-*Online squat battles are not part of this story or the UAT.* *Note: the code does match squat players online in their own queue (PR #17); a squat battle against the AI is saved to the history with its points (PR #28); the squat rejection messages are "Sit lower / 엉덩이를 무릎 높이까지 내려요" and "Stand up tall / 끝까지 일어나요".*
+*Online squat battles are not part of this story or the UAT.*
 
 ---
 
@@ -321,8 +314,6 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
    - Given fever is on
    - When a rep is rejected with the knees on the floor
    - Then it earns no points and my score does not change, the same as before fever
-
-*Note: fever starts at 20 s of the 30-second round and is shown by the "FEVER ×2" chip in place of the timer label and the cyan clock; the danger edge and KO of 5.10 apply during fever as well.*
 
 ---
 
