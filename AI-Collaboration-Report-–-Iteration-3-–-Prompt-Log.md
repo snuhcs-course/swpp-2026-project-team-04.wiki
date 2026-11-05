@@ -986,6 +986,21 @@ Example: team7-iter3-schedule.xlsx 이것도 해줘"
 
 [Jinyoung Park, 11-05 19:30] "[Image #3]이 부분은 우리 prompt log 중에 제일 괜찮게 한 부분 선정하는 게 나아보임어차피 교수님도 이 doc만 읽지 prompt log 전문을 잘 안 볼 거여서"
 
+## 2026-11-05 · Jinyoung Park · docs/ai_report_manual
+[Jinyoung Park, 11-05 20:30] "약 700개가 기준인가?"
+
+[Jinyoung Park, 11-05 20:34] "promopt log는 여기에 넣을 필요 없는건가"
+
+[Jinyoung Park, 11-05 20:34] "그러면 merge하고 끝내"
+
+[Jinyoung Park, 11-05 20:54] "[Image #4] 이거대로 좀 수정좀 이거는 너무 ai한테 작성 맡긴 티나서 manual fix 없다고 쓰더라도No hand edits to app or server code this iteration 이게 더 나은듯"
+
+[Jinyoung Park, 11-05 21:30] "머지해"
+
+[Jinyoung Park, 11-05 21:30] "3.4번째 불릿 하나로"
+
+[Jinyoung Park, 11-05 21:30] "3.4번째 불릿 하나로"
+
 ## Woohyun Song
 
 ### 2026-10-26 · Woohyun Song · docs/battle_rules
