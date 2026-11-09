@@ -1,4 +1,4 @@
-# Project: GymRats — Real-Time 1v1 Exercise Battles
+# Project: GymMouse — Real-Time 1v1 Exercise Battles
 
 ## Table of contents
 * [1. Document Revision History](#1-document-revision-history)
@@ -22,11 +22,12 @@
 |Rev.2.2|2026-11-03|Iteration 3 as merged: push-ups and squats, the battle game and the three bot levels in the abstract; 5.1 rules screen, 5.2 Home cards and sheets, new stories 5.10–5.12; non-functional rows for the pose model, the AI evaluation and safety; section 7 redrawn with the Iteration 3 flows; revision rows in order and iteration wording taken out of the body|
 |Rev.2.3|2026-11-04|UAT stories revised after the heuristic evaluation: pose guide (5.3), both-ready and live-opponent game elements without the avatar (5.5), feedback over time (5.6), fever merged into 5.8, tutorial (5.11); every story covers push-ups and squats, the squat story removed. Flow 5 from the demo video; Note paragraphs and file, branch and PR mentions taken out|
 |Rev.2.4|2026-11-05|Section 7: the screen table removed; the flow images carry the per-screen functionality and failure handling|
+|Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse|
 
 ## 2. Project Abstract
 
-GymRats is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
-Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymRats makes every workout a short game against a live opponent and checks every rep.
+GymMouse is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
+Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymMouse makes every workout a short game against a live opponent and checks every rep.
 A user signs up, reads the rules once, chooses push-ups or squats, and is matched online or plays the AI rival at one of three levels.
 The phone stands on the floor and its camera runs a pose model on the device, so video never leaves the phone.
 A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
@@ -41,7 +42,7 @@ The result shows who won and, for push-ups, a form report; every match is saved 
 
 **Primary target: home-workout beginners**
 
-GymRats is designed for people who are new to exercise.
+GymMouse is designed for people who are new to exercise.
 Short 30-second battles, a simple rule for what counts as a rep, and plain feedback after each match are all chosen for beginners.
 Experienced lifters can play too, but they are not the group we design for.
 
@@ -52,11 +53,11 @@ Experienced lifters can play too, but they are not the group we design for.
 
 ## 4. Competitive Landscape
 
-We compare GymRats with **Push Up Arena**, a 1v1 push-up battle app, and **Kemtai**, an AI form-correction fitness app.
+We compare GymMouse with **Push Up Arena**, a 1v1 push-up battle app, and **Kemtai**, an AI form-correction fitness app.
 Push Up Arena is competitive but only counts reps, while Kemtai coaches form but is a solo workout.
-GymRats is an exergame that combines both: a live 1v1 game with fair, explained rep judging.
+GymMouse is an exergame that combines both: a live 1v1 game with fair, explained rep judging.
 
-| | Push Up Arena | Kemtai | GymRats |
+| | Push Up Arena | Kemtai | GymMouse |
 |---|:---:|:---:|:---:|
 | Real-time 1v1 match against another person | O | X | O |
 | Live opponent on a shared health bar, reps and grades as they happen | X | X | O |
@@ -77,27 +78,27 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 1. **Sign up**
    - Given the sign-up screen is open
    - When I enter a nickname (up to 12 characters), an ID (4–20 lowercase letters, digits, or `_`), and a password (8 or more characters) twice, and tap "Sign up"
-   - Then GymRats creates my account, logs me in, and opens Home
+   - Then GymMouse creates my account, logs me in, and opens Home
 
 2. **Invalid or taken ID**
    - Given the sign-up screen is open
    - When a field breaks its rule or the ID is already in use
-   - Then GymRats shows the problem under that field (e.g., "This ID is already in use") and does not create the account
+   - Then GymMouse shows the problem under that field (e.g., "This ID is already in use") and does not create the account
 
 3. **Wrong password**
    - Given the log-in screen is open
    - When I enter a wrong ID or password
-   - Then GymRats shows "The ID or password is incorrect" and stays on the log-in screen
+   - Then GymMouse shows "The ID or password is incorrect" and stays on the log-in screen
 
 4. **Staying logged in**
    - Given I logged in before and did not log out
    - When I open the app again
-   - Then GymRats skips the log-in screen and opens Home
+   - Then GymMouse skips the log-in screen and opens Home
 
 5. **Rules after sign-up**
    - Given I have just created my account
    - When the app opens for the first time with it
-   - Then GymRats shows the three game-rule pages once ("체력 바 줄다리기", "점수는 이렇게 쌓여요", "끝까지, 안전하게") with "건너뛰기", "다음" and "시작하기", and then opens Home; a later log-in goes straight to Home (see 5.12)
+   - Then GymMouse shows the three game-rule pages once ("체력 바 줄다리기", "점수는 이렇게 쌓여요", "끝까지, 안전하게") with "건너뛰기", "다음" and "시작하기", and then opens Home; a later log-in goes straight to Home (see 5.12)
 
 ---
 
@@ -110,32 +111,32 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 1. **Online match**
    - Given I am on Home
    - When I tap the "온라인 1v1" card and choose push-up or squat on the exercise sheet
-   - Then GymRats opens the online lobby, searches, and pairs me with the player who has been waiting longest **for the same exercise**, then shows both nicknames on the match-found screen
+   - Then GymMouse opens the online lobby, searches, and pairs me with the player who has been waiting longest **for the same exercise**, then shows both nicknames on the match-found screen
 
 2. **Practice against AI**
    - Given I am on Home
    - When I tap the "AI 1v1" card, choose the exercise, and choose a level (초보, 중수, 고수) on the bot sheet
-   - Then GymRats starts a match against the AI rival at that level, shown as "AI 봇 · 초보" (or 중수 / 고수) on the match-found, battle and result screens
+   - Then GymMouse starts a match against the AI rival at that level, shown as "AI 봇 · 초보" (or 중수 / 고수) on the match-found, battle and result screens
 
 3. **Cancel search**
-   - Given GymRats is searching for an opponent
+   - Given GymMouse is searching for an opponent
    - When I tap "매칭 취소", or press Back and confirm
-   - Then GymRats takes me out of the queue and returns to Home
+   - Then GymMouse takes me out of the queue and returns to Home
 
 4. **Match cancelled before start**
    - Given an online match has been found
    - When either player leaves, or a player is not ready within 60 seconds
-   - Then GymRats cancels the match for both players and shows "Match cancelled"
+   - Then GymMouse cancels the match for both players and shows "Match cancelled"
 
 5. **Safety reminder**
    - Given a match has been found, online or against the AI
    - When the match-found screen opens
-   - Then GymRats shows the reminder "무리하지 마세요" before the pose setup can start; online it closes by itself after 5 seconds so the 60-second ready deadline is not used up
+   - Then GymMouse shows the reminder "무리하지 마세요" before the pose setup can start; online it closes by itself after 5 seconds so the 60-second ready deadline is not used up
 
 6. **Closing a sheet**
    - Given the exercise sheet or the bot sheet is open
    - When I close it without choosing
-   - Then GymRats stays on Home
+   - Then GymMouse stays on Home
 
 ---
 
@@ -150,7 +151,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 1. **Phone placement guide**
    - Given the pose setup screen is open
    - When the phone is not standing up enough (under 60° from the floor), is shaking, or the body parts the exercise needs are not all visible (push-up: head, shoulders, elbows and wrists; squat: the whole body, standing 2 to 3 m away)
-   - Then GymRats tells me what to fix (e.g., "Stand the phone up more", "Move back a little", "Left wrist not visible")
+   - Then GymMouse tells me what to fix (e.g., "Stand the phone up more", "Move back a little", "Left wrist not visible")
 
 2. **Pose guide**
    - Given the phone is placed correctly
@@ -160,12 +161,12 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 3. **Ready and start**
    - Given my phone is placed correctly and I match the pose guide
    - When I hold the start position for about 1.5 seconds (push-up: straight arms; squat: standing still)
-   - Then GymRats marks me ready by itself after a 3-second countdown, and the battle starts 3 seconds after both players are ready
+   - Then GymMouse marks me ready by itself after a 3-second countdown, and the battle starts 3 seconds after both players are ready
 
 4. **Camera permission denied**
    - Given I have not allowed camera access
    - When the setup screen opens
-   - Then GymRats tells me to allow the camera and offers a button that opens the phone's settings
+   - Then GymMouse tells me to allow the camera and offers a button that opens the phone's settings
 
 ---
 
@@ -190,7 +191,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 3. **Phone moved**
    - Given a battle is running
    - When the phone tilts or shakes
-   - Then reps finished during that time are not counted and GymRats shows "Hold the phone still"
+   - Then reps finished during that time are not counted and GymMouse shows "Hold the phone still"
 
 ---
 
@@ -215,7 +216,7 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 3. **Short network drop**
    - Given an online battle is running
    - When my connection drops
-   - Then GymRats shows "Reconnecting" while the timer keeps running; if I am not back within 10 seconds, I lose by disconnection
+   - Then GymMouse shows "Reconnecting" while the timer keeps running; if I am not back within 10 seconds, I lose by disconnection
 
 4. **Leaving the battle**
    - Given an online battle has started
@@ -235,17 +236,17 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 1. **Round ends**
    - Given a 30-second battle is running
    - When the timer reaches zero, or one player gets 100 game points ahead (KO)
-   - Then GymRats stops counting and shows win, loss, or draw with both final scores
+   - Then GymMouse stops counting and shows win, loss, or draw with both final scores
 
 2. **Form feedback**
    - Given the result is shown
    - When I tap "See form feedback"
-   - Then GymRats shows my counted and rejected reps, my top form issues (push-up: e.g., losing depth late in the round, left-right imbalance; squat: e.g., not deep enough, knees caving in) each with one tip to fix it, depth and joint-angle charts, reps over time, and a per-rep record
+   - Then GymMouse shows my counted and rejected reps, my top form issues (push-up: e.g., losing depth late in the round, left-right imbalance; squat: e.g., not deep enough, knees caving in) each with one tip to fix it, depth and joint-angle charts, reps over time, and a per-rep record
 
 3. **Feedback over time**
    - Given I have played several battles
    - When I open the feedback statistics from the History tab and choose all records, this month or this week
-   - Then GymRats shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
+   - Then GymMouse shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
 
 ---
 
@@ -263,12 +264,12 @@ GymRats is an exergame that combines both: a live 1v1 game with fair, explained 
 2. **History tab**
    - Given I am logged in
    - When I open the History tab and tap a match
-   - Then GymRats lists all my matches from newest to oldest and opens the saved form feedback of the match I tapped
+   - Then GymMouse lists all my matches from newest to oldest and opens the saved form feedback of the match I tapped
 
 3. **Saving fails**
    - Given the server cannot be reached when a battle ends
    - When I return to Home
-   - Then GymRats shows how many matches are not saved yet and saves them when the connection is back
+   - Then GymMouse shows how many matches are not saved yet and saves them when the connection is back
 
 ---
 

@@ -1,4 +1,4 @@
-**GymRats**
+**GymMouse**
 * [Home](Home)
 * [Requirements and Specifications](Requirements-and-Specifications)
 * [Design Documentation](Design-Documentation)

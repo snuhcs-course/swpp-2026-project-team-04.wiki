@@ -1,4 +1,4 @@
-# Project: GymRats — Real-Time 1v1 Exercise Battles
+# Project: GymMouse — Real-Time 1v1 Exercise Battles
 
 ## Table of contents
 * [1. Document Revision History](#1-document-revision-history)
@@ -36,12 +36,13 @@
 |Rev.2.2|2026-10-30|Safety warning when a match is found (PR #15): `SafeWarningDialog` on `VersusScreen` and the `assets/images/` folder (2.2.1, 2.5.7, 2.5.9)|
 |Rev.2.3|2026-11-03|Iteration 3 as merged: architecture figure and class diagrams updated; game layer shared by phone and server, squats and matching per exercise, bot levels, battle game rules, the three SOMA avatars and the 45° view, API and score columns, Iteration 3 owners, strategy and adapter patterns, fever and danger colors; the four push-up judge changes from the AI evaluation; revision rows in order, iteration wording taken out|
 |Rev.2.4|2026-11-04|Readability (TA feedback): file paths, branch names, commit hashes and pull-request numbers taken out of the body; components named by class or role instead|
+|Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse (code identifiers such as `GymRatsApp` unchanged)|
 
 # 2. System Design
 
 ## 2.1 System Architecture
 
-GymRats is a client–server system. Everything that touches the camera runs on the phone; the server only pairs players, relays small messages between them, scores the game, and stores accounts and results.
+GymMouse is a client–server system. Everything that touches the camera runs on the phone; the server only pairs players, relays small messages between them, scores the game, and stores accounts and results.
 
 <p align="center">
 <img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
@@ -523,7 +524,7 @@ These screens still use their own green (`#69F0AE`) and white, and most of their
 | Start button | Start | 시작 |
 | Button tooltips | Back / Switch camera | 뒤로 / 카메라 전환 |
 | 4-3 title | Camera access needed | 카메라 권한이 필요해요 |
-| 4-3 body | GymRats uses the camera to check… | 자세를 확인하려면 카메라가 필요해요. 영상은 휴대폰 밖으로 나가지 않아요. |
+| 4-3 body | GymMouse uses the camera to check… | 자세를 확인하려면 카메라가 필요해요. 영상은 휴대폰 밖으로 나가지 않아요. |
 | 4-3, turned off in Settings | Camera access is turned off. Allow it in Settings. | Title 카메라 권한이 꺼져 있어요, body 설정에서 카메라를 허용해 주세요. |
 | 4-3 buttons | Open settings / Try again | 설정 열기 / 다시 시도 |
 | 4-4 camera error title | Could not start the camera. | 카메라를 켜지 못했어요 |
