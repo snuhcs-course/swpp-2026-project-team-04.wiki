@@ -23,6 +23,7 @@
 |Rev.2.3|2026-11-04|UAT stories revised after the heuristic evaluation: pose guide (5.3), both-ready and live-opponent game elements without the avatar (5.5), feedback over time (5.6), fever merged into 5.8, tutorial (5.11); every story covers push-ups and squats, the squat story removed. Flow 5 from the demo video; Note paragraphs and file, branch and PR mentions taken out|
 |Rev.2.4|2026-11-05|Section 7: the screen table removed; the flow images carry the per-screen functionality and failure handling|
 |Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse|
+|Rev.2.6|2026-11-12|UAT story wording (team meeting 11-11, UAT sheet): 5.5 user story focuses on a real-time match with a real person (the health bar stays in 5.8); 5.4 and 5.8 stories reworded; 5.8 criterion 5 (fever starts) names the fever chip beside the timer of the new battle screen. Display wording only; the acceptance criteria are unchanged|
 
 ## 2. Project Abstract
 
@@ -174,7 +175,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 *UAT key story — UAT-2, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a beginner, I want only correct push-ups and squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
+**User Story:** As a beginner, I want only correct push-ups or squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance Criteria:**
 
@@ -199,7 +200,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 *UAT key story — UAT-3, criteria 1–4 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a user in an online push-up or squat battle, I want to see my opponent's reps and score live on a shared health bar, so that it feels like competing against a real person.
+**User Story:** As a user, I want to battle a real person online, starting and ending together and seeing each score right away, so that it feels like a real-time match.
 
 **Acceptance Criteria:**
 
@@ -277,7 +278,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 *UAT key story — UAT-5, criteria 2, 4–6, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my reps score double, so that the battle feels like a game and stays exciting until the last second.
+**User Story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my score doubles, so that the battle feels like a game and stays exciting until the last second.
 
 **Acceptance Criteria:**
 
@@ -304,7 +305,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 5. **Fever starts**
    - Given a battle is running
    - When the fever time begins at 20 s of the 30-second round
-   - Then the screen clearly shows "FEVER ×2" in place of the timer label until the round ends
+   - Then the screen clearly shows "FEVER ×2" in the chip beside the timer until the round ends
 
 6. **Double score**
    - Given fever is on

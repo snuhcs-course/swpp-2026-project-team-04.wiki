@@ -27,6 +27,7 @@
 |Rev.2.1|2026-11-03|Iteration 3 results in 4.2 (final main, CI coverage screenshot, who ran the suite); 5. AI Module Testing: the frozen set with its per-set table, labels, assertion per case and threshold commit (5.1), the first run and the re-run after the judge tuning with failure analyses (5.2), what the testing changed and what it leaves to Iteration 4 (5.3); 3.1, 3.2 and 4.1 Iteration 3 revisions; final guideline audit|
 |Rev.2.2|2026-11-04|6. Acceptance Testing follows Requirements Rev.2.3: UAT-1 pose guide, UAT-3 both-ready and live-opponent game elements (no avatar), UAT-4 feedback over time, UAT-5 game points and fever, UAT-6 tutorial; every story run with push-ups and squats. Readability: file paths, branch names and narrative PR numbers taken out; commands, result commits, the evaluation set path and the threshold commit kept|
 |Rev.2.3|2026-11-09|Project renamed from GymRats to GymMouse|
+|Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
 
 # 2. Overview
 
@@ -381,7 +382,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 5. Squat run: repeat steps 2–4 with squat chosen; in step 2 the message names the missing feet or asks to step back, in step 3 the silhouette is a standing figure, in step 4 standing still starts the countdown.
 
 ### UAT-2. Counting only fair reps
-**User story:** As a beginner, I want only correct push-ups to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
+**User story:** As a beginner, I want only correct push-ups or squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance criteria**
 1. **Valid rep.** Given a battle is running and I start with straight arms, when I lower my body far enough and push back up until my arms are straight, then my count goes up by one.
@@ -396,7 +397,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 5. Squat run: repeat steps 2–4 with squat chosen; 5 full squats count 5, 3 quarter squats and 3 reps without standing back up are rejected with a reason each, and a tilted phone drops the reps done meanwhile.
 
 ### UAT-3. Battling an online opponent in real time
-**User story:** As a user in an online push-up or squat battle, I want to see my opponent's reps and score live on a shared health bar, so that it feels like competing against a real person.
+**User story:** As a user, I want to battle a real person online, starting and ending together and seeing each score right away, so that it feels like a real-time match.
 
 **Acceptance criteria** (5.2 criterion 1; 5.5 criteria 1–4)
 1. **Match found.** Given two users tap "온라인 1v1" and choose the same exercise at about the same time, when the app pairs them, then both phones show the match-found screen with both nicknames.
@@ -430,18 +431,18 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 5. Squat run: repeat steps 1–4 with a squat battle (4 full squats and 2 shallow ones) → the feedback shows the squat issues with tips and the statistics are listed per exercise.
 
 ### UAT-5. Game points, the health bar and fever time
-**User story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my reps score double, so that the battle feels like a game and stays exciting until the last second.
+**User story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my score doubles, so that the battle feels like a game and stays exciting until the last second.
 
 **Acceptance criteria** (5.8 criteria 2 and 4–6)
 1. **Graded reps and combo.** Given a battle is running, when I complete a counted rep, then it earns Good 10 points, or Excellent 15 when it went 1.6 times deeper than the pass depth, plus a combo bonus of 5 when it comes within 1.5 s of my previous counted rep, and the label appears at once.
 2. **KO.** Given a battle is running, when one player gets 100 points ahead, then the battle ends at once with "K.O." and the leader wins; otherwise the higher score wins at time-up, then the higher counted reps, else a draw.
-3. **Fever starts.** Given a battle is running, when the fever time begins at 20 s of the 30-second round, then the screen shows "FEVER ×2" in place of the timer label until the round ends.
+3. **Fever starts.** Given a battle is running, when the fever time begins at 20 s of the 30-second round, then the screen shows "FEVER ×2" in the chip beside the timer until the round ends.
 4. **Double score.** Given fever is on, when I complete a counted rep, then it earns twice the points the same rep earns before fever and the health bar moves toward me accordingly; a rejected rep still earns no points.
 
 **Test procedure**
 1. Run an "AI 1v1" push-up battle with account A at the 초보 level.
-2. (AC1) Do one normal rep, then one deep rep within 1.5 s → the labels read "+10 GOOD" and "+20 EXCELLENT · 콤보 2" and the score rises by 10 and 20.
-3. (AC3) Wait for 20 s → "FEVER ×2" replaces the timer label and stays until the round ends.
+2. (AC1) Do one normal rep, then one deep rep within 1.5 s → the labels read "GOOD" then "+10", and "EXCELLENT" then "+20" with "2 HIT", and the score rises by 10 and 20.
+3. (AC3) Wait for 20 s → "FEVER ×2" appears in the chip beside the timer and stays until the round ends.
 4. (AC4) During fever do one normal rep and one knee rep → the score rises by 20 for the normal rep and does not change for the knee rep; the health bar moves toward me once.
 5. (AC2) In a new battle at the 초보 level, do fast deep reps until 100 points ahead → the battle ends at once with "K.O." and the result shows a win; in another battle, stop early and wait for time-up → the higher score wins, and the result names the reason.
 6. Squat run: repeat steps 1–5 with squat chosen; a deep squat earns Excellent, fever and the KO behave the same.
