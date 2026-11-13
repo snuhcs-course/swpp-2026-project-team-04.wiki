@@ -24,6 +24,7 @@
 |Rev.2.4|2026-11-05|Section 7: the screen table removed; the flow images carry the per-screen functionality and failure handling|
 |Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse|
 |Rev.2.6|2026-11-12|UAT story wording (team meeting 11-11, UAT sheet): 5.5 user story focuses on a real-time match with a real person (the health bar stays in 5.8); 5.4 and 5.8 stories reworded; 5.8 criterion 5 (fever starts) names the fever chip beside the timer of the new battle screen. Display wording only; the acceptance criteria are unchanged|
+|Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "자세 피드백 전체 보기". Display wording only; the acceptance criteria are unchanged|
 
 ## 2. Project Abstract
 
@@ -375,7 +376,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 4. **Feedback and records after the battle**
    - Given I go on to the last page
    - When I read it
-   - Then it shows where the result, the form feedback and the match history are (the result screen, "자세 피드백 보기", the 기록 tab and its statistics), and "완료" takes me to Home
+   - Then it shows where the result, the form feedback and the match history are (the result screen, "자세 피드백 전체 보기", the 기록 tab and its statistics), and "완료" takes me to Home
 
 ## 6. Non-Functional Requirements
 

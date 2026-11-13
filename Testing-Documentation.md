@@ -28,6 +28,7 @@
 |Rev.2.2|2026-11-04|6. Acceptance Testing follows Requirements Rev.2.3: UAT-1 pose guide, UAT-3 both-ready and live-opponent game elements (no avatar), UAT-4 feedback over time, UAT-5 game points and fever, UAT-6 tutorial; every story run with push-ups and squats. Readability: file paths, branch names and narrative PR numbers taken out; commands, result commits, the evaluation set path and the threshold commit kept|
 |Rev.2.3|2026-11-09|Project renamed from GymRats to GymMouse|
 |Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
+|Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
 
 # 2. Overview
 
@@ -444,7 +445,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 2. (AC1) Do one normal rep, then one deep rep within 1.5 s → the labels read "GOOD" then "+10", and "EXCELLENT" then "+20" with "2 HIT", and the score rises by 10 and 20.
 3. (AC3) Wait for 20 s → "FEVER ×2" appears in the chip beside the timer and stays until the round ends.
 4. (AC4) During fever do one normal rep and one knee rep → the score rises by 20 for the normal rep and does not change for the knee rep; the health bar moves toward me once.
-5. (AC2) In a new battle at the 초보 level, do fast deep reps until 100 points ahead → the battle ends at once with "K.O." and the result shows a win; in another battle, stop early and wait for time-up → the higher score wins, and the result names the reason.
+5. (AC2) In a new battle at the 초보 level, do fast deep reps until 100 points ahead → the battle ends at once with "K.O." and the result shows a win; in another battle, stop early and wait for time-up → the higher score wins, and the result shows "승리" or "패배" with both final scores ("KO 승리" / "KO 패배" after a KO).
 6. Squat run: repeat steps 1–5 with squat chosen; a deep squat earns Excellent, fever and the KO behave the same.
 
 ### UAT-6. Understanding the game through the tutorial
@@ -461,7 +462,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 2. (AC1) Check the first page names online 1v1, AI 1v1 with the three levels, push-up and squat, and the 30-second round.
 3. (AC2) Choose push-up → the page shows the phone on the floor about 1 m ahead at 60° or steeper and the lying start position; choose squat → upright 2 to 3 m ahead and the standing position; the setup messages are listed with their meaning.
 4. (AC3) Go through the rules pages → each of the rep rules and rejection reasons, the health bar, the points and combo, the fever time and the KO is explained with an example screen, in that order.
-5. (AC4) On the last page check the result screen, "자세 피드백 보기" and the 기록 tab with its statistics are shown and explained; tap "완료" → Home.
+5. (AC4) On the last page check the result screen, "자세 피드백 전체 보기" and the 기록 tab with its statistics are shown and explained; tap "완료" → Home.
 6. Squat run: repeat steps 3–5 with squat chosen; the pictures and rejection reasons are the squat ones.
 
 ## 6.4 Results
