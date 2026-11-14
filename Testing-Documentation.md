@@ -29,6 +29,7 @@
 |Rev.2.3|2026-11-09|Project renamed from GymRats to GymMouse|
 |Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
 |Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
+|Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
 
 # 2. Overview
 
@@ -458,7 +459,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 4. **Feedback and records after the battle.** Given I go on to the last page, when I read it, then it shows where the result, the form feedback and the match history with its statistics are, and "완료" takes me to Home.
 
 **Test procedure**
-1. Fresh install of the build; sign up with a new test account; at the end of the rules pages open the tutorial (or tap "?" on Home and choose the tutorial).
+1. Fresh install of the build; sign up with a new test account → the tutorial opens by itself (later, "?" on Home opens the same tutorial).
 2. (AC1) Check the first page names online 1v1, AI 1v1 with the three levels, push-up and squat, and the 30-second round.
 3. (AC2) Choose push-up → the page shows the phone on the floor about 1 m ahead at 60° or steeper and the lying start position; choose squat → upright 2 to 3 m ahead and the standing position; the setup messages are listed with their meaning.
 4. (AC3) Go through the rules pages → each of the rep rules and rejection reasons, the health bar, the points and combo, the fever time and the KO is explained with an example screen, in that order.
