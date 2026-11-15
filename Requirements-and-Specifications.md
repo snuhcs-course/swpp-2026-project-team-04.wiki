@@ -25,6 +25,7 @@
 |Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse|
 |Rev.2.6|2026-11-12|UAT story wording (team meeting 11-11, UAT sheet): 5.5 user story focuses on a real-time match with a real person (the health bar stays in 5.8); 5.4 and 5.8 stories reworded; 5.8 criterion 5 (fever starts) names the fever chip beside the timer of the new battle screen. Display wording only; the acceptance criteria are unchanged|
 |Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "자세 피드백 전체 보기". Display wording only; the acceptance criteria are unchanged|
+|Rev.2.8|2026-11-15|5.11 (UAT-6) revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules, opened after sign-up and from "?"; criteria now cover the intro, getting ready, points and rules (incl. combo, fever, KO) and the report. A change after the 11-06 freeze; to be confirmed with the TA|
 
 ## 2. Project Abstract
 
@@ -352,31 +353,31 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.11 Understanding the Game through the Tutorial
 
-*UAT key story — UAT-6, criteria 1–4, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-6, criteria 1–4, for push-ups and squats, frozen from 2026-11-06 and revised by the team on 2026-11-15 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
-**User Story:** As a new user, I want a tutorial that walks me through the game from choosing a mode to reading my feedback, so that I know what to do before my first battle.
+**User Story:** As a new user, I want a short tutorial that shows how a battle works, from getting ready to the report after it, so that I know what to do before my first battle.
 
 **Acceptance Criteria:**
 
-1. **Game modes**
-   - Given I open the tutorial after sign-up or from "?" on Home
-   - When I read the first page
-   - Then it shows the kinds of game there are: online 1v1 against a person or AI 1v1 against RepBot at one of three levels, each with push-ups or squats, and what a 30-second battle is
+1. **Opening the tutorial**
+   - Given I have just signed up, or I tap "?" on Home
+   - When the tutorial opens
+   - Then its first page shows that GymMouse is a 1:1 battle with push-ups or squats against a person or a bot, and "완료" on the last page takes me to Home; it replaces the separate rules screen
 
-2. **Phone and pose setup**
-   - Given I go on to the setup page
-   - When I choose push-up or squat
-   - Then it shows, with pictures, where to put the phone (push-up: on the floor about 1 m ahead, propped at 60° or steeper; squat: upright 2 to 3 m ahead) and how to stand or lie so that the pose guide of 5.3 is matched, and what the setup messages mean
+2. **A battle and getting ready**
+   - Given I go on from the first page
+   - When I read the push-up pages and then the squat pages
+   - Then each exercise starts with a 30-second 1:1 battle and how to get ready (push-up: fit the body inside the green line; squat: stand facing the phone with the whole body visible)
 
-3. **Rules in the battle**
-   - Given I go on to the rules pages
+3. **Points and rules**
+   - Given I go on to the rules pages of an exercise
    - When I read them
-   - Then they explain, with example screens, what counts as a rep and the rejection reasons, the health bar, the Average / Good / Excellent points and the combo, the fever time at 20 s and the KO at a 100-point lead, in the order they happen in a battle
+   - Then they explain, with example screens and in battle order, that every rep pushes the health bar, the Excellent / Good / Average (push-ups only) / Fail points, the combo (+5 for a Good or better within 1.5 s), the fever time (the last 10 s, ×2) and the KO at a 100-point lead
 
-4. **Feedback and records after the battle**
-   - Given I go on to the last page
+4. **After the battle**
+   - Given I reach the last page of an exercise
    - When I read it
-   - Then it shows where the result, the form feedback and the match history are (the result screen, "자세 피드백 전체 보기", the 기록 tab and its statistics), and "완료" takes me to Home
+   - Then it shows that a report comes after the battle and that the form feedback is opened from it; the squat pages follow the push-up pages
 
 ## 6. Non-Functional Requirements
 

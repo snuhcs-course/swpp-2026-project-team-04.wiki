@@ -30,6 +30,7 @@
 |Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
 |Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
 |Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
+|Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
 
 # 2. Overview
 
@@ -362,7 +363,7 @@ Plan written in Iteration 3 (PM, 2026-11-01). The six stories below are marked "
 | UAT-3 | Battling an online opponent in real time | 5.2, 5.5 | 5.2-1; 5.5-1–4 |
 | UAT-4 | Result and feedback | 5.6 | 1–3 |
 | UAT-5 | Game points, the health bar and fever time | 5.8 | 2, 4–6 |
-| UAT-6 | Understanding the game through the tutorial | 5.11 (planned for Iteration 4) | 1–4 |
+| UAT-6 | Understanding the game through the tutorial | 5.11 (revised 2026-11-15) | 1–4 |
 
 Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the separate squat story was removed (squats are tested inside every story), fever time was merged into 5.8 with the game points and the health bar, the opponent avatar that copied the player's movement was dropped from 5.5, and the tutorial story (5.11) came in. Not in the UAT, and free to change: 5.1 account, 5.7 match history, the rules pages, the safety warning, avatar skins in Profile, bot difficulty, and the danger edge (5.8 criterion 3).
 
@@ -450,21 +451,21 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 6. Squat run: repeat steps 1–5 with squat chosen; a deep squat earns Excellent, fever and the KO behave the same.
 
 ### UAT-6. Understanding the game through the tutorial
-**User story:** As a new user, I want a tutorial that walks me through the game from choosing a mode to reading my feedback, so that I know what to do before my first battle.
+**User story:** As a new user, I want a short tutorial that shows how a battle works, from getting ready to the report after it, so that I know what to do before my first battle.
 
-**Acceptance criteria** (5.11, planned for Iteration 4)
-1. **Game modes.** Given I open the tutorial after sign-up or from "?" on Home, when I read the first page, then it shows the kinds of game: online 1v1 or AI 1v1 at one of three levels, each with push-ups or squats, and what a 30-second battle is.
-2. **Phone and pose setup.** Given I go on to the setup page, when I choose push-up or squat, then it shows with pictures where to put the phone and how to stand or lie to match the pose guide, and what the setup messages mean.
-3. **Rules in the battle.** Given I go on to the rules pages, when I read them, then they explain with example screens what counts as a rep and the rejection reasons, the health bar, the points and the combo, the fever time and the KO, in the order they happen in a battle.
-4. **Feedback and records after the battle.** Given I go on to the last page, when I read it, then it shows where the result, the form feedback and the match history with its statistics are, and "완료" takes me to Home.
+**Acceptance criteria** (5.11; revised 2026-11-15, see the revision history)
+1. **Opening the tutorial.** Given I have just signed up, or I tap "?" on Home, when the tutorial opens, then its first page shows that GymMouse is a 1:1 battle with push-ups or squats against a person or a bot, and "완료" on the last page takes me to Home.
+2. **A battle and getting ready.** Given I go on from the first page, when I read the push-up pages and then the squat pages, then each exercise starts with a 30-second 1:1 battle and how to get ready: for push-ups, fit the body inside the green line; for squats, stand facing the phone with the whole body visible.
+3. **Points and rules.** Given I go on to the rules pages of an exercise, when I read them, then they explain with example screens, in the order they happen in a battle, that every rep pushes the health bar, the grades and their points (Excellent, Good, Average for push-ups only, Fail for 0), the combo (+5 for a Good or better within 1.5 s), the fever time (the last 10 s, points ×2) and the KO (a 100-point lead ends the battle).
+4. **After the battle.** Given I reach the last page of an exercise, when I read it, then it shows that a report comes after the battle and that the form feedback is opened from it; the squat pages follow the push-up pages with the squat setup and grades.
 
 **Test procedure**
-1. Fresh install of the build; sign up with a new test account → the tutorial opens by itself (later, "?" on Home opens the same tutorial).
-2. (AC1) Check the first page names online 1v1, AI 1v1 with the three levels, push-up and squat, and the 30-second round.
-3. (AC2) Choose push-up → the page shows the phone on the floor about 1 m ahead at 60° or steeper and the lying start position; choose squat → upright 2 to 3 m ahead and the standing position; the setup messages are listed with their meaning.
-4. (AC3) Go through the rules pages → each of the rep rules and rejection reasons, the health bar, the points and combo, the fever time and the KO is explained with an example screen, in that order.
-5. (AC4) On the last page check the result screen, "자세 피드백 전체 보기" and the 기록 tab with its statistics are shown and explained; tap "완료" → Home.
-6. Squat run: repeat steps 3–5 with squat chosen; the pictures and rejection reasons are the squat ones.
+1. Fresh install of the build; sign up with a new test account → the tutorial opens by itself.
+2. (AC1) Check the first page names the 1:1 battle with push-ups or squats against a person or a bot.
+3. (AC2) Go on → the push-up pages start with the 30-second 1:1 battle and the green-line setup; later the squat pages start with the standing setup, whole body visible.
+4. (AC3) Go through the push-up rules pages → the health bar, Excellent / Good / Average / Fail with their points, the combo, the fever time and the KO each have an example screen, in that order; the squat rules pages have the same order without Average.
+5. (AC4) On the last push-up page and the last squat page check the report and form feedback page; tap "완료" → Home.
+6. (AC1) Tap "?" on Home → the same tutorial opens again.
 
 ## 6.4 Results
 
