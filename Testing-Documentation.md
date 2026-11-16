@@ -31,6 +31,7 @@
 |Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
 |Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
 |Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
+|Rev.2.8|2026-11-16|6.1 says how cycle 1 was run (in class, testers from other teams, one account per tester, sheet in app-flow order); 6.2 notes the cycle 2 date and the characters; UAT-5 procedure step 3 reads the countdown timer; 6.4 cycle 1 results (73/74 steps, 98.6 %), failure analysis and the changes planned from the comments|
 
 # 2. Overview
 
@@ -346,10 +347,10 @@ What the AI testing leaves to Iteration 4 (judge owner Hyunwoo), after the 11-03
 Plan written in Iteration 3 (PM, 2026-11-01). The six stories below are marked "UAT key story" in [Requirements & Specifications 5](Requirements-and-Specifications#5-functional-requirements) and are **frozen from 2026-11-06**, the end of Iteration 3 (Requirements guideline: once chosen, they cannot be altered afterwards). Results (pass/fail, date, tester, deviations) are reported in Iteration 4 in 6.4.
 
 ## 6.1 How the UAT is run
-- **Testers:** each story is run by a team member who did not build the feature under test. Iteration 4 adds one person from outside the team for UAT-3 and UAT-6 if available.
+- **Testers:** each story is run by a team member who did not build the feature under test. In the course's in-class UAT (cycle 1 on 2026-11-16, cycle 2 on 2026-11-23) two testers from other teams run the whole sheet and the team members act as instructors and opponents.
 - **Build:** release APK built from main at the commit given in the results. The same build is used for every story.
 - **Devices:** Samsung Galaxy S22 and Galaxy S23, the phone on the floor as the setup screen asks, indoors with normal room light. Online stories use both phones on the team server.
-- **Accounts:** two test accounts made for the session (one per phone). No personal accounts.
+- **Accounts:** in the in-class UAT each tester signs up a new account in UAT-6 step 1 and keeps it to the end; the online opponent uses a team test account made for the session. No personal accounts.
 - **Both exercises:** every story is run twice, once with push-ups and once with squats, and passes only if both runs pass (Requirements Rev.2.3). The procedures below are written for push-ups; the squat run uses the squat setup (standing 2 to 3 m away, whole body in view), squat reps (sit low enough and stand back up) and the squat rejection reasons (e.g., "Sit lower").
 - **Pass rule:** a story passes only if every acceptance criterion passes. Each criterion is recorded as pass or fail with a note. A failure gets a GitHub issue linked from the results.
 - **Results table (Iteration 4):** story, criterion, pass/fail, test date, tester, build commit, deviation and issue.
@@ -365,7 +366,7 @@ Plan written in Iteration 3 (PM, 2026-11-01). The six stories below are marked "
 | UAT-5 | Game points, the health bar and fever time | 5.8 | 2, 4–6 |
 | UAT-6 | Understanding the game through the tutorial | 5.11 (revised 2026-11-15) | 1–4 |
 
-Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the separate squat story was removed (squats are tested inside every story), fever time was merged into 5.8 with the game points and the health bar, the opponent avatar that copied the player's movement was dropped from 5.5, and the tutorial story (5.11) came in. Not in the UAT, and free to change: 5.1 account, 5.7 match history, the rules pages, the safety warning, avatar skins in Profile, bot difficulty, and the danger edge (5.8 criterion 3).
+Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the separate squat story was removed (squats are tested inside every story), fever time was merged into 5.8 with the game points and the health bar, the opponent avatar that copied the player's movement was dropped from 5.5, and the tutorial story (5.11) came in. Not in the UAT, and free to change: 5.1 account, 5.7 match history, the rules pages, the safety warning, the characters (5.12; cycle 1 also ran two character steps), bot difficulty, settings (5.13) and the danger edge (5.8 criterion 3). The in-class sheet runs the stories in the order a new user meets them: UAT-6, the character steps, UAT-1, UAT-3, UAT-5, UAT-2, UAT-4.
 
 ## 6.3 Stories, acceptance criteria, and test procedures
 
@@ -445,7 +446,7 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 **Test procedure**
 1. Run an "AI 1v1" push-up battle with account A at the 초보 level.
 2. (AC1) Do one normal rep, then one deep rep within 1.5 s → the labels read "GOOD" then "+10", and "EXCELLENT" then "+20" with "2 HIT", and the score rises by 10 and 20.
-3. (AC3) Wait for 20 s → "FEVER ×2" appears in the chip beside the timer and stays until the round ends.
+3. (AC3) Watch the timer, which counts down from 0:30 → "FEVER ×2" is not shown before 0:10, appears in the chip beside the timer at 0:10 (20 s into the round) and stays until the round ends.
 4. (AC4) During fever do one normal rep and one knee rep → the score rises by 20 for the normal rep and does not change for the knee rep; the health bar moves toward me once.
 5. (AC2) In a new battle at the 초보 level, do fast deep reps until 100 points ahead → the battle ends at once with "K.O." and the result shows a win; in another battle, stop early and wait for time-up → the higher score wins, and the result shows "승리" or "패배" with both final scores ("KO 승리" / "KO 패배" after a KO).
 6. Squat run: repeat steps 1–5 with squat chosen; a deep squat earns Excellent, fever and the KO behave the same.
@@ -469,7 +470,41 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 
 ## 6.4 Results
 
-To be completed in Iteration 4.
+### Cycle 1 · 2026-11-16 · in class
+
+**Setup.** The in-class UAT of the course (Week 12): two testers from other teams ran the team's UAT sheet, and the team's other members acted as instructors (opponent phone, counting reps by eye, nudging the phone, timing the airplane mode). The sheet has 37 steps in the order a new user meets them: UAT-6 (tutorial, 6) → choosing a character (2, not a UAT key story) → UAT-1 (6) → UAT-3 (7) → UAT-5 (6) → UAT-2 (7) → UAT-4 (3). Each tester signed up a new account in UAT-6 step 1 and used it to the end; the online opponent was a team member on a team test account. Release build of main with the phone-angle display used by UAT-1 steps 2–3 (TODO(hyun-1210): build commit and the two phones used). The sheet snapshot of cycle 1 is part of the Iteration 4 submission.
+
+**Acceptance rate: 73 of 74 steps accepted (98.6 %).** Tester 1: 37/37; tester 2: 36/37. Mean user satisfaction 4.96 of 5 (4 only on UAT-1 steps 4 and 5; every other step 5).
+
+| Story | Steps | Tester 1 | Tester 2 | Result (pass rule of 6.1) |
+|---|---|---|---|---|
+| UAT-6 Tutorial (5.11) | 6 | 6/6 | 6/6 | Pass |
+| Choosing a character (5.12) | 2 | 2/2 | 2/2 | Pass (not a UAT key story) |
+| UAT-1 Phone and pose setup (5.3) | 6 | 6/6 | 5/6 | Not passed: step 4 (AC1) rejected by tester 2, severity 4 |
+| UAT-3 Online opponent (5.2, 5.5) | 7 | 7/7 | 7/7 | Pass |
+| UAT-5 Points, health bar, fever (5.8) | 6 | 6/6 | 6/6 | Pass |
+| UAT-2 Only fair reps count (5.4) | 7 | 7/7 | 7/7 | Pass |
+| UAT-4 Result and feedback (5.6) | 3 | 3/3 | 3/3 | Pass |
+
+**Failure analysis.** UAT-1 step 4 (left wrist out of the frame, "squat: feet out of the frame"): tester 2 ran it as a squat with the wrist out of view; the squat setup does not need the wrists, so no message named the wrist. The step put the squat variant in brackets inside one row, so the failure comes from the test data, not from the app; the push-up run of the same step passed for tester 1. Cycle 2 splits the step into a push-up row (wrist) and a squat row (feet). The pass rule still counts it as a failed criterion, so UAT-1 is re-run in cycle 2.
+
+**Comments and what we change** (testers' comments and the instructors' notes):
+
+| Where | Comment | Planned change (Iteration 5) |
+|---|---|---|
+| UAT-1 step 5 | The round starts as soon as the body touches the silhouette for about half a second; the team also saw a start with the body outside it | Hold time before ready, stricter silhouette match |
+| UAT-1 step 5 | Close to the phone the hands must be placed narrower than the tester likes | Wider hand tolerance at short distance |
+| UAT-1 step 4 | "Hand not visible" and "hand and elbow not visible" switch quickly and are hard to read | Keep one message on screen for a minimum time |
+| UAT-1 step 2 | "Stand the phone up more" does not say how far | Show the target angle |
+| UAT-4 step 1, team | Squats are played far from the phone, so the feedback text is hard to read; detection was weaker in a crowded room | Larger text, a green or red frame, clearer hip and knee lines; the person-behind work (S2) |
+| UAT-6 step 6 | The push-up pages run straight into the squat pages; the tutorial feels a little long | A "skip to squats" step, shorter pages; a clothing note |
+| Overall | The label shown when the opponent leaves and the match is canceled is unclear | Clearer wording |
+
+Praised: the characters, the clean design, and the battles being fun even when tiring; one tester called the app ready for release.
+
+### Cycle 2 · 2026-11-23
+
+To be completed in Iteration 5 (in class).
 
 # 7. Alpha & Beta Testing
 

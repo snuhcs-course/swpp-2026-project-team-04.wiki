@@ -26,17 +26,18 @@
 |Rev.2.6|2026-11-12|UAT story wording (team meeting 11-11, UAT sheet): 5.5 user story focuses on a real-time match with a real person (the health bar stays in 5.8); 5.4 and 5.8 stories reworded; 5.8 criterion 5 (fever starts) names the fever chip beside the timer of the new battle screen. Display wording only; the acceptance criteria are unchanged|
 |Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "자세 피드백 전체 보기". Display wording only; the acceptance criteria are unchanged|
 |Rev.2.8|2026-11-15|5.11 (UAT-6) revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules, opened after sign-up and from "?"; criteria now cover the intro, getting ready, points and rules (incl. combo, fever, KO) and the report. A change after the 11-06 freeze; to be confirmed with the TA|
+|Rev.2.9|2026-11-16|Iteration 4 as merged: abstract (game lobby, tutorial, characters, 기록보관소); 5.1 criterion 5 and 5.10 point to the tutorial; 5.2 starts from "게임 시작" and the safety warning is on the VS screen with the 환경설정 switch "매 경기 안전 안내"; 5.6 and 5.7 use the game report and 기록보관소; 5.9 uses the AI setup screen; new 5.12 Choosing a Character and 5.13 Settings and Sound; Privacy, Safety and Accuracy rows; section 7 lists the Iteration 4 screen flow. UAT acceptance criteria unchanged apart from screen and button names|
 
 ## 2. Project Abstract
 
 GymMouse is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
 Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymMouse makes every workout a short game against a live opponent and checks every rep.
-A user signs up, reads the rules once, chooses push-ups or squats, and is matched online or plays the AI rival at one of three levels.
+A user signs up, goes through a short tutorial on the game rules, picks a character, and from the game lobby chooses push-ups or squats and is matched online or plays the AI rival RepBot at one of three levels.
 The phone stands on the floor and its camera runs a pose model on the device, so video never leaves the phone.
 A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
 Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
-Each player sees a health bar between the scores and the opponent's reps and score as they happen.
-The result shows who won and, for push-ups, a form report; every match is saved to the user's history.
+Both characters fight on one stage with a health bar between the scores, and each player sees the opponent's reps and score as they happen; music and hit sounds follow the battle.
+After the battle a game report shows who won with both scores and opens a form report for push-ups and squats; every match is saved to the archive (기록보관소), with statistics by period.
 
 ## 3. Customer
 
@@ -98,10 +99,10 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - When I open the app again
    - Then GymMouse skips the log-in screen and opens Home
 
-5. **Rules after sign-up**
+5. **Tutorial after sign-up**
    - Given I have just created my account
    - When the app opens for the first time with it
-   - Then GymMouse shows the three game-rule pages once ("체력 바 줄다리기", "점수는 이렇게 쌓여요", "끝까지, 안전하게") with "건너뛰기", "다음" and "시작하기", and then opens Home; a later log-in goes straight to Home (see 5.12)
+   - Then GymMouse shows the tutorial of 5.11 once, with "건너뛰기", "이전", "다음" and "완료", and then opens Home; a later log-in with this account on this phone goes straight to Home
 
 ---
 
@@ -113,12 +114,12 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 1. **Online match**
    - Given I am on Home
-   - When I tap the "온라인 1v1" card and choose push-up or squat on the exercise sheet
+   - When I tap "게임 시작", then the "온라인 1v1" card, and choose push-up or squat on the exercise sheet
    - Then GymMouse opens the online lobby, searches, and pairs me with the player who has been waiting longest **for the same exercise**, then shows both nicknames on the match-found screen
 
 2. **Practice against AI**
    - Given I am on Home
-   - When I tap the "AI 1v1" card, choose the exercise, and choose a level (초보, 중수, 고수) on the bot sheet
+   - When I tap "게임 시작", then the "AI 1v1" card, choose the exercise and a level (초보, 중수, 고수) on the AI setup screen and tap "대결 시작"
    - Then GymMouse starts a match against the AI rival at that level, shown as "AI 봇 · 초보" (or 중수 / 고수) on the match-found, battle and result screens
 
 3. **Cancel search**
@@ -133,13 +134,18 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 5. **Safety reminder**
    - Given a match has been found, online or against the AI
-   - When the match-found screen opens
-   - Then GymMouse shows the reminder "무리하지 마세요" before the pose setup can start; online it closes by itself after 5 seconds so the 60-second ready deadline is not used up
+   - When the VS screen opens before the pose setup
+   - Then GymMouse shows the reminder "무리하지 마세요" with "확인" before the pose setup can start; online it closes by itself after 5 seconds so the 60-second ready deadline is not used up; with "매 경기 안전 안내" off in 환경설정 it is shown only until I have seen it once
 
 6. **Closing a sheet**
-   - Given the exercise sheet or the bot sheet is open
+   - Given the exercise sheet or the AI setup screen is open
    - When I close it without choosing
-   - Then GymMouse stays on Home
+   - Then GymMouse goes back to "게임 시작"
+
+7. **Playing again with the last setup**
+   - Given I have played before
+   - When I tap "최근 설정으로 다시 하기" in "게임 시작"
+   - Then GymMouse starts a search with the same mode, exercise and level as my last match
 
 ---
 
@@ -184,7 +190,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 1. **Valid rep**
    - Given a battle is running and I am in the start position (push-up: straight arms; squat: standing)
    - When I lower my body far enough and come back up to the start position (push-up: arms straight again; squat: standing again)
-   - Then my count goes up by one and a beep plays
+   - Then my count goes up by one and a hit sound plays
 
 2. **Rejected rep**
    - Given a battle is running
@@ -242,13 +248,13 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - Then GymMouse stops counting and shows win, loss, or draw with both final scores
 
 2. **Form feedback**
-   - Given the result is shown
-   - When I tap "See form feedback"
+   - Given the game report is shown
+   - When I tap "자세 피드백 전체 보기"
    - Then GymMouse shows my counted and rejected reps, my top form issues (push-up: e.g., losing depth late in the round, left-right imbalance; squat: e.g., not deep enough, knees caving in) each with one tip to fix it, depth and joint-angle charts, reps over time, and a per-rep record
 
 3. **Feedback over time**
    - Given I have played several battles
-   - When I open the feedback statistics from the History tab and choose all records, this month or this week
+   - When I open "기간별 통계" in 기록보관소 and choose all records, this month or this week
    - Then GymMouse shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
 
 ---
@@ -259,20 +265,20 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 **Acceptance Criteria:**
 
-1. **Home summary**
+1. **Archive**
    - Given I am logged in
-   - When I open Home
-   - Then I see the two battle cards and my 3 latest matches, each with the opponent, the exercise and date, both game scores ("150 : 90"; an older match saved without game scores shows reps, "3회 : 5회") and a one-line feedback summary; my personal best per exercise ("개인 최고 220점", or "32회" for a best without points, or "—") is on the exercise sheet that opens from either card
+   - When I tap "기록보관소" on Home
+   - Then I see my latest matches ("최근 경기"), each with the opponent, the exercise, the day ("오늘", "어제" or the date), my score and the result ("승리", "패배", "KO 승", "무승부"), and "전체 보기" lists all my matches from newest to oldest; my personal best per exercise ("최고 220점", or "최고 32회" for a best without points) is on the exercise sheet and the AI setup screen
 
-2. **History tab**
-   - Given I am logged in
-   - When I open the History tab and tap a match
-   - Then GymMouse lists all my matches from newest to oldest and opens the saved form feedback of the match I tapped
+2. **A past battle**
+   - Given 기록보관소 is open
+   - When I tap a match
+   - Then GymMouse opens that battle's game report, and "자세 피드백 전체 보기" opens its saved form feedback
 
 3. **Saving fails**
    - Given the server cannot be reached when a battle ends
    - When I return to Home
-   - Then GymMouse shows how many matches are not saved yet and saves them when the connection is back
+   - Then GymMouse shows "저장하지 못한 경기 N개 · 연결되면 다시 저장해요" and saves them when the connection is back
 
 ---
 
@@ -324,13 +330,13 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 1. **Three levels**
    - Given I chose the exercise for an AI battle
-   - When the bot sheet "어떤 봇과 붙어볼까요?" opens
+   - When the AI setup screen ("RepBot과 겨룰 종목과 난이도를 골라요") opens
    - Then I can pick 초보 (5–7 reps, 실수가 잦아요), 중수 (8–10, 가끔 콤보) or 고수 (10–14, 콤보가 많아요)
 
 2. **Level kept**
    - Given I finished an AI battle
-   - When I tap "다시 매칭" on the result
-   - Then the next search uses the same exercise and level
+   - When I tap "다시 대결" on the game report, or "최근 설정으로 다시 하기" in "게임 시작"
+   - Then the next battle uses the same exercise and level
 
 ---
 
@@ -338,17 +344,17 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 **User Story:** As a new user, I want to read the game rules once before my first battle and find them again later, so that I understand the bar, the points and the safety advice.
 
-**Acceptance Criteria:**
+The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-11-15). The rules are found again from the same places:
 
-1. **After sign-up**
-   - Given I have just signed up
-   - When the app opens Home for the first time
-   - Then the three rule pages are shown first, and "시작하기" (or "건너뛰기") takes me to Home; they are not shown again on later log-ins with this account on this phone
+1. **Finding the rules again**
+   - Given I am on Home, in "게임 시작" or in 환경설정
+   - When I tap "?" (게임 규칙), "규칙 보기" or "게임 규칙 다시 보기"
+   - Then the tutorial of 5.11 opens, and "완료" or Back returns to where I was
 
-2. **From Home**
-   - Given I am on Home
-   - When I tap "?" (게임 규칙)
-   - Then the same pages open with "확인" at the end, and Back returns to Home
+2. **Safety advice**
+   - Given a match has been found
+   - When the VS screen opens
+   - Then the safety reminder of 5.2 criterion 5 is shown; the safety advice is no longer a rules page
 
 
 ### 5.11 Understanding the Game through the Tutorial
@@ -379,6 +385,47 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - When I read it
    - Then it shows that a report comes after the battle and that the form feedback is opened from it; the squat pages follow the push-up pages
 
+---
+
+### 5.12 Choosing a Character
+
+**User Story:** As a user who plays often, I want to choose the character that fights for me, so that the battle feels like my own game.
+
+**Acceptance Criteria:**
+
+1. **Choosing**
+   - Given I am on Home
+   - When I tap "캐릭터", pick one of the five characters on "캐릭터 선택" (RepBot, the sixth, is the bot's) and tap "이 캐릭터로 하기"
+   - Then Home shows the chosen character doing its exercise, and the choice is kept for my account
+
+2. **In the battle**
+   - Given I have chosen a character
+   - When a battle starts (online or against RepBot)
+   - Then my character stands on my side of the battle stage
+
+---
+
+### 5.13 Settings and Sound
+
+**User Story:** As a user, I want to set the sound and the safety reminder and to log out, so that the app fits where and how I play.
+
+**Acceptance Criteria:**
+
+1. **Sound**
+   - Given 환경설정 is open
+   - When I switch "효과음" off or on
+   - Then the music in the lobby and the battle and the hit sound of each counted rep stop or play from then on; the "음성 안내" switch is also there, but no screen speaks yet (the spoken setup hints were dropped after testing on the phones)
+
+2. **Safety reminder**
+   - Given 환경설정 is open
+   - When I switch "매 경기 안전 안내" off
+   - Then the safety reminder of 5.2 criterion 5 is shown only until I have seen it once
+
+3. **Profile and log-out**
+   - Given 환경설정 is open
+   - When I change my character, or tap "로그아웃" and confirm "로그아웃할까요?"
+   - Then the new character is used from then on, or GymMouse logs me out and opens the log-in screen
+
 ## 6. Non-Functional Requirements
 
 | Category | Requirement |
@@ -386,9 +433,9 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 | Performance | On-device pose estimation (the ML Kit accurate model) must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. Measured 17–26 FPS on the 32 recordings of the AI evaluation set (S22, S23 Ultra, S26 FE, S947N). |
 | Response Latency | The result of my own rep (score increase or rejection reason) must appear on screen within 300 ms after the rep is completed. |
 | Opponent Sync | The opponent's score and rep results must update on my screen within 1 second of their rep. |
-| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%, so M1 and M3 are not met yet. |
-| Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen avatar, rep results with their grade and game points, and the form report (measurements and a few normalized poses) are sent to the server. |
-| Safety | Every match shows the reminder "무리하지 마세요" before the setup, and the rules screen ends with the safety page. A rep done with the form broken is never counted, and there is no reward for speed beyond the 1.5 s combo window. |
+| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%; after the 2026-11-03 tuning and with the Iteration 4 judge (2026-11-16): M1 79.4%, M2 90.8%, M3 59.9%, so M1 and M3 are not met yet. |
+| Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen character, rep results with their grade and game points, and the form report (measurements and a few normalized poses) are sent to the server. |
+| Safety | The VS screen shows the reminder "무리하지 마세요" before the setup of every match (or only until it was seen once, if "매 경기 안전 안내" is off in 환경설정). A rep done with the form broken is never counted, and there is no reward for speed beyond the 1.5 s combo window. |
 | Security | All app–server traffic uses HTTPS and WSS. Passwords are stored on the server only as bcrypt hashes, and the login token is stored encrypted on the phone. |
 | Reliability | An online battle continues through a network drop of up to 10 seconds without losing either player's score. A match that could not be saved waits on the phone and is saved when the connection is back. |
 
@@ -398,6 +445,12 @@ The wireframe follows the screens as merged on 2026-11-03 and shows the app's Ko
 The screens are captured from the current build (1080 × 2400); screens that did not change since the previous wireframe (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images. Flow 5 uses frames of the Iteration 3 demo video (2026-11-04, 720p, faces pixelated): the push-up row from the one-phone battle against RepBot, which uses the same battle panel as the online battle, and the squat row from the two-phone online battle.
 Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the captions and the arrows give what the user can do on each screen and what happens on failure.
 Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle for push-ups and for squats.
+
+**Iteration 4 screens.** The flow images below still show the Iteration 3 screens and will be recaptured from the Iteration 4 build. The Iteration 4 flow is:
+* **Start:** Home (game lobby: "게임 시작", "캐릭터", "기록보관소", "환경설정", "?") → 게임 시작 ("온라인 1v1", "AI 1v1", "최근 설정으로 다시 하기", "규칙 보기") → exercise sheet (online) or AI setup screen (exercise, level, "대결 시작") → matching → VS screen with the safety reminder → pose setup with the body silhouette, which starts by itself once the pose is held (no button).
+* **Battle and report:** both characters on one battle stage with the health bar, grades, combo, fever and KO → game report (win or loss, both scores, "다시 대결", "홈으로", "자세 피드백 전체 보기") → form feedback.
+* **Sign-up and tutorial:** sign-up → tutorial (once) → Home; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
+* **Archive, character and settings:** 기록보관소 ("최근 경기", "전체 보기", "기간별 통계") → a past battle's game report; "캐릭터" → 캐릭터 선택; "환경설정" → sound, "매 경기 안전 안내", profile and log-out.
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
