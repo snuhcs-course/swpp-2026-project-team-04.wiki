@@ -33,6 +33,7 @@
 |Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
 |Rev.2.8|2026-11-16|6.1 says how cycle 1 was run (in class, testers from other teams, one account per tester, sheet in app-flow order); 6.2 notes the cycle 2 date and the characters; UAT-5 procedure step 3 reads the countdown timer; 6.4 cycle 1 results (73/74 steps, 98.6 %), failure analysis and the changes planned from the comments|
 |Rev.2.9|2026-11-18|5.2: AI module evaluation re-run on main `9841a60` after the setup cue, the character's talk and the person check were merged (same numbers as Iteration 3); 6.4: cycle 2 plan (28 steps in user-flow order, the cycle 1 step UAT-1 step 4 split into B3 and D1, the setup cue wording in the expected results). Acceptance criteria unchanged|
+|Rev.2.10|2026-11-18|5.2: the unified push-up knee rule (build flag `PUSHUP_FRAME_KNEE`, off by default) measured off and on on the frozen set at `a9e6cd4`, and the new supplemental Iteration 4 set (16 coordinate-only cases, push-ups and squats, labels pending, M1–M3 N/A) with its commands. The frozen set and its thresholds unchanged|
 
 # 2. Overview
 
@@ -289,6 +290,30 @@ Plan committed before the first run: the evaluation plan and the README in the e
 - Settings under test: ML Kit pose detection 0.16.1, `accurate` model, the rep judge's default configuration at the commit (minLikelihood 0.6, bottomDepth 1.1, minShoulderDrop 0.68, maxTorsoDrop 1.2). The replay is deterministic: no model sampling, seed or prompt is involved, so two runs on the same commit give the same numbers.
 
 ## 5.2 Results
+
+#### 2026-11-18 · code at commit `a9e6cd4` (the knee-evidence change with main `0a17580` merged in; merged to main as `82113be`) · unified knee rule off and on, and the supplemental Iteration 4 set
+The change adds a unified push-up knee rule behind the build flag `PUSHUP_FRAME_KNEE` (default false; [Design Documentation 2.3.2](Design-Documentation#232-rep-judging-on-device-ai-module)) and a separate supplemental set. Both modes were run on the same code; the frozen set of 5.1 and its scorer are unchanged.
+
+| Metric (frozen 32 cases) | Rule off (default build) | Rule on (`PUSHUP_FRAME_KNEE=true`) | Threshold | Result (off / on) |
+|---|---|---|---|---|
+| M1 Count accuracy | 79.4 % (50/63) | 81.0 % (51/63) | ≥ 90 % | **fail** / **fail** |
+| M2 Rejection rate | 90.8 % (188/207) | 87.4 % (181/207) | ≥ 90 % | pass / **fail** |
+| M3 Right reason | 59.9 % (124/207) | 63.3 % (131/207) | ≥ 80 % | **fail** / **fail** |
+
+Off gives the same numbers as main. On raises M1 and M3 but lowers M2 below the threshold. Per person M1 off → on: HS 87.5 → 87.5 %, HSW 81.8 → 72.7 %, JP 90.5 → 85.7 %, SWH 53.3 → 73.3 %; M2: HS 98.3 → 91.7 %, HSW 79.3 → 93.1 %, JP 79.7 → 72.9 %, SWH 100 → 94.9 %. Per position M3 B 68.7 → 82.1 %, the other positions within 3 points. In both modes 5 judged reps have no labelled partner (all rejected). The default build keeps the rule off.
+
+**Supplemental Iteration 4 set** (`gymrats_app/test/ai_eval/cases_iter4/{hyunwoo,sangwoo}/`, kept apart from the frozen set): 16 coordinate-only cases recorded on 2026-11-18, Hyunwoo 8 and Sangwoo 8, each with four push-up cases (normal, knees, bent arms, belly) and four squat cases (normal, shallow, not standing up, chair); 5,325 native ML Kit frames with the capture hashes, no video, images or camera frames. The squat cases are replayed through `SquatRepJudge`, as in both battle modes; a chair squat is labelled by depth and standing like any squat (`chairPolicy: range_only`). All 16 labels are still pending (`label.status=pending`), so **M1–M3 are N/A in both modes** (0 confirmed, 16 pending); the judge's predictions are listed as unscored diagnostics, not as labels or results. Each recorder's record sheet is in the set's folder.
+
+Run by Sangwoo Hahn on 2026-11-18 (a report for each mode and the paired JSON in the results folder of the evaluation set, named by the date). Commands, from `gymrats_app/`:
+```
+flutter test --no-pub --dart-define=PUSHUP_FRAME_KNEE=false test/ai_eval/iter4
+flutter test --no-pub --dart-define=PUSHUP_FRAME_KNEE=true test/ai_eval/iter4
+```
+and, from the repository root, the check of the set against its manifest (no video needed):
+```
+python tools/diagnose/import_iter4_video_cases.py --verify-only --output gymrats_app/test/ai_eval/cases_iter4
+```
+Evaluator tests: 13 passed with the rule off and 13 with it on. Next: the recorders or the PM confirm the actual counts and per-rep labels on the record sheets, the labels go into the case files (`--refresh-manifest`), and both modes are run again before the default is decided.
 
 #### 2026-11-18 · code at commit `9841a60` · AI module evaluation, re-run on main (frozen set, unchanged)
 Re-run with `flutter test test/ai_eval` on main after the short setup cue, the character's talk and the person-continuity check were merged (2026-11-17/18). The set is the frozen one of 5.1, with no case added, edited or removed. The numbers are identical to the Iteration 3 result after the tuning (`269eba7`): none of the three changes touches the rep judge, and the person check is off in the default build.
