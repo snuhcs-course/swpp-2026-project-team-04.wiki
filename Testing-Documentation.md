@@ -299,7 +299,7 @@ Re-run with `flutter test test/ai_eval` on main after the short setup cue, the c
 | M2 Rejection rate | 90.8 % (188/207) | 90.8 % (188/207) | ≥ 90 % | pass |
 | M3 Right reason | 59.9 % (124/207) | 59.9 % (124/207) | ≥ 80 % | **fail** |
 
-TODO(PM): who ran it, and the report file name if it is added to the results folder of the evaluation set.
+Run by the PM (hyun-1210) on 2026-11-18 with `flutter test test/ai_eval/ai_eval_test.dart` from `gymrats_app/`; the report was not added to the results folder (the final re-run, schedule P20, follows the decision on PR #75).
 
 #### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
 The four judge changes of that tuning (5.3) were chosen from these same 32 recordings, so this run is **in-sample**; it is reported beside the first run, not instead of it, and a check on new recordings at other phone angles is Iteration 4 work. Full report: in the results folder of the evaluation set (file named by the date and the commit); Hyunwoo's own run before the merge gave the same numbers.
