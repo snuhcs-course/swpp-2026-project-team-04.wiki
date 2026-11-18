@@ -32,6 +32,7 @@
 |Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
 |Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
 |Rev.2.8|2026-11-16|6.1 says how cycle 1 was run (in class, testers from other teams, one account per tester, sheet in app-flow order); 6.2 notes the cycle 2 date and the characters; UAT-5 procedure step 3 reads the countdown timer; 6.4 cycle 1 results (73/74 steps, 98.6 %), failure analysis and the changes planned from the comments|
+|Rev.2.9|2026-11-18|5.2: AI module evaluation re-run on main `9841a60` after the setup cue, the character's talk and the person check were merged (same numbers as Iteration 3); 6.4: cycle 2 plan (28 steps in user-flow order, the cycle 1 step UAT-1 step 4 split into B3 and D1, the setup cue wording in the expected results). Acceptance criteria unchanged|
 
 # 2. Overview
 
@@ -289,6 +290,17 @@ Plan committed before the first run: the evaluation plan and the README in the e
 
 ## 5.2 Results
 
+#### 2026-11-18 · code at commit `9841a60` · AI module evaluation, re-run on main (frozen set, unchanged)
+Re-run with `flutter test test/ai_eval` on main after the short setup cue, the character's talk and the person-continuity check were merged (2026-11-17/18). The set is the frozen one of 5.1, with no case added, edited or removed. The numbers are identical to the Iteration 3 result after the tuning (`269eba7`): none of the three changes touches the rep judge, and the person check is off in the default build.
+
+| Metric | Iteration 3 (`269eba7`) | 2026-11-18 (`9841a60`) | Threshold | Result |
+|---|---|---|---|---|
+| M1 Count accuracy | 79.4 % (50/63) | 79.4 % (50/63) | ≥ 90 % | **fail** |
+| M2 Rejection rate | 90.8 % (188/207) | 90.8 % (188/207) | ≥ 90 % | pass |
+| M3 Right reason | 59.9 % (124/207) | 59.9 % (124/207) | ≥ 80 % | **fail** |
+
+TODO(PM): who ran it, and the report file name if it is added to the results folder of the evaluation set.
+
 #### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
 The four judge changes of that tuning (5.3) were chosen from these same 32 recordings, so this run is **in-sample**; it is reported beside the first run, not instead of it, and a check on new recordings at other phone angles is Iteration 4 work. Full report: in the results folder of the evaluation set (file named by the date and the commit); Hyunwoo's own run before the merge gave the same numbers.
 
@@ -501,6 +513,24 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 | Overall | The label shown when the opponent leaves and the match is canceled is unclear | Clearer wording |
 
 Praised: the characters, the clean design, and the battles being fun even when tiring; one tester called the app ready for release.
+
+### Cycle 2 plan · in class, 2026-11-23
+
+**Sheet.** [UAT Sheet Cycle 2 - Team 4](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit), on the Galaxy S22 and S23. The acceptance criteria of 6.3 are unchanged; only the order and the split of the steps change. The steps follow the user's flow, grouped by what the tester does, and each row names the story it tests:
+
+| Group | What the tester does | Steps | Stories tested |
+|---|---|---|---|
+| A | The tutorial after sign-up | 3 (A1–A3) | UAT-6 |
+| B | An AI push-up battle: setup, reps, points, fever, result and form feedback | 11 (B1–B11) | UAT-1, UAT-2, UAT-5, UAT-4 |
+| C | A second AI push-up battle: phone tilt, then a KO | 2 (C1–C2) | UAT-2, UAT-5 |
+| D | An AI squat battle: setup, then reps | 4 (D1–D4) | UAT-1, UAT-2 |
+| E | Two online battles on two phones: match, both ready, live scores, a short drop, the opponent leaving, a long drop | 7 (E1–E7) | UAT-3 |
+| F | The statistics in 기록보관소 (a test account prepared with battles of this week, this month and last month) | 1 (F1) | UAT-4 |
+| **All** | | **28 steps, 5 battles, about 40 minutes** | |
+
+* **Cycle 1 failure.** UAT-1 step 4 of cycle 1 is split into a push-up row (B3: the left wrist out of the frame) and a squat row (D1: the feet out of the frame), so each exercise is tested with the body part its setup needs.
+* **Setup cue in the expected results.** The rows that check the setup name the short cue and the frame of [Requirements 5.3](Requirements-and-Specifications#53-setting-up-the-phone-and-pose) criterion 5: B1 "폰을 더 / 세워요" with a red frame, B3 "손이 / 안 보여요", B4 a green frame and "그대로 / 멈춰요" with a hold bar, D1 "발목이 / 안 보여요", and D2 the cue and the frame color readable from where the tester stands.
+* **Results** are still counted per story with the pass rule of 6.1 (a story passes only if every row that tests it passes), and are reported here after the session.
 
 ### Cycle 2 · 2026-11-23
 

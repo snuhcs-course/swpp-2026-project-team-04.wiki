@@ -27,6 +27,7 @@
 |Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "자세 피드백 전체 보기". Display wording only; the acceptance criteria are unchanged|
 |Rev.2.8|2026-11-15|5.11 (UAT-6) revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules, opened after sign-up and from "?"; criteria now cover the intro, getting ready, points and rules (incl. combo, fever, KO) and the report. A change after the 11-06 freeze; to be confirmed with the TA|
 |Rev.2.9|2026-11-16|Iteration 4 as merged: abstract (game lobby, tutorial, characters, 기록보관소); 5.1 criterion 5 and 5.10 point to the tutorial; 5.2 starts from "게임 시작" and the safety warning is on the VS screen with the 환경설정 switch "매 경기 안전 안내"; 5.6 and 5.7 use the game report and 기록보관소; 5.9 uses the AI setup screen; new 5.12 Choosing a Character and 5.13 Settings and Sound; Privacy, Safety and Accuracy rows; section 7 lists the Iteration 4 screen flow. UAT acceptance criteria unchanged apart from screen and button names|
+|Rev.2.10|2026-11-18|As merged on 2026-11-17/18: new 5.3 criterion 5 (short two-line setup cue and status frame, readable from where the user exercises), new 5.4 criterion 4 (person check when someone walks behind, a build option that is off by default), new 5.6 criterion 4 (the character's talk after a battle with two goals or "사양할래", saved per account and exercise); abstract, 5.7 criterion 2, the Accuracy row (re-run on main, same result) and the section 7 flow follow the new report. UAT acceptance criteria (5.3 criteria 1–3, 5.4 criteria 1–3, 5.6 criteria 1–3) unchanged|
 
 ## 2. Project Abstract
 
@@ -37,7 +38,7 @@ The phone stands on the floor and its camera runs a pose model on the device, so
 A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
 Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
 Both characters fight on one stage with a health bar between the scores, and each player sees the opponent's reps and score as they happen; music and hit sounds follow the battle.
-After the battle a game report shows who won with both scores and opens a form report for push-ups and squats; every match is saved to the archive (기록보관소), with statistics by period.
+After the battle a game report shows who won with both scores and opens a form report for push-ups and squats, and the user's character talks through the battle and offers a goal for the next one; every match is saved to the archive (기록보관소), with statistics by period.
 
 ## 3. Customer
 
@@ -177,6 +178,12 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - When the setup screen opens
    - Then GymMouse tells me to allow the camera and offers a button that opens the phone's settings
 
+5. **Readable from where I exercise**
+   - Given the pose setup is shown on the battle screen (AI or online battle)
+   - When I am where the exercise is done (squat: about 2.5 m from the phone; push-up: about 1 m)
+   - Then the hint of criteria 1–3 is a short two-line cue in large type with an icon (e.g., "폰을 더 / 세워요", "손이 / 안 보여요", "실루엣에 / 맞춰요", "그대로 / 멈춰요" with a hold bar, "준비 / 완료!"), and the camera area has a status frame: green when the pose is right, red when something must be fixed; a new cue waits until the one shown has been up for 600 ms, and the full sentence stays as the screen-reader label
+   - From the countdown on, the frame is green for a counted rep and amber (Average) or red (no points) while a rep's sign is shown; the reject sign, the lines, the joints and the silhouettes are drawn larger and bolder, and the squat round shows no line of text. How reps are judged does not change
+
 ---
 
 ### 5.4 Counting Only Fair Reps
@@ -201,6 +208,11 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - Given a battle is running
    - When the phone tilts or shakes
    - Then reps finished during that time are not counted and GymMouse shows "Hold the phone still"
+
+4. **Someone walks behind me (build option, off by default)**
+   - Given the app was built with the person check on (build flag `S2_PERSON_GUARD=true`; the normal build leaves it off) and I have finished the pose setup
+   - When the tracked pose suddenly jumps to another place, a change of size lasts 200 ms or more (e.g., the pose model switches to a person behind me), the camera stops, or I am lost for more than 750 ms
+   - Then the unfinished rep is dropped, scoring pauses while the match clock keeps running, an online battle stops sending my pose, and "사람을 다시 확인해 주세요. 횟수 기록이 일시 중단됐어요." asks me to tap "확인 후 계속"; the reps counted before are kept. The check compares body positions only and does not identify people, so a similar person or a slow change can pass it
 
 ---
 
@@ -257,6 +269,12 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - When I open "기간별 통계" in 기록보관소 and choose all records, this month or this week
    - Then GymMouse shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
 
+4. **Talking it over with my character**
+   - Given the game report of a battle with a form report is shown (AI or online battle, or a past battle opened from 기록보관소)
+   - When I tap "이야기 듣기" on the character card under the score row
+   - Then my chosen character goes through the battle one line at a time: my counted reps against my latest 5 earlier battles of the exercise, my pace, the main form issue with its fix, and a praise; the lines are built by fixed rules from the battle's numbers, not by a language model
+   - At the end it offers two goals for my next battle of this exercise (one record goal, one weak-point goal) and "사양할래"; a picked goal is saved for my account and this exercise on this phone, "사양할래" removes it, and Back saves nothing. "건너뛰기" on the card goes straight to the goal question, and "자세 기록 표로 보기 ›" under the card opens the form feedback of criterion 2. Showing the goal before and during the next battle is not in the app yet
+
 ---
 
 ### 5.7 Checking My Match History
@@ -273,7 +291,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 2. **A past battle**
    - Given 기록보관소 is open
    - When I tap a match
-   - Then GymMouse opens that battle's game report, and "자세 피드백 전체 보기" opens its saved form feedback
+   - Then GymMouse opens that battle's game report, and "자세 기록 표로 보기" opens its saved form feedback
 
 3. **Saving fails**
    - Given the server cannot be reached when a battle ends
@@ -433,7 +451,7 @@ The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-1
 | Performance | On-device pose estimation (the ML Kit accurate model) must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. Measured 17–26 FPS on the 32 recordings of the AI evaluation set (S22, S23 Ultra, S26 FE, S947N). |
 | Response Latency | The result of my own rep (score increase or rejection reason) must appear on screen within 300 ms after the rep is completed. |
 | Opponent Sync | The opponent's score and rep results must update on my screen within 1 second of their rep. |
-| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%; after the 2026-11-03 tuning and with the Iteration 4 judge (2026-11-16): M1 79.4%, M2 90.8%, M3 59.9%, so M1 and M3 are not met yet. |
+| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%; after the 2026-11-03 tuning and with the Iteration 4 judge (2026-11-16, and re-run unchanged on 2026-11-18): M1 79.4%, M2 90.8%, M3 59.9%, so M1 and M3 are not met yet. |
 | Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen character, rep results with their grade and game points, and the form report (measurements and a few normalized poses) are sent to the server. |
 | Safety | The VS screen shows the reminder "무리하지 마세요" before the setup of every match (or only until it was seen once, if "매 경기 안전 안내" is off in 환경설정). A rep done with the form broken is never counted, and there is no reward for speed beyond the 1.5 s combo window. |
 | Security | All app–server traffic uses HTTPS and WSS. Passwords are stored on the server only as bcrypt hashes, and the login token is stored encrypted on the phone. |
@@ -448,7 +466,7 @@ Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle
 
 **Iteration 4 screens.** The flow images below still show the Iteration 3 screens and will be recaptured from the Iteration 4 build. The Iteration 4 flow is:
 * **Start:** Home (game lobby: "게임 시작", "캐릭터", "기록보관소", "환경설정", "?") → 게임 시작 ("온라인 1v1", "AI 1v1", "최근 설정으로 다시 하기", "규칙 보기") → exercise sheet (online) or AI setup screen (exercise, level, "대결 시작") → matching → VS screen with the safety reminder → pose setup with the body silhouette, which starts by itself once the pose is held (no button).
-* **Battle and report:** both characters on one battle stage with the health bar, grades, combo, fever and KO → game report (win or loss, both scores, "다시 대결", "홈으로", "자세 피드백 전체 보기") → form feedback.
+* **Battle and report:** both characters on one battle stage with the health bar, grades, combo, fever and KO → game report (win or loss, both scores, the character card with "이야기 듣기" and "건너뛰기", "자세 기록 표로 보기", "다시 대결", "홈으로") → the character's talk with two goals and "사양할래", or the form feedback.
 * **Sign-up and tutorial:** sign-up → tutorial (once) → Home; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
 * **Archive, character and settings:** 기록보관소 ("최근 경기", "전체 보기", "기간별 통계") → a past battle's game report; "캐릭터" → 캐릭터 선택; "환경설정" → sound, "매 경기 안전 안내", profile and log-out.
 
