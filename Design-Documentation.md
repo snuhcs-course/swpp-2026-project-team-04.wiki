@@ -43,6 +43,7 @@
 |Rev.2.7|2026-11-18|As merged on 2026-11-17/18: short setup cue and status frame (`SetupHintShort`, 2.2.1, 2.3.3, 2.5.8), person-continuity check behind the build flag `S2_PERSON_GUARD`, off by default (2.2.1, 2.3.3), the character's talk after a battle with goals (`CoachScreen`, `CoachViewModel`, `CoachScript`, `GoalStore`, `FeedbackGoal`, the `coach_*` widgets) and the new `lib/utils/` folder (`korean_josa.dart`) in 2.2.1 and 2.3.5, screen flow ResultScreen → CoachScreen, decisions, owners and patterns (2.3.10, 2.3.11, 2.4), `statusGood`, `CoachText` and the token test list (2.5)|
 |Rev.2.8|2026-11-18|As merged on 2026-11-18: the goal shown as a mission before, during and after the next battle (`goal_progress` with `GoalProgress`, `GoalTracker`, `readGoals`; `GoalSticker`, `GoalsOnce`, `BattleGoalChip`, `BattleFxGoalBand`, `CoachGoalResultCard`; 2.2.1, 2.3.5, 2.5), `FormReport.characterId` and `BattleViewModel(characterId:)` (2.2.1, 2.3.5), the setup cue board above the camera and no joint dots or skeleton on the battle camera (2.2.1, 2.3.3, 2.3.8, 2.5.4, 2.5.7, 2.5.8), the unified push-up knee evidence (`KneeFrameClassifier`, `KneeAttemptEvidence`) behind the build flag `PUSHUP_FRAME_KNEE`, off by default (2.2.1, 2.3.2), decisions, owners and the MVVM exception (2.3.10, 2.3.11, 2.4), `GoalText` (2.5.4)|
 |Rev.2.9|2026-11-19|Consistency fixes before the Iteration 4 submission: owners (2.3.11: no avatar widgets, the PM of each iteration), the reason for SQLite (2.1), `danger` in the tutorial instead of the rules screen (2.5.2), and the redraw TODOs replaced by notes (Figures 1–3 and the architecture figure are from Iteration 3; their redraw and that of the wireframe screens 4-1 to 4-4 are planned in Iteration 5)|
+|Rev.2.10|2026-11-19|Architecture and class diagrams (Figures 1 and 2) redrawn for Iteration 4 as on `main`: the architecture's phone tilt, game report and character's talk, statistics endpoint and Phone B's drawn character (2.1); Figure 1 with the setup on the battle stage, the current push-up and squat judges, the stage, setup guide and sound classes, goal tracking, `SetupHintShort` and the squat silhouette; Figure 2 with the home lobby, characters, game report, character's talk and missions, archive and statistics, settings and the on-device stores (2.2.1); `danger` uses in the battle, the character's talk and the mission chip (2.5.2)|
 
 # 2. System Design
 
@@ -54,7 +55,7 @@ GymMouse is a client–server system. Everything that touches the camera runs on
 <img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
 </p>
 
-*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* The figure says Phone B sees A as an avatar; it now sees A's drawn character, which moves on A's judged reps (2.3.8).
+Phone B sees A's drawn character, which attacks on A's judged reps; the pose keypoints are still relayed but not drawn (2.3.8).
 
 | Part | Runs on | Does |
 |---|---|---|
@@ -105,7 +106,7 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 
 ## 2.2 Class Diagrams
 
-The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference. As of 2026-11-03; the draw.io sources are next to the images. The bullets under each figure describe the code as of 2026-11-18 where the figure is older.
+The three figures show the main classes and the interfaces between them, so that two people can work on different boxes without breaking each other. Each figure lists key members only; the code is the full reference. Figures 1 and 2 as of 2026-11-19 and Figure 3 as of 2026-11-03; the draw.io sources are next to the images. The bullets under Figure 3 describe the code as of 2026-11-18 where the figure is older.
 
 ### 2.2.1 Frontend
 
@@ -115,7 +116,7 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" />
 </p>
 
-*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* Figure 1 still shows the separate setup screen with its own camera, `SquatDemoJudge` in the bot battle and the old battle widgets; the bullets below are the current code.
+The battle screens hold the pose setup and the round on one stage with one camera. Left out: `SetupScreen`, `MatchSetupScreen` and `SetupViewModel` (routes no screen opens; the pose setup demo uses `SetupScreen`) and `SquatDemoJudge` (no battle uses it). The game report, the character's talk and the form feedback screens are in Figure 2.
 
 * During a battle, `RepCounterViewModel` owns the camera, ML Kit (`PoseEstimator`) and the judge, and both battle modes reuse it from the pose setup on: `BattleViewModel` (bot) and `OnlineBattleScreen` (online) run `SetupChecker` on the counter's own frames before the round, so the setup and the round share one camera and one `PhoneTiltMonitor` (`PhoneTiltMonitor.platform()`, because Android delivers the gravity stream to only one listener). `SetupScreen` and `MatchSetupScreen` with `SetupViewModel` are still registered as routes, but no screen of the app opens them; the pose setup demo uses `SetupScreen`.
 * AI battle: `BattleScreen` creates `BattleViewModel`, which runs the setup (`BattlePhase.setup`, then `playing`), gets the other side's reps from `OpponentSource` (`BotOpponent`) and scores both sides.
@@ -133,13 +134,13 @@ The three figures show the main classes and the interfaces between them, so that
 * Mission in the battle: both battle screens read the account's goal of the exercise once from `GoalStore` (read only) and follow it with `GoalTracker`. `BattleStageState.withGoal(GoalProgress)` shows `BattleGoalChip` under the valid counts, and the rep that first reaches the goal is sent as `BattleStageEvent.reachingGoal()` (`reachesGoal`), which brings `BattleFxGoalBand` ("미션 성공!") once. The game layer never reads the goal.
 * Person-continuity check (off by default): `PersonContinuityGuard` in the pose estimator service watches the pose locked at the end of the setup. `RepCounterViewModel(enablePersonGuard:)` turns it on; its default is the build flag `S2_PERSON_GUARD` (false). While it asks for a check, the counter's state has `trackingPaused`, scoring and (online) the outgoing pose stop, and both battle screens show `PersonTrackingPauseNotice`, whose 확인 후 계속 calls `confirmTrackedPerson()` (2.3.3).
 
-**Figure 2. Accounts, home, history, and profile**
+**Figure 2. Accounts, home, game report, character talk, and archive**
 
 <p align="center">
 <img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" />
 </p>
 
-*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* Figure 2 still shows the 홈 | 기록 tabs, the profile screen, the bot level sheet and the avatar store; the bullets below are the current code.
+The home lobby replaced the 홈 | 기록 tabs and the profile screen, and the characters replaced the avatar store. The four on-device stores (`RulesSeenStore`, `CharacterStore`, `SettingsStore`, `GoalStore`) share one box.
 
 * `main()` creates the repositories and stores once and passes them to `GymRatsApp`, which hands `UserRepository`, `Matchmaker` and the form report store down with Provider and keeps four app-wide view models above the navigator: `AuthViewModel`, `HelpViewModel`, `SettingsViewModel` (the 환경설정 switches, kept in `SettingsStore`) and `CharacterViewModel` (the account's character, kept in `CharacterStore`). It also provides one `GoalStore` (`SecureGoalStore`) for the goals picked after a battle. Home opens only once the account's character has been read. Screens do not create repositories.
 * **Home lobby.** `HomeShellScreen` now holds only `HomeScreen` (no tabs): the account's character exercising (`LobbyCharacter`) over four `LobbyMenuItem`s, 게임 시작, 캐릭터, 기록보관소 and 환경설정. The profile chip opens 환경설정 and '?' the tutorial. `HomeViewModel` keeps the profile, the AI 1v1 choice (push-ups against 중수 at first) and the latest battle's `BattleSetup` (from the saved match mode, older rows from the opponent's name) to play it again.
@@ -516,7 +517,7 @@ The app is light only (`AppTheme.light`, whatever the system setting; `AppTheme.
 | `AppColors.selectedFill` | `#F6FFE6` | Behind a chosen option, with an `ink` edge |
 | `AppColors.warning` | `#FFB547` | Amber fill. A rejected rep, "needs improvement", the last 5 seconds of a battle, form errors, camera and permission problems, and the mission's sticker and tags |
 | `AppColors.fever` | `#3DE8FF` | Cyan fill. The clock and the time bar during fever (until the last 5 seconds), the fever chip, the stage's fever wash |
-| `AppColors.danger` | `#FF3B30` | Red fill. Only the battle's danger edge, the FAIL label and mark in the tutorial (which replaced the rules screen), and the matching radar's blips |
+| `AppColors.danger` | `#FF3B30` | Red fill. The battle's danger edge; on the battle screen also the sign of a rep that earned nothing, the camera's frame for a setup to fix or a rejected rep, and the setup cue's box when the setup is wrong; the mission chip once a rejects limit is passed; the reject word and the rejected reps' marks on the form card of the character's talk; the FAIL label and mark in the tutorial; and the matching radar's blips |
 | `AppColors.facetLight`, `facetDark` | `#EEF0F5`, `#DCE0E8` | The lobby's two slanted backdrop facets; `facetDark` is also a page's faint name behind it |
 | `AppColors.inactive` | `#A9B0BE` | Quiet marks that only fill: the report's bars of earlier battles, a chart's days still to come |
 | `AppColors.chartBar` | `#8A93A5` | A chart's past values beside the one in ink |
@@ -528,7 +529,7 @@ The app is light only (`AppTheme.light`, whatever the system setting; `AppTheme.
 
 * Text is always ink (`textPrimary`, or `textSecondary` / `textMuted`), also on a color. Lime, pink, amber, cyan and red only fill, with ink text on them (`AppHighlight`, 2.5.7), and a mark told apart by its color is a colored fill with an ink edge.
 * Lime always means the player or the next action. Pink always means the opponent (a LOSE band too) and is never used for errors.
-* Green (`statusGood`) is used only on the battle's camera (the status frame, the setup cue's box and bar, the lines at the bottom of a rep, a fitted silhouette). Form and connection problems in the rest of the app are amber; on the battle's camera a setup to fix and a rep that earned nothing get a red frame. Otherwise red is reserved for the danger edge of the game (being 60 points behind) and the radar's blips, never for buttons.
+* Green (`statusGood`) is used only on the battle's camera (the status frame, the setup cue's box and bar, the lines at the bottom of a rep, a fitted silhouette). Form and connection problems in the rest of the app are amber; on the battle's camera a setup to fix and a rep that earned nothing get a red frame. Otherwise red is reserved for the danger edge of the game (being 60 points behind), a failed mission, the rejected reps in the character's talk and the tutorial, and the radar's blips, never for buttons.
 * Over the camera, the setup guide dims the picture around it with `setupGuideScrim`, and buttons are white circles with an ink edge and an ink icon.
 
 ### 2.5.3 Fonts

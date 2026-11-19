@@ -29,6 +29,7 @@
 |Rev.2.9|2026-11-16|Iteration 4 as merged: abstract (game lobby, tutorial, characters, 기록보관소); 5.1 criterion 5 and 5.10 point to the tutorial; 5.2 starts from "게임 시작" and the safety warning is on the VS screen with the 환경설정 switch "매 경기 안전 안내"; 5.6 and 5.7 use the game report and 기록보관소; 5.9 uses the AI setup screen; new 5.12 Choosing a Character and 5.13 Settings and Sound; Privacy, Safety and Accuracy rows; section 7 lists the Iteration 4 screen flow. UAT acceptance criteria unchanged apart from screen and button names|
 |Rev.2.10|2026-11-18|As merged on 2026-11-17/18: new 5.3 criterion 5 (short two-line setup cue and status frame, readable from where the user exercises), new 5.4 criterion 4 (person check when someone walks behind, a build option that is off by default), new 5.6 criterion 4 (the character's talk after a battle with two goals or "사양할래", saved per account and exercise); abstract, 5.7 criterion 2, the Accuracy row (re-run on main, same result) and the section 7 flow follow the new report. UAT acceptance criteria (5.3 criteria 1–3, 5.4 criteria 1–3, 5.6 criteria 1–3) unchanged|
 |Rev.2.11|2026-11-18|As merged on 2026-11-18: 5.6 criterion 4 says "mission" (the app's word since the UAT feedback) and now covers the mission shown on the game choice, the VS screen and in the battle, its check in the next talk, and a past report showing the character played then; 5.3 criterion 5: the cue board sits above the camera view and the battle camera draws no joint dots or skeleton; abstract and section 7 flow follow; the Accuracy row adds the off-by-default unified knee rule. UAT acceptance criteria (5.3 criteria 1–3, 5.6 criteria 1–3) unchanged|
+|Rev.2.12|2026-11-19|7: the five wireframe flows redrawn for Iteration 4 from the demo video of the release build (lobby, characters, tutorial, one-stage battle, game report with the character talk and missions, archive, online squat battle); the Iteration 3 flows kept as links|
 
 ## 2. Project Abstract
 
@@ -462,46 +463,39 @@ The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-1
 
 ## 7. User Interface Requirements
 
-The wireframe follows the screens as merged on 2026-11-03 and shows the app's Korean on-screen text as it appears in the app.
-The screens are captured from the current build (1080 × 2400); screens that did not change since the previous wireframe (log-in, sign-up, pose setup, matching failures) keep their Iteration 2 images. Flow 5 uses frames of the Iteration 3 demo video (2026-11-04, 720p, faces pixelated): the push-up row from the one-phone battle against RepBot, which uses the same battle panel as the online battle, and the squat row from the two-phone online battle.
+The wireframe follows the screens of the Iteration 4 release build (`main` 7680df6, 2026-11-18) and shows the app's Korean on-screen text as it appears in the app.
+The screens are frames of the team's Iteration 4 demo video (2026-11-18, recorded on a Galaxy phone): sign-up and the tutorial, the lobby and character select, a push-up battle against the AI bot (중수), the game report with the character's talk and a mission, and an online squat battle that ends in a K.O.
 Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the captions and the arrows give what the user can do on each screen and what happens on failure.
-Flows 1 and 2 show a battle against the AI rival; Flow 5 shows the online battle for push-ups and for squats.
-
-**Iteration 4 screens.** The flow images below still show the Iteration 3 screens and will be recaptured from the Iteration 4 build. The Iteration 4 flow is:
-* **Start:** Home (game lobby: "게임 시작", "캐릭터", "기록보관소", "환경설정", "?") → 게임 시작 ("온라인 1v1", "AI 1v1", "최근 설정으로 다시 하기", "규칙 보기") → exercise sheet (online) or AI setup screen (exercise, level, "대결 시작"), with a "미션!" sticker on an exercise that has a mission → matching → VS screen ("이번 판 미션!" when there is a mission) with the safety reminder → pose setup with the body silhouette and the cue board above the camera, which starts by itself once the pose is held (no button).
-* **Battle and report:** both characters on one battle stage with the health bar, grades, combo, fever, KO and the mission chip → game report (win or loss, both scores, the character card with "이야기 듣기" and "건너뛰기", "자세 기록 표로 보기", "다시 대결", "홈으로") → the character's talk (the last mission checked first) with two missions and "사양할래", or the form feedback.
-* **Sign-up and tutorial:** sign-up → tutorial (once) → Home; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
-* **Archive, character and settings:** 기록보관소 ("최근 경기", "전체 보기", "기간별 통계") → a past battle's game report; "캐릭터" → 캐릭터 선택; "환경설정" → sound, "매 경기 안전 안내", profile and log-out.
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
 * **Red dashed arrow:** failure case
 * **Blue tag:** a screen shown in another flow image
 
-#### Flow 1. Starting a match
-Home → exercise sheet → bot level sheet (AI) or online lobby → matching → match found with the safety reminder → pose setup; failure cases: Home load failed, connection lost while searching, leaving a match.
+#### Flow 1. Sign up and tutorial
+Log in, or sign up → the game tutorial (intro, then push-up and squat: setup, grades, combo, fever, K.O.; once after sign-up) → lobby; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
 
-![Flow 1: Starting a match](images/wireframe/iter3/flow-1-start-match.png)
+![Flow 1: Sign up and tutorial](images/wireframe/iter4/flow-1-sign-up-tutorial.png)
 
-#### Flow 2. Battle and result
-Battle with the health bar, grades, combo, danger edge, fever and KO → result with both scores → form feedback.
+#### Flow 2. Lobby, character and starting a match
+Lobby → character select; lobby → 게임 시작 → AI 1v1 (exercise and bot level) or online 1v1 (exercise sheet with the "미션!" sticker) → matching → safety reminder → versus → pose setup.
 
-![Flow 2: Battle and result](images/wireframe/iter3/flow-2-battle-result.png)
+![Flow 2: Lobby, character and starting a match](images/wireframe/iter4/flow-2-lobby-start-match.png)
 
-#### Flow 3. Sign up, rules and log in
-Sign-up → the three rule pages (once) → Home; log-in → Home; "?" on Home → the rule pages.
+#### Flow 3. Pose setup and battle
+Silhouette and two-line cue until the pose fits and the phone stands still → countdown → one battle stage with both characters, grades, misses with their reason, fever → time up → result banner.
 
-![Flow 3: Sign up, rules and log in](images/wireframe/iter3/flow-3-sign-up-rules.png)
+![Flow 3: Pose setup and battle](images/wireframe/iter4/flow-3-setup-battle.png)
 
-#### Flow 4. History and profile
-Home → History tab with game points → saved form feedback; Home → Profile with the three SOMA avatars.
+#### Flow 4. Game report, character talk and archive
+Game report → the character's talk (reps, the biggest form problem, a choice of two missions or "사양할래") → back to the report; form records and the rep table; 기록보관소 → a past battle's report.
 
-![Flow 4: History and profile](images/wireframe/iter3/flow-4-history-profile.png)
+![Flow 4: Game report, character talk and archive](images/wireframe/iter4/flow-4-report-talk-archive.png)
 
-#### Flow 5. Online battle, push-up and squat
-Pose setup → waiting for the opponent → the battle with the opponent's avatar, grades and fever → the result on the same screen.
+#### Flow 5. Online battle, squat
+Pose setup with the opponent's status → countdown → combo and fever → K.O. → KO win → game report.
 
-![Flow 5: Online battle](images/wireframe/iter3/flow-5-online-battle.png)
+![Flow 5: Online battle](images/wireframe/iter4/flow-5-online-battle.png)
 
-The previous flows stay for reference: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
+The draw.io source of the five flows is [gymrats-wireframe-iter4.drawio](images/wireframe/iter4/gymrats-wireframe-iter4.drawio). The Iteration 3 flows stay for reference: [Flow 1](images/wireframe/iter3/flow-1-start-match.png), [Flow 2](images/wireframe/iter3/flow-2-battle-result.png), [Flow 3](images/wireframe/iter3/flow-3-sign-up-rules.png), [Flow 4](images/wireframe/iter3/flow-4-history-profile.png), [Flow 5](images/wireframe/iter3/flow-5-online-battle.png); the Iteration 2 flows: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
 
