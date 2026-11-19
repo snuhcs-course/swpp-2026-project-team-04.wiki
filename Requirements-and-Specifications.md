@@ -30,17 +30,11 @@
 |Rev.2.10|2026-11-18|As merged on 2026-11-17/18: new 5.3 criterion 5 (short two-line setup cue and status frame, readable from where the user exercises), new 5.4 criterion 4 (person check when someone walks behind, a build option that is off by default), new 5.6 criterion 4 (the character's talk after a battle with two goals or "사양할래", saved per account and exercise); abstract, 5.7 criterion 2, the Accuracy row (re-run on main, same result) and the section 7 flow follow the new report. UAT acceptance criteria (5.3 criteria 1–3, 5.4 criteria 1–3, 5.6 criteria 1–3) unchanged|
 |Rev.2.11|2026-11-18|As merged on 2026-11-18: 5.6 criterion 4 says "mission" (the app's word since the UAT feedback) and now covers the mission shown on the game choice, the VS screen and in the battle, its check in the next talk, and a past report showing the character played then; 5.3 criterion 5: the cue board sits above the camera view and the battle camera draws no joint dots or skeleton; abstract and section 7 flow follow; the Accuracy row adds the off-by-default unified knee rule. UAT acceptance criteria (5.3 criteria 1–3, 5.6 criteria 1–3) unchanged|
 |Rev.2.12|2026-11-19|7: the five wireframe flows redrawn for Iteration 4 from the demo video of the release build (lobby, characters, tutorial, one-stage battle, game report with the character talk and missions, archive, online squat battle); the Iteration 3 flows kept as links; each flow split into images of at most six screens with larger text, every image linked to its full size; faces in the camera frames pixelated|
+|Rev.2.13|2026-11-19|Abstract shortened to one paragraph; 5.10 Learning the Rules merged into 5.11 (its "finding the rules again" criterion is now 5.11 criterion 5, outside UAT-6; its safety criterion was 5.2 criterion 5), and 5.10 kept as a one-line pointer so the story numbers in the UAT sheet stay the same. UAT acceptance criteria (5.11 criteria 1–4) unchanged|
 
 ## 2. Project Abstract
 
-GymMouse is an Android exergame that turns push-ups and squats into a 30-second, real-time 1v1 battle.
-Working out alone at home is easy to skip, and beginners cannot tell whether their reps are done right; GymMouse makes every workout a short game against a live opponent and checks every rep.
-A user signs up, goes through a short tutorial on the game rules, picks a character, and from the game lobby chooses push-ups or squats and is matched online or plays the AI rival RepBot at one of three levels.
-The phone stands on the floor and its camera runs a pose model on the device, so video never leaves the phone.
-A rep counts only when the body goes low enough and comes all the way back up; a rejected rep shows the reason at once.
-Each counted rep earns points by how well it was done, a combo adds more, the last 10 seconds double every point, and a 100-point lead ends the battle by KO.
-Both characters fight on one stage with a health bar between the scores, and each player sees the opponent's reps and score as they happen; music and hit sounds follow the battle.
-After the battle a game report shows who won with both scores and opens a form report for push-ups and squats, and the user's character talks through the battle and offers a mission for the next one, which is shown before and during that battle and checked in the next talk; every match is saved to the archive (기록보관소), with statistics by period.
+GymMouse is a real-time 1v1 push-up and squat battle game for people who find it hard to keep exercising alone at home. Each phone counts only correct reps with on-device pose estimation (Google ML Kit) and our rep judge, and tells you right away why a rep did not count. After the 30-second battle a game report shows the result and your form, and your character talks you through the battle and offers a mission for the next one. You can battle an AI bot at three levels or a real opponent online; camera video never leaves your phone.
 
 ## 3. Customer
 
@@ -364,19 +358,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.10 Learning the Rules
 
-**User Story:** As a new user, I want to read the game rules once before my first battle and find them again later, so that I understand the bar, the points and the safety advice.
-
-The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-11-15). The rules are found again from the same places:
-
-1. **Finding the rules again**
-   - Given I am on Home, in "게임 시작" or in 환경설정
-   - When I tap "?" (게임 규칙), "규칙 보기" or "게임 규칙 다시 보기"
-   - Then the tutorial of 5.11 opens, and "완료" or Back returns to where I was
-
-2. **Safety advice**
-   - Given a match has been found
-   - When the VS screen opens
-   - Then the safety reminder of 5.2 criterion 5 is shown; the safety advice is no longer a rules page
+Merged into 5.11: the rules are taught by the tutorial, which also opens again from Home, "게임 시작" and 환경설정 (5.11 criterion 5); the safety advice is on the VS screen (5.2 criterion 5).
 
 
 ### 5.11 Understanding the Game through the Tutorial
@@ -406,6 +388,11 @@ The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-1
    - Given I reach the last page of an exercise
    - When I read it
    - Then it shows that a report comes after the battle and that the form feedback is opened from it; the squat pages follow the push-up pages
+
+5. **Opening the tutorial again** (not part of UAT-6)
+   - Given I am on Home, in "게임 시작" or in 환경설정
+   - When I tap "?" (게임 규칙), "규칙 보기" or "게임 규칙 다시 보기"
+   - Then the tutorial opens, and "완료" or Back returns to where I was
 
 ---
 
