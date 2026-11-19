@@ -43,7 +43,7 @@
 |Rev.2.7|2026-11-18|As merged on 2026-11-17/18: short setup cue and status frame (`SetupHintShort`, 2.2.1, 2.3.3, 2.5.8), person-continuity check behind the build flag `S2_PERSON_GUARD`, off by default (2.2.1, 2.3.3), the character's talk after a battle with goals (`CoachScreen`, `CoachViewModel`, `CoachScript`, `GoalStore`, `FeedbackGoal`, the `coach_*` widgets) and the new `lib/utils/` folder (`korean_josa.dart`) in 2.2.1 and 2.3.5, screen flow ResultScreen → CoachScreen, decisions, owners and patterns (2.3.10, 2.3.11, 2.4), `statusGood`, `CoachText` and the token test list (2.5)|
 |Rev.2.8|2026-11-18|As merged on 2026-11-18: the goal shown as a mission before, during and after the next battle (`goal_progress` with `GoalProgress`, `GoalTracker`, `readGoals`; `GoalSticker`, `GoalsOnce`, `BattleGoalChip`, `BattleFxGoalBand`, `CoachGoalResultCard`; 2.2.1, 2.3.5, 2.5), `FormReport.characterId` and `BattleViewModel(characterId:)` (2.2.1, 2.3.5), the setup cue board above the camera and no joint dots or skeleton on the battle camera (2.2.1, 2.3.3, 2.3.8, 2.5.4, 2.5.7, 2.5.8), the unified push-up knee evidence (`KneeFrameClassifier`, `KneeAttemptEvidence`) behind the build flag `PUSHUP_FRAME_KNEE`, off by default (2.2.1, 2.3.2), decisions, owners and the MVVM exception (2.3.10, 2.3.11, 2.4), `GoalText` (2.5.4)|
 |Rev.2.9|2026-11-19|Consistency fixes before the Iteration 4 submission: owners (2.3.11: no avatar widgets, the PM of each iteration), the reason for SQLite (2.1), `danger` in the tutorial instead of the rules screen (2.5.2), and the redraw TODOs replaced by notes (Figures 1–3 and the architecture figure are from Iteration 3; their redraw and that of the wireframe screens 4-1 to 4-4 are planned in Iteration 5)|
-|Rev.2.10|2026-11-19|Architecture and class diagrams (Figures 1 and 2) redrawn for Iteration 4 as on `main`: the architecture's phone tilt, game report and character's talk, statistics endpoint and Phone B's drawn character (2.1); Figure 1 with the setup on the battle stage, the current push-up and squat judges, the stage, setup guide and sound classes, goal tracking, `SetupHintShort` and the squat silhouette; Figure 2 with the home lobby, characters, game report, character's talk and missions, archive and statistics, settings and the on-device stores (2.2.1); `danger` uses in the battle, the character's talk and the mission chip (2.5.2)|
+|Rev.2.10|2026-11-19|Architecture and class diagrams (Figures 1 and 2) redrawn for Iteration 4 as on `main`: the architecture's phone tilt, game report and character's talk, statistics endpoint and Phone B's drawn character (2.1); Figure 1 with the setup on the battle stage, the current push-up and squat judges, the stage, setup guide and sound classes, goal tracking, `SetupHintShort` and the squat silhouette; Figure 2 with the home lobby, characters, game report, character's talk and missions, archive and statistics, settings and the on-device stores (2.2.1); `danger` uses in the battle, the character's talk and the mission chip (2.5.2); every figure linked to its full-size image, and the architecture and Figures 1–3 also shown in readable parts|
 
 # 2. System Design
 
@@ -52,8 +52,14 @@
 GymMouse is a client–server system. Everything that touches the camera runs on the phone; the server only pairs players, relays small messages between them, scores the game, and stores accounts and results.
 
 <p align="center">
-<img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/architecture/system-architecture.png"><img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" /></a>
 </p>
+
+*Click a figure to open it at full size.* The same figure in readable parts:
+
+<p><b>Part 1 of 3: Phone A</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/architecture/parts/system-architecture-1.png"><img width="1000" alt="Phone A, part 1" src="images/architecture/parts/system-architecture-1.png" /></a></p>
+<p><b>Part 2 of 3: AWS: battle server, Django, SQLite</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/architecture/parts/system-architecture-2.png"><img width="1000" alt="AWS: battle server, Django, SQLite, part 2" src="images/architecture/parts/system-architecture-2.png" /></a></p>
+<p><b>Part 3 of 3: Phone B</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/architecture/parts/system-architecture-3.png"><img width="806" alt="Phone B, part 3" src="images/architecture/parts/system-architecture-3.png" /></a></p>
 
 Phone B sees A's drawn character, which attacks on A's judged reps; the pose keypoints are still relayed but not drawn (2.3.8).
 
@@ -113,8 +119,14 @@ The three figures show the main classes and the interfaces between them, so that
 **Figure 1. Battle, rep judging, and opponents**
 
 <p align="center">
-<img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" />
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/client-battle.png"><img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" /></a>
 </p>
+
+*Click a figure to open it at full size.* The same figure in readable parts:
+
+<p><b>Part 1 of 3: View and ViewModel</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-battle-1.png"><img width="1000" alt="View and ViewModel, part 1" src="images/class-diagram/parts/client-battle-1.png" /></a></p>
+<p><b>Part 2 of 3: Service</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-battle-2.png"><img width="1000" alt="Service, part 2" src="images/class-diagram/parts/client-battle-2.png" /></a></p>
+<p><b>Part 3 of 3: Model</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-battle-3.png"><img width="1000" alt="Model, part 3" src="images/class-diagram/parts/client-battle-3.png" /></a></p>
 
 The battle screens hold the pose setup and the round on one stage with one camera. Left out: `SetupScreen`, `MatchSetupScreen` and `SetupViewModel` (routes no screen opens; the pose setup demo uses `SetupScreen`) and `SquatDemoJudge` (no battle uses it). The game report, the character's talk and the form feedback screens are in Figure 2.
 
@@ -137,8 +149,14 @@ The battle screens hold the pose setup and the round on one stage with one camer
 **Figure 2. Accounts, home, game report, character talk, and archive**
 
 <p align="center">
-<img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" />
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/client-account.png"><img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" /></a>
 </p>
+
+*Click a figure to open it at full size.* The same figure in readable parts:
+
+<p><b>Part 1 of 3: View and ViewModel</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-account-1.png"><img width="1000" alt="View and ViewModel, part 1" src="images/class-diagram/parts/client-account-1.png" /></a></p>
+<p><b>Part 2 of 3: Service</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-account-2.png"><img width="1000" alt="Service, part 2" src="images/class-diagram/parts/client-account-2.png" /></a></p>
+<p><b>Part 3 of 3: Model</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/client-account-3.png"><img width="1000" alt="Model, part 3" src="images/class-diagram/parts/client-account-3.png" /></a></p>
 
 The home lobby replaced the 홈 | 기록 tabs and the profile screen, and the characters replaced the avatar store. The four on-device stores (`RulesSeenStore`, `CharacterStore`, `SettingsStore`, `GoalStore`) share one box.
 
@@ -161,8 +179,13 @@ The home lobby replaced the 홈 | 기록 tabs and the profile screen, and the ch
 **Figure 3. Django REST API, database, and battle server**
 
 <p align="center">
-<img width="1150" alt="Class diagram: backend" src="images/class-diagram/backend.png" />
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/backend.png"><img width="1150" alt="Class diagram: backend" src="images/class-diagram/backend.png" /></a>
 </p>
+
+*Click a figure to open it at full size.* The same figure in readable parts:
+
+<p><b>Part 1 of 2: Django REST API and database</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/backend-1.png"><img width="1000" alt="Django REST API and database, part 1" src="images/class-diagram/parts/backend-1.png" /></a></p>
+<p><b>Part 2 of 2: Battle server</b><br/><a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/parts/backend-2.png"><img width="1000" alt="Battle server, part 2" src="images/class-diagram/parts/backend-2.png" /></a></p>
 
 * `Match` gained `my_score` and `opponent_score` (nullable, added by a migration), `exercise` may be `squat`, `reason` may be `ko`; `MeView` computes `bests` per exercise with `Max`. The battle server posts `exercise` and each player's `game_score` with the result.
 * `Match` and `MatchFeedback` both belong to a `User` and are joined on `(user, client_id)`. For an online battle, the battle server writes one `Match` row per player with `client_id = result_id`, and the phone uploads the form report under the same id.
@@ -180,8 +203,10 @@ The home lobby replaced the 홈 | 기록 tabs and the profile screen, and the ch
 Two phones and the battle server follow the message sequence below. The full contract (fields, error codes, edge cases) is the online battle protocol document in the repository; change it there first, then in the code on both sides.
 
 <p align="center">
-<img width="1150" alt="Online battle message sequence" src="images/class-diagram/online-battle-sequence.png" />
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/online-battle-sequence.png"><img width="1150" alt="Online battle message sequence" src="images/class-diagram/online-battle-sequence.png" /></a>
 </p>
+
+*Click a figure to open it at full size.*
 
 | Item | Value | Set in |
 |---|---|---|

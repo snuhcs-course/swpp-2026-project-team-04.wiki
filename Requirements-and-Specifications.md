@@ -29,7 +29,7 @@
 |Rev.2.9|2026-11-16|Iteration 4 as merged: abstract (game lobby, tutorial, characters, 기록보관소); 5.1 criterion 5 and 5.10 point to the tutorial; 5.2 starts from "게임 시작" and the safety warning is on the VS screen with the 환경설정 switch "매 경기 안전 안내"; 5.6 and 5.7 use the game report and 기록보관소; 5.9 uses the AI setup screen; new 5.12 Choosing a Character and 5.13 Settings and Sound; Privacy, Safety and Accuracy rows; section 7 lists the Iteration 4 screen flow. UAT acceptance criteria unchanged apart from screen and button names|
 |Rev.2.10|2026-11-18|As merged on 2026-11-17/18: new 5.3 criterion 5 (short two-line setup cue and status frame, readable from where the user exercises), new 5.4 criterion 4 (person check when someone walks behind, a build option that is off by default), new 5.6 criterion 4 (the character's talk after a battle with two goals or "사양할래", saved per account and exercise); abstract, 5.7 criterion 2, the Accuracy row (re-run on main, same result) and the section 7 flow follow the new report. UAT acceptance criteria (5.3 criteria 1–3, 5.4 criteria 1–3, 5.6 criteria 1–3) unchanged|
 |Rev.2.11|2026-11-18|As merged on 2026-11-18: 5.6 criterion 4 says "mission" (the app's word since the UAT feedback) and now covers the mission shown on the game choice, the VS screen and in the battle, its check in the next talk, and a past report showing the character played then; 5.3 criterion 5: the cue board sits above the camera view and the battle camera draws no joint dots or skeleton; abstract and section 7 flow follow; the Accuracy row adds the off-by-default unified knee rule. UAT acceptance criteria (5.3 criteria 1–3, 5.6 criteria 1–3) unchanged|
-|Rev.2.12|2026-11-19|7: the five wireframe flows redrawn for Iteration 4 from the demo video of the release build (lobby, characters, tutorial, one-stage battle, game report with the character talk and missions, archive, online squat battle); the Iteration 3 flows kept as links|
+|Rev.2.12|2026-11-19|7: the five wireframe flows redrawn for Iteration 4 from the demo video of the release build (lobby, characters, tutorial, one-stage battle, game report with the character talk and missions, archive, online squat battle); the Iteration 3 flows kept as links; each flow split into images of at most six screens with larger text, every image linked to its full size|
 
 ## 2. Project Abstract
 
@@ -465,7 +465,7 @@ The three rule pages were replaced by the tutorial of 5.11 (team decision 2026-1
 
 The wireframe follows the screens of the Iteration 4 release build (`main` 7680df6, 2026-11-18) and shows the app's Korean on-screen text as it appears in the app.
 The screens are frames of the team's Iteration 4 demo video (2026-11-18, recorded on a Galaxy phone): sign-up and the tutorial, the lobby and character select, a push-up battle against the AI bot (중수), the game report with the character's talk and a mission, and an online squat battle that ends in a K.O.
-Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the captions and the arrows give what the user can do on each screen and what happens on failure.
+Each flow is split into images of at most six screens so that the text stays readable; click an image to open it at full size. Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the captions and the arrows give what the user can do on each screen and what happens on failure.
 
 * **Blue arrow:** user input (tap or Back)
 * **Gray dashed arrow:** automatic transition
@@ -475,27 +475,39 @@ Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the ca
 #### Flow 1. Sign up and tutorial
 Log in, or sign up → the game tutorial (intro, then push-up and squat: setup, grades, combo, fever, K.O.; once after sign-up) → lobby; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
 
-![Flow 1: Sign up and tutorial](images/wireframe/iter4/flow-1-sign-up-tutorial.png)
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-1-sign-up-tutorial-1.png"><img width="1000" alt="Flow 1: Sign up and tutorial (1/2)" src="images/wireframe/iter4/flow-1-sign-up-tutorial-1.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-1-sign-up-tutorial-2.png"><img width="1000" alt="Flow 1: Sign up and tutorial (2/2)" src="images/wireframe/iter4/flow-1-sign-up-tutorial-2.png" /></a>
 
 #### Flow 2. Lobby, character and starting a match
 Lobby → character select; lobby → 게임 시작 → AI 1v1 (exercise and bot level) or online 1v1 (exercise sheet with the "미션!" sticker) → matching → safety reminder → versus → pose setup.
 
-![Flow 2: Lobby, character and starting a match](images/wireframe/iter4/flow-2-lobby-start-match.png)
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-1.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (1/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-1.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-2.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (2/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-2.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-3.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (3/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-3.png" /></a>
 
 #### Flow 3. Pose setup and battle
 Silhouette and two-line cue until the pose fits and the phone stands still → countdown → one battle stage with both characters, grades, misses with their reason, fever → time up → result banner.
 
-![Flow 3: Pose setup and battle](images/wireframe/iter4/flow-3-setup-battle.png)
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-3-setup-battle-1.png"><img width="1000" alt="Flow 3: Pose setup and battle (1/2)" src="images/wireframe/iter4/flow-3-setup-battle-1.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-3-setup-battle-2.png"><img width="1000" alt="Flow 3: Pose setup and battle (2/2)" src="images/wireframe/iter4/flow-3-setup-battle-2.png" /></a>
 
 #### Flow 4. Game report, character talk and archive
 Game report → the character's talk (reps, the biggest form problem, a choice of two missions or "사양할래") → back to the report; form records and the rep table; 기록보관소 → a past battle's report.
 
-![Flow 4: Game report, character talk and archive](images/wireframe/iter4/flow-4-report-talk-archive.png)
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-4-report-talk-archive-1.png"><img width="1000" alt="Flow 4: Game report, character talk and archive (1/2)" src="images/wireframe/iter4/flow-4-report-talk-archive-1.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-4-report-talk-archive-2.png"><img width="1000" alt="Flow 4: Game report, character talk and archive (2/2)" src="images/wireframe/iter4/flow-4-report-talk-archive-2.png" /></a>
 
 #### Flow 5. Online battle, squat
 Pose setup with the opponent's status → countdown → combo and fever → K.O. → KO win → game report.
 
-![Flow 5: Online battle](images/wireframe/iter4/flow-5-online-battle.png)
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-5-online-battle-1.png"><img width="1000" alt="Flow 5: Online battle (1/2)" src="images/wireframe/iter4/flow-5-online-battle-1.png" /></a>
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-5-online-battle-2.png"><img width="1000" alt="Flow 5: Online battle (2/2)" src="images/wireframe/iter4/flow-5-online-battle-2.png" /></a>
 
 The draw.io source of the five flows is [gymrats-wireframe-iter4.drawio](images/wireframe/iter4/gymrats-wireframe-iter4.drawio). The Iteration 3 flows stay for reference: [Flow 1](images/wireframe/iter3/flow-1-start-match.png), [Flow 2](images/wireframe/iter3/flow-2-battle-result.png), [Flow 3](images/wireframe/iter3/flow-3-sign-up-rules.png), [Flow 4](images/wireframe/iter3/flow-4-history-profile.png), [Flow 5](images/wireframe/iter3/flow-5-online-battle.png); the Iteration 2 flows: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
 
