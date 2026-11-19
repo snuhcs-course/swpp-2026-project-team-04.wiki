@@ -42,6 +42,7 @@
 |Rev.2.6|2026-11-16|Iteration 4 as merged: architecture and libraries (2.1), frontend classes and screen flow (2.2.1), statistics view (2.2.2), character id in the protocol (2.3.1), push-up judge changes (2.3.2), silhouette setup with auto start (2.3.3), bot battle (2.3.4), squat feedback, game report and statistics (2.3.5), statistics endpoint and issue codes (2.3.6, 2.3.7), characters replace the avatars (2.3.8), sound (2.3.8a) and tutorial (2.3.8b) added, decisions and owners (2.3.10, 2.3.11), patterns (2.4), and the light palette B, fonts, radii, components and pose setup of the UI design system (2.5)|
 |Rev.2.7|2026-11-18|As merged on 2026-11-17/18: short setup cue and status frame (`SetupHintShort`, 2.2.1, 2.3.3, 2.5.8), person-continuity check behind the build flag `S2_PERSON_GUARD`, off by default (2.2.1, 2.3.3), the character's talk after a battle with goals (`CoachScreen`, `CoachViewModel`, `CoachScript`, `GoalStore`, `FeedbackGoal`, the `coach_*` widgets) and the new `lib/utils/` folder (`korean_josa.dart`) in 2.2.1 and 2.3.5, screen flow ResultScreen → CoachScreen, decisions, owners and patterns (2.3.10, 2.3.11, 2.4), `statusGood`, `CoachText` and the token test list (2.5)|
 |Rev.2.8|2026-11-18|As merged on 2026-11-18: the goal shown as a mission before, during and after the next battle (`goal_progress` with `GoalProgress`, `GoalTracker`, `readGoals`; `GoalSticker`, `GoalsOnce`, `BattleGoalChip`, `BattleFxGoalBand`, `CoachGoalResultCard`; 2.2.1, 2.3.5, 2.5), `FormReport.characterId` and `BattleViewModel(characterId:)` (2.2.1, 2.3.5), the setup cue board above the camera and no joint dots or skeleton on the battle camera (2.2.1, 2.3.3, 2.3.8, 2.5.4, 2.5.7, 2.5.8), the unified push-up knee evidence (`KneeFrameClassifier`, `KneeAttemptEvidence`) behind the build flag `PUSHUP_FRAME_KNEE`, off by default (2.2.1, 2.3.2), decisions, owners and the MVVM exception (2.3.10, 2.3.11, 2.4), `GoalText` (2.5.4)|
+|Rev.2.9|2026-11-19|Consistency fixes before the Iteration 4 submission: owners (2.3.11: no avatar widgets, the PM of each iteration), the reason for SQLite (2.1), `danger` in the tutorial instead of the rules screen (2.5.2), and the redraw TODOs replaced by notes (Figures 1–3 and the architecture figure are from Iteration 3; their redraw and that of the wireframe screens 4-1 to 4-4 are planned in Iteration 5)|
 
 # 2. System Design
 
@@ -53,7 +54,7 @@ GymMouse is a client–server system. Everything that touches the camera runs on
 <img width="1000" alt="System architecture" src="images/architecture/system-architecture.png" />
 </p>
 
-`TODO(PM): redraw figure` — the figure says Phone B sees A as an avatar; it now sees A's drawn character, which moves on A's judged reps (2.3.8).
+*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* The figure says Phone B sees A as an avatar; it now sees A's drawn character, which moves on A's judged reps (2.3.8).
 
 | Part | Runs on | Does |
 |---|---|---|
@@ -79,7 +80,7 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 | The server owns the clock and the score | Both phones start at the same server time and see the same final score, and a rep that arrives after the end does not count. The phone still decides whether a rep is valid, so this version does not protect against a modified app. |
 | One game-scoring code for the phone and the server | The game layer (`BattleGame`, `GameRepScore`, `PlayerGameScore`) and `BattleRules` are pure Dart (no Flutter import). `BattleViewModel` scores a bot battle with them on the phone, and the battle server imports the same code, so both sides grade, combo, fever and KO the same way. The server build therefore packs the game layer and the rules with the server sources. Deploy order: Django (migrations) → battle server → app. |
 | One judge interface for every exercise | `ExerciseRepJudge` (`update`, `reset`, `abandon`, `minLikelihood`, `passDepth`) with `judgeFor(exercise)`: the push-up judge through `PushUpJudgeAdapter`, the squat judge `SquatRepJudge`. The counter, the game layer and the bot read only the interface, so a third exercise needs a judge and a setup rule, nothing else. |
-| SQLite | Iteration 2 testing expects fewer than five players at once on one server, and SQLite needs no separate database process. The database URL is a setting (`dj-database-url`), so it can move to PostgreSQL later. |
+| SQLite | The team's tests and the in-class UAT have only a few players at once on one server (the server still uses SQLite in Iteration 4), and SQLite needs no separate database process. The database URL is a setting (`dj-database-url`), so it can move to PostgreSQL later. |
 | MVVM with interfaces at the edges | Screens get their state from view models. Services sit behind interfaces (`UserRepository`, `AuthRepository`, `Matchmaker`, `OpponentSource` and the stores), so tests and offline versions swap the implementation without touching the screens. The online battle screen uses `OnlineBattleSession` directly, because the server owns that battle's clock and score. |
 
 ### External libraries
@@ -96,7 +97,7 @@ The battle server also calls Django directly on the same machine (`127.0.0.1`). 
 | `flutter_tts` | The device's Korean text-to-speech for the voice guidance (behind `SpeechEngine`) |
 | `just_audio` | Background music and the battle's sound effects (behind `MusicPlayer`) |
 | `fl_chart` | Charts on the form feedback screen |
-| `webview_flutter` | Still declared in the app manifest, but no code uses it since the drawn characters replaced the 3D avatars (the bundled three.js page and the models are gone). TODO(PM): remove it from the manifest |
+| `webview_flutter` | Still declared in the app manifest, but no code uses it since the drawn characters replaced the 3D avatars (the bundled three.js page and the models are gone); it is still to be removed from the manifest |
 | (no other package) | The app manifest adds the audio and images asset folders; CI runs Flutter 3.47.5 / Dart 3.13.4 and Python 3.12 |
 | Django, Django REST Framework, SimpleJWT, bcrypt, gunicorn, dj-database-url | REST API, JWT log-in, password hashing, app server, database URL setting |
 
@@ -114,7 +115,7 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: client battle" src="images/class-diagram/client-battle.png" />
 </p>
 
-`TODO(PM): redraw figure` — Figure 1 still shows the separate setup screen with its own camera, `SquatDemoJudge` in the bot battle and the old battle widgets; the bullets below are the current code.
+*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* Figure 1 still shows the separate setup screen with its own camera, `SquatDemoJudge` in the bot battle and the old battle widgets; the bullets below are the current code.
 
 * During a battle, `RepCounterViewModel` owns the camera, ML Kit (`PoseEstimator`) and the judge, and both battle modes reuse it from the pose setup on: `BattleViewModel` (bot) and `OnlineBattleScreen` (online) run `SetupChecker` on the counter's own frames before the round, so the setup and the round share one camera and one `PhoneTiltMonitor` (`PhoneTiltMonitor.platform()`, because Android delivers the gravity stream to only one listener). `SetupScreen` and `MatchSetupScreen` with `SetupViewModel` are still registered as routes, but no screen of the app opens them; the pose setup demo uses `SetupScreen`.
 * AI battle: `BattleScreen` creates `BattleViewModel`, which runs the setup (`BattlePhase.setup`, then `playing`), gets the other side's reps from `OpponentSource` (`BotOpponent`) and scores both sides.
@@ -138,7 +139,7 @@ The three figures show the main classes and the interfaces between them, so that
 <img width="1150" alt="Class diagram: client accounts and history" src="images/class-diagram/client-account.png" />
 </p>
 
-`TODO(PM): redraw figure` — Figure 2 still shows the 홈 | 기록 tabs, the profile screen, the bot level sheet and the avatar store; the bullets below are the current code.
+*Figure from Iteration 3; Iteration 4 redraw planned in Iteration 5.* Figure 2 still shows the 홈 | 기록 tabs, the profile screen, the bot level sheet and the avatar store; the bullets below are the current code.
 
 * `main()` creates the repositories and stores once and passes them to `GymRatsApp`, which hands `UserRepository`, `Matchmaker` and the form report store down with Provider and keeps four app-wide view models above the navigator: `AuthViewModel`, `HelpViewModel`, `SettingsViewModel` (the 환경설정 switches, kept in `SettingsStore`) and `CharacterViewModel` (the account's character, kept in `CharacterStore`). It also provides one `GoalStore` (`SecureGoalStore`) for the goals picked after a battle. Home opens only once the account's character has been read. Screens do not create repositories.
 * **Home lobby.** `HomeShellScreen` now holds only `HomeScreen` (no tabs): the account's character exercising (`LobbyCharacter`) over four `LobbyMenuItem`s, 게임 시작, 캐릭터, 기록보관소 and 환경설정. The profile chip opens 환경설정 and '?' the tutorial. `HomeViewModel` keeps the profile, the AI 1v1 choice (push-ups against 중수 at first) and the latest battle's `BattleSetup` (from the saved match mode, older rows from the opponent's name) to play it again.
@@ -166,7 +167,7 @@ The three figures show the main classes and the interfaces between them, so that
 * `Match` and `MatchFeedback` both belong to a `User` and are joined on `(user, client_id)`. For an online battle, the battle server writes one `Match` row per player with `client_id = result_id`, and the phone uploads the form report under the same id.
 * `OnlineBattle` is written when a battle starts, so after a battle-server restart the lost battles are marked void instead of getting a guessed result.
 * The battle server keeps matches in memory (`_Match`, `_Player`). It reaches Django only through `ApiAuthenticator` (JWT check) and `HttpResultStore` (results).
-* `MatchStatsView` answers `GET /api/matches/stats` with every battle of a period as a compact point and its issue codes, for the statistics; `MatchSerializer` adds `is_online` (true when an `OnlineBattle` has the match's `client_id` as its `result_id`). No model changed. `TODO(PM): redraw figure` (Figure 3 has no `MatchStatsView`).
+* `MatchStatsView` answers `GET /api/matches/stats` with every battle of a period as a compact point and its issue codes, for the statistics; `MatchSerializer` adds `is_online` (true when an `OnlineBattle` has the match's `client_id` as its `result_id`). No model changed. (Figure 3 is from Iteration 3 and has no `MatchStatsView`; Iteration 4 redraw planned in Iteration 5.)
 * The battle server keeps the `avatar_id` a player sent (now a character id, optional) and passes it on as it came (2.3.1).
 
 ---
@@ -453,8 +454,8 @@ The owner reviews changes to their area, and a change across areas goes through 
 |---|---|---|
 | Rep judging, setup, phone placement, form feedback, 30-second rounds | Pose services (`CameraService`, `PoseEstimator`, `RepJudge`, `SetupChecker`), `PhoneTiltMonitor`, `FormAnalyzer` and the form report store, `RepCounterViewModel` | Hyunwoo Song |
 | Accounts, match history, saved feedback (app and Django) | `AuthRepository`, `UserRepository`, `ApiClient`; the Django accounts and matches apps; the API service and its nginx site configuration | Jinyoung Park |
-| Matching, battle server, online battle UI, avatars, HTTPS | `OnlineBattleSession`, `Matchmaker`, the shared battle protocol definitions, the battle server, avatar widgets, the battle service deployment (nginx HTTPS, certificate renewal) | Sangwoo Hahn |
-| AWS server, wiki documents, wireframe, test plan | The Lightsail instance, the wiki | Woohyun Song (PM) |
+| Matching, battle server, online battle UI, avatars (until Iteration 4), HTTPS | `OnlineBattleSession`, `Matchmaker`, the shared battle protocol definitions, the battle server, the avatar widgets (removed in Iteration 4, when the drawn characters of 2.3.8 replaced the avatars), the battle service deployment (nginx HTTPS, certificate renewal) | Sangwoo Hahn |
+| AWS server, wiki documents, wireframe, test plan | The Lightsail instance, the wiki | Woohyun Song (PM in Iteration 2); the PMs of Iterations 3 and 4 (Jinyoung Park, Hyunwoo Song) kept the wiki documents |
 
 Owners of the work merged by 2026-11-03: Woohyun Song — battle rules, safety warning, battle game, Average, rules screen, bot levels, score history, Home; Sangwoo Hahn — squat design and judge, squat battles and matching per exercise, SOMA avatars, opponent view; Hyunwoo Song — push-up recordings and judge accuracy; Jinyoung Park (PM) — CI, the AI evaluation plan and set, merges, server deploys and these documents. Cross-owner edits were agreed in the pull requests (e.g. the battle game change touched the Django matches app, and the score history change the accounts views).
 
@@ -515,7 +516,7 @@ The app is light only (`AppTheme.light`, whatever the system setting; `AppTheme.
 | `AppColors.selectedFill` | `#F6FFE6` | Behind a chosen option, with an `ink` edge |
 | `AppColors.warning` | `#FFB547` | Amber fill. A rejected rep, "needs improvement", the last 5 seconds of a battle, form errors, camera and permission problems, and the mission's sticker and tags |
 | `AppColors.fever` | `#3DE8FF` | Cyan fill. The clock and the time bar during fever (until the last 5 seconds), the fever chip, the stage's fever wash |
-| `AppColors.danger` | `#FF3B30` | Red fill. Only the battle's danger edge, its mark on the rules screen, and the matching radar's blips |
+| `AppColors.danger` | `#FF3B30` | Red fill. Only the battle's danger edge, the FAIL label and mark in the tutorial (which replaced the rules screen), and the matching radar's blips |
 | `AppColors.facetLight`, `facetDark` | `#EEF0F5`, `#DCE0E8` | The lobby's two slanted backdrop facets; `facetDark` is also a page's faint name behind it |
 | `AppColors.inactive` | `#A9B0BE` | Quiet marks that only fill: the report's bars of earlier battles, a chart's days still to come |
 | `AppColors.chartBar` | `#8A93A5` | A chart's past values beside the one in ink |
@@ -630,7 +631,7 @@ The pose setup screens of the wireframe (4-1 to 4-4) are now the setup phase of 
 | Camera problems (bot battle) | 카메라를 켜지 못했어요, 자세 인식이 멈췄어요, 카메라 권한이 필요해요, 카메라 권한이 꺼져 있어요, with 다시 시도 or 설정 열기 |
 | UAT build | The phone angle chip beside the guide |
 
-The stand-alone `SetupScreen` is kept for the pose setup demo and still has its English camera permission and error texts. `TODO(PM): redraw the wireframe screens 4-1 to 4-4` as the setup phase of the battle screen.
+The stand-alone `SetupScreen` is kept for the pose setup demo and still has its English camera permission and error texts. The wireframe screens 4-1 to 4-4 still show the separate setup screen; redrawing them as the setup phase of the battle screen is planned in Iteration 5.
 
 ### 2.5.9 Keeping to the standard
 
