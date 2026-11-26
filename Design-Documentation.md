@@ -45,6 +45,7 @@
 |Rev.2.9|2026-11-19|Consistency fixes before the Iteration 4 submission: owners (2.3.11: no avatar widgets, the PM of each iteration), the reason for SQLite (2.1), `danger` in the tutorial instead of the rules screen (2.5.2), and the redraw TODOs replaced by notes (Figures 1–3 and the architecture figure are from Iteration 3; their redraw and that of the wireframe screens 4-1 to 4-4 are planned in Iteration 5)|
 |Rev.2.10|2026-11-19|Architecture and class diagrams (Figures 1 and 2) redrawn for Iteration 4 as on `main`: the architecture's phone tilt, game report and character's talk, statistics endpoint and Phone B's drawn character (2.1); Figure 1 with the setup on the battle stage, the current push-up and squat judges, the stage, setup guide and sound classes, goal tracking, `SetupHintShort` and the squat silhouette; Figure 2 with the home lobby, characters, game report, character's talk and missions, archive and statistics, settings and the on-device stores (2.2.1); `danger` uses in the battle, the character's talk and the mission chip (2.5.2); every figure linked to its full-size image|
 |Rev.2.11|2026-11-27|Iteration 5 P13 approved design for the exercise journal, its in-tab summaries and on-device hold records (2.2.1, 2.3.5, 2.5.7).|
+|Rev.2.12|2026-11-27|Approved P10 queue policy, simulated opponent selection and internal skills API (2.3.1, 2.3.6). Implementation tracked in PR #102.|
 
 # 2. System Design
 
@@ -187,6 +188,12 @@ The home lobby replaced the 홈 | 기록 tabs and the profile screen, and the ch
 ### 2.3.1 Online battle
 
 Two phones and the battle server follow the message sequence below. The full contract (fields, error codes, edge cases) is the online battle protocol document in the repository; change it there first, then in the code on both sides.
+
+**Main queue with an optional AI opponent (Iteration 5 P10 design).** In the main queue, pair two real players waiting for the same exercise immediately, in arrival order, at any skill level. A client that sends `accept_virtual: true` can instead receive `match.virtual` if still waiting after 15 seconds (`battleVirtualWait`). A friend search always waits for the specified friend. A valid `friend_id` combined with `accept_virtual: true` returns `INVALID_PAYLOAD`. Clients that omit the flag keep waiting for a real player.
+
+* **Choosing the opponent.** The battle server builds a `SkillIndex` in `server/lib/skill_matchmaker.dart` on startup and refreshes it every five minutes. Per account and exercise, it takes the median valid rep count of up to five recent battles. A player with no history uses the exercise average, or 9 if there are no estimates. `SimulatedPlayer` in `server/lib/simulated_player.dart` selects the nearest other account, with the smaller numeric account ID breaking ties. With no candidate it uses RepBot. The rounded target is limited to 1–60 reps.
+* **On the phone.** `battleVirtualOpponent` parses the nickname and target into a `VirtualOpponent`. `OnlinePhase.virtualAssigned` ends the search once as `found`. The lobby opens a local AI battle at `SimulatedUserPace` (`OnlineLobbyScreen.buildVirtualBattle` is the test hook). The copied account receives no match record. The approved display is the nickname with a visible AI label on the VS screen, the final report and a saved report. Playing again from this main-match flow starts a new search for the same exercise.
+* **Delivery.** [Implementation #102](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/102) and [wire contract #103](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/103). Release the Django route first (no database migration), then the battle server, then the app. Older battle servers reject the new join field.
 
 <p align="center">
 <a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/online-battle-sequence.png"><img width="1150" alt="Online battle message sequence" src="images/class-diagram/online-battle-sequence.png" /></a>
@@ -391,6 +398,7 @@ Base URL `https://52.78.38.225/api`. Every request except sign-up, log-in and `/
 | PUT | `/matches/feedback/{client_id}` | `summary` (optionally with `issues`: at most 30 issue codes, each a lowercase rule name or `reject.` and a reject reason, with a count 1–1000), `report` (at most 512 KB) | 201 or 200; 404 for a malformed `client_id` |
 | GET | `/matches/{id}/feedback` | – | `{match_id, summary, report}`; 404 `not_found` |
 | POST | `/internal/battles/start`, `/internal/results`, `/internal/battles/void`, `/internal/battles/recover` | battle server only, not under `/api`; `/internal/results` carries `exercise`, `reason` (may be `ko`) and each player's optional `game_score` (saved only when both players have it) | Called on `127.0.0.1:8000` with the shared secret in `X-Results-Secret` (no JWT); nginx returns 404 for `/api/internal/` |
+| POST | `/internal/skills` (P10) | Battle server only, loopback and `X-Results-Secret`. Optional integer `limit` 1–10 (default 5). | `players[]` contains `player_id`, `display_name` and `recent` valid rep counts by exercise, newest first. The WebSocket client receives only the chosen display name and target in `opponent`. |
 
 ### 2.3.7 Database
 
