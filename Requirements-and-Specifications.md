@@ -32,6 +32,7 @@
 |Rev.2.12|2026-11-19|7: the five wireframe flows redrawn for Iteration 4 from the demo video of the release build (lobby, characters, tutorial, one-stage battle, game report with the character talk and missions, archive, online squat battle); the Iteration 3 flows kept as links; each flow split into images of at most six screens with larger text, every image linked to its full size; faces in the camera frames pixelated|
 |Rev.2.13|2026-11-19|Abstract shortened to one paragraph; 5.10 Learning the Rules merged into 5.11 (its "finding the rules again" criterion is now 5.11 criterion 5, outside UAT-6; its safety criterion was 5.2 criterion 5), and 5.10 kept as a one-line pointer so the story numbers in the UAT sheet stay the same. UAT acceptance criteria (5.11 criteria 1–4) unchanged|
 |Rev.2.14|2026-11-24|Iteration 5 report redesign: UAT-4 AC2 no longer requires a tip for each form issue or a per-rep table. Earlier UAT results use the frozen criteria.|
+|Rev.2.15|2026-11-27|Iteration 5 P13 updates UAT-4 AC3 and 5.7 AC1 for 운동일지. Earlier UAT results retain the criteria in effect when tested.|
 
 ## 2. Project Abstract
 
@@ -245,7 +246,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.6 Result and Feedback
 
-*UAT key story — UAT-4, criteria 1–3, for push-ups and squats, frozen from 2026-11-06; criterion 2 revised for Iteration 5 on 2026-11-24 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-4, criteria 1–3, for push-ups and squats, frozen from 2026-11-06; criterion 2 revised for Iteration 5 on 2026-11-24 and criterion 3 on 2026-11-27 ([test plan](Testing-Documentation#6-acceptance-testing))*
 
 **User Story:** As a beginner, I want to see who won and what to fix in my form after each push-up or squat battle, so that I improve next time instead of only counting reps.
 
@@ -263,8 +264,8 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 3. **Feedback over time**
    - Given I have played several battles
-   - When I open "기간별 통계" in 기록보관소 and choose all records, this month or this week
-   - Then GymMouse shows, per exercise, my average counted reps, a date–reps graph and how often each form issue occurred in that period
+   - When I open "운동일지" from Home and choose a period and an exercise filter in the "전체" tab ("전체", "푸쉬업", "스쿼트" or "버티기")
+   - Then I see the summary for the selected period and exercise in that tab, including locally saved holds when the hold filter is selected
 
 4. **Talking it over with my character**
    - Given the game report of a battle with a form report is shown (AI or online battle, or a past battle opened from 기록보관소)
@@ -284,11 +285,11 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 1. **Archive**
    - Given I am logged in
-   - When I tap "기록보관소" on Home
-   - Then I see my latest matches ("최근 경기"), each with the opponent, the exercise, the day ("오늘", "어제" or the date), my score and the result ("승리", "패배", "KO 승", "무승부"), and "전체 보기" lists all my matches from newest to oldest; my personal best per exercise ("최고 220점", or "최고 32회" for a best without points) is on the exercise sheet and the AI setup screen
+   - When I tap "운동일지" on Home and open the "경기" tab
+   - Then I see my matches from newest to oldest, each with the opponent, exercise, date, my score and result ("승", "패", "KO승" or "무"); my personal best per exercise ("최고 220점", or "최고 32회" for a best without points) is on the exercise sheet and the AI setup screen
 
 2. **A past battle**
-   - Given 기록보관소 is open
+   - Given the 경기 tab of 운동일지 is open
    - When I tap a match
    - Then GymMouse opens that battle's game report, and "자세 기록 표로 보기" opens its saved form feedback
 
