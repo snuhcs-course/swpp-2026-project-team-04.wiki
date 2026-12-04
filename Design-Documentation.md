@@ -39,6 +39,7 @@
 | **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
 | Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
 | Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
+| Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
 
 # 2. System Design
 
@@ -397,7 +398,7 @@ The owner reviews changes to their area. A change across areas goes through the 
 
 * **Woohyun Song:** arcade art, stage rules, screens, high-plank and chair holds, the user's character in holds; sign-in screens; defeat and draw scenes; friend battle UI; tutorial (24 pages); rankings design and rank ladder; UI refresh; report redesign; coach back button; safety notice.
 * **Jinyoung Park:** Google sign-in and body info; friends and friend battles; simulated opponents and skill matching, made-up nicknames; weekly rankings; matching load test; health check, off-host backup, failover rehearsal; clothing tip; app icon.
-* **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)); the team schedule lists both Jinyoung Park and Hyunwoo Song as Worker for P12. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
+* **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)). Hyunwoo was the sole worker on P12. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
 * **Sangwoo Hahn (PM):** setup readiness; push-up depth grading and knee push-ups at 0 points; P10 protocol; ranking index; socket isolation; pose evaluation (P18); integration verification (P19); iteration report.
 
 ### 2.3.12 Privacy, security, and operations

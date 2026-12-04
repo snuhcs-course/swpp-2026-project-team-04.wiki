@@ -39,6 +39,7 @@
 | Rev.3.3 | 2026-12-04 | Section 7: replace promotional screenshots with a per-screen table of inputs, transitions and failure handling, as the guideline requires. |
 | Rev.3.4 | 2026-12-04 | UAT key-story criteria 5.2-1, 5.4-2, 5.5-2, 5.6-2, 5.6-3, 5.8-6 and 5.11-1 restored in section 5 to the frozen wording (text as of wiki `9bf5444`, used in UAT cycles 1–2 and kept in Testing Documentation 6.3); the release wording is only in 5.14 and the section 7 release traceability table, and the story headers point to 5.14. Section 7: plain wording in the per-screen table (no code names, error codes or "DD" abbreviations); Figure 7-1 caption names automatic transitions; "voice-guidance toggle" in the closing paragraph. |
 | Rev.3.5 | 2026-12-04 | Section 7 links release-specific behaviour to 5.14 and documents unavailable inputs, cancellation and retry from the release source. |
+| Rev.3.6 | 2026-12-04 | Match the screen-flow caption, lead label and fever chip to the app. Mark English UI translations and clarify the scope of #134. |
 
 ## 2. Project Abstract
 
@@ -298,12 +299,12 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 1. **Health bar**
    - Given a battle is running
    - When either player earns points
-   - Then the bar between the two scores starts at 50:50 and moves 0.5 percentage points toward the scorer for every point of difference, with the lead shown as "+15 리드", "−60 추격 중" or "동점"
+   - Then the bar between the two scores starts at 50:50 and moves 0.5 percentage points toward the scorer for every point of difference, with the lead shown as "+15 앞섬", "−60 추격 중" or "동점"
 
 2. **Graded reps and combo**
    - Given a battle is running
    - When I complete a counted rep
-   - Then it earns Good 10 points, or Excellent 15 when it went 1.6 times deeper than the pass depth (push-up: head depth; squat: hip depth), plus a combo bonus of 5 when it comes within 1.5 s of my previous counted rep, and the label ("+15 GOOD · 콤보 6", "+30 GOOD · 콤보 6 · 점수 2배") appears at once
+   - Then it earns Good 10 points, or Excellent 15 when it went 1.6 times deeper than the pass depth (push-up: head depth; squat: hip depth), plus a combo bonus of 5 when it comes within 1.5 s of my previous counted rep, and the grade and points appear at once. During fever, the separate status chip reads "FEVER ×2"
 
 3. **Danger**
    - Given a battle is running
@@ -446,13 +447,15 @@ The UAT key-story criteria were frozen on 2026-11-06, and UAT cycles 1 (2026-11-
 
 ## 7. User Interface Requirements
 
+English UI phrases in this document, including “Hold the phone still” and “Leave game”, translate the Korean interface for the reader. Korean labels and the “FEVER ×2” chip are quoted as displayed.
+
 The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케이드, or 친구와의 대전. Follow the safety and posture guidance, complete the round or hold, and open the result and detailed report. The exercise archive and character selection remain accessible from the main navigation.
 
 <p align="center">
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/screen-flow.png"><img width="1150" alt="Transition wireframe: Iteration 5 screen flow" src="images/class-diagram/screen-flow.png" /></a>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/screen-flow.png"><img width="1150" alt="Screen flow: Iteration 5 transition wireframe" src="images/class-diagram/screen-flow.png" /></a>
 </p>
 
-**Figure 7-1. Transition wireframe.** The arrows show user inputs and automatic transitions between screens; labels such as "boss R1 won" or "accepted" mark automatic ones. Click the image for the full size. The figure shows the transitions only; the inputs that are allowed or not allowed on each screen and the handling of failures are given in the table below.
+**Figure 7-1. Screen flow.** This transition wireframe is reproduced from Figure 2 in [Design Documentation](Design-Documentation#221-frontend). The arrows show user inputs and automatic transitions between screens; labels such as "boss R1 won" or "accepted" mark automatic ones. Click the image for the full size. The figure shows the transitions only; the inputs that are allowed or not allowed on each screen and the handling of failures are given in the table below.
 
 ### Screens: functionality, inputs and failure handling
 
@@ -491,4 +494,4 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 | Results and reports | Win, defeat and draw are visually distinct. The result card and exercise archive open the detailed report. Reports compare the current account's sessions. Coach dialogue supports replay of the previous line. |
 | Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Video stays on device. Live online pose relay and saved form reports use numeric pose data as described in section 6. Beta study records exclude joint coordinates. |
 
-The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a real opponent first. The shipped main queue uses FIFO for live players and recent rep history for its fallback. The initial AI character-selection plan became the 24-stage arcade by November 25. The November 28 playtest informed the per-player setup clocks and knee correction. The December 2 review added the fallback nickname, removed the unused voice-guidance toggle and improved coach and archive navigation. [Team meeting decisions](Meeting-Logs) · [Merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) · [Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
+The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a real opponent first. The shipped main queue uses FIFO for live players and recent rep history for its fallback. The initial AI character-selection plan became the 24-stage arcade by November 25. The November 28 playtest informed the per-player setup clocks and knee correction. The December 2 review added the fallback nickname, removed voice guidance (the toggle, spoken cues and text-to-speech code) and improved coach and archive navigation. The sound-effects setting and battle audio remain available. [Voice-guidance change #134](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134). [Team meeting decisions](Meeting-Logs) · [Merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) · [Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
