@@ -500,3 +500,18 @@ Pose setup with the opponent's status → countdown → combo and fever → K.O.
 
 The draw.io source of the five flows is [gymrats-wireframe-iter4.drawio](images/wireframe/iter4/gymrats-wireframe-iter4.drawio). The Iteration 3 flows stay for reference: [Flow 1](images/wireframe/iter3/flow-1-start-match.png), [Flow 2](images/wireframe/iter3/flow-2-battle-result.png), [Flow 3](images/wireframe/iter3/flow-3-sign-up-rules.png), [Flow 4](images/wireframe/iter3/flow-4-history-profile.png), [Flow 5](images/wireframe/iter3/flow-5-online-battle.png); the Iteration 2 flows: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
 
+## 8. Iteration 5 release requirements
+
+This supplement describes the submitted release. Earlier acceptance criteria remain the reference for the frozen Cycle 2 UAT.
+
+| Feature | Release behaviour |
+| --- | --- |
+| Accounts | Google login supports new and returning users. New Google users select a nickname before signup. Height and weight are optional and editable in settings. |
+| Online and friends | Main-queue live players match FIFO within each exercise. After 10 seconds, an opted-in search can receive a simulated opponent of comparable skill with a generated nickname. Friend battles use a friend invitation and separate entry. |
+| Ranking | Weekly global and friend rankings are split by exercise. Weeks begin Monday at 00:00 KST. Eligible main-queue games award 10 for KO win, 5 for win, 3 for draw, 1 for ordinary loss, and 0 for a player forfeiting or disconnecting. Simulated players do not earn points. |
+| Setup and safety | Online play enters setup after the VS countdown and safety notice. Player clocks pause at green readiness and resume when readiness is lost. After both cameras open, the server observes a 90-second maximum. Timeout explains who was unready and offers retry. |
+| Arcade | Rep-based battles and high-plank and chair-hold stages award stars and unlock later stages. Arcade does not contribute to online rank. |
+| Results and reports | Win, defeat and draw are visually distinct. The result card and exercise archive open the detailed report. Reports compare the current account's sessions. Coach dialogue supports replay of the previous line. |
+| Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Camera video and joint coordinates stay on device. |
+
+[Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)

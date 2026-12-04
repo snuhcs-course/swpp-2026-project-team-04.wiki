@@ -644,7 +644,7 @@ Praised: the characters, the clean design, and the battles being fun even when t
 
 ### Cycle 2 · 2026-11-23
 
-To be completed in Iteration 5 (in class).
+The available tester sheet records **28/28 Accepted**, three minor observations, and mean satisfaction **4.89/5**. See the companion Cycle 2 analysis.
 
 ## 6.5 Usability improvements from the heuristic evaluation (Iteration 3 → 4)
 
@@ -666,6 +666,37 @@ Further usability comments from UAT cycle 1 and their status:
 
 # 7. Alpha & Beta Testing
 
-*Required in Iteration 5 (plan, execution and results).*
+## Alpha testing · 2026-11-30
 
-To be completed in Iteration 5.
+[Team 4 alpha source sheet](https://docs.google.com/spreadsheets/d/1bhfMDLg4j6nZ1atBahegj8IDTz81jWyKy1TR_9PtXTA/edit). Three respondents recorded five scenarios each. **15/15** were reported complete (8 unaided, 2 with difficulty, 5 without an aid classification). All three reported completing preparation before the session. These are scenario-level self-reports.
+
+All three reported confusion about opponent identity or apparent matchmaking behaviour. One noted different ending times across two devices. Generated simulated nicknames shipped in [PR 139](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139); matched start and finish times should be checked again in beta. Camera angle or silhouette placement and finding the archive or AI route also caused difficulty. The archive tutorial page shipped in [PR 136](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136).
+
+## Telemetry and beta readiness
+
+Tutorial, matching and pose setup record start and end, outcome reason and duration. The battle server records terminal reasons once per match. The P19 window beginning November 30 observed 4/4 tutorials completed, 24/31 setups ready, 19/29 matches found (10.020 s median for found), and 16 terminal matches. This is a production aggregate for the period, without participant attribution. [P19 verification](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/testing/iteration-5/integration.md).
+
+The external beta runs December 7–11. Targets are 3/4 testers completing initial setup unaided, matching success at least 85% with median successful wait at most 15 seconds (at least eight attempts across three testers), 3/4 understanding interactive feedback, and 3/4 within one rep for both exercises. Participant outcomes are for the final submission.
+
+
+
+# 8. Iteration 5 integration and recovery evidence
+
+
+Evidence frozen on 2026-12-04 KST, repository main [f27642a](https://github.com/snuhcs-course/swpp-2026-project-team-04/tree/f27642a). See the [project report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md) for shipped behaviour.
+
+| Task | Evidence and result | Scope and open checks |
+| --- | --- | --- |
+| P18 · AI judging | Replayed 48 captures and 350 labelled repetitions on `4d9866b`. Knee push-ups 10/10 rejected at zero points. Incomplete-extension push-ups 6/10 counted; valid squats 11/20 counted. The replay and scoring-boundary tests both passed. [#116](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/116) | The replay checks judge output against labelled recordings. A passing test does not erase misclassifications. |
+| P19 · Integration | 348 serial tests with dummy input passed. The S22 confirmed install, setup timeout, rankings, friend screen, archive and detailed report. The local WebSocket server handled a simulated full round through final score and outcome. [#140](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/140) | Existing S22 session retained. Fresh production Google sign-in, a two-phone friend invitation, and a newly scored camera-driven round were outside this run. |
+| P20 · Load | 200 concurrent clients and 600 successful reported rounds on the team host, no failed rounds, real-opponent wait p50 3 ms and p99 1.61 s. [#111](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/111) | Loopback scenario with synthetic users and no production database or public network leg. |
+| P21 · Recovery | Service restart, isolated off-host restore, monitoring and alert checks, and temporary replacement-instance drill. 4 min 27 s to external connectivity; about 24 min including snapshot creation. [#114](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/114), [#118](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/118), [#124](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/124) | Used a replacement IP. Production static IP transfer and existing app reconnection were not exercised. Twelve-hour backup scheduling is configured; that interval alone does not prove a recovery point during an outage. |
+| P22 · In-class UAT cycle 2 | 11/23. The available tester tab recorded 28 Accepted results out of 28. [Cycle 2 source sheet](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit), [Wiki UAT procedure](https://github.com/snuhcs-course/swpp-2026-project-team-04/wiki/Testing-Documentation) | One visible tester tab. No assumption about a second tester's result or a combined acceptance rate. |
+| P23 · Test builds | Schedule records One Store alpha 1.0.1 on 11/30 at [075a52d](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/075a52d) and beta on 12/03 at [4d9866b](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b). [Schedule](https://docs.google.com/spreadsheets/d/1Wcic9Ur8xMsGW7HyeSZBjIloLLPkRzdOUL-LrrMfOBs/edit?gid=1533464390) | The schedule is the release record. The separate P19 debug APK check does not establish store-signed OAuth behaviour. |
+| P24 · Alpha and beta | Alpha completion was reported by three participants. [P19 aggregate](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md) covers all production telemetry traffic in the recorded time window. | Alpha source reconciliation is in section 7. Beta runs 12/07–11 and participant results were unavailable on 12/04. The aggregate cannot be attributed to either participant cohort. |
+
+## CI and reproducibility
+
+[CI on 4d9866b](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959) passed seven jobs, including 6,141 Flutter tests with 10 skipped and 430 Django tests. Model/ViewModel/Service/View/Django coverage was 99.6%/98.9%/97.6%/98.3%/98%. The app thresholds were 90%/90%/85%/75%, with a server target of 90%. The [P19 report PR run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47276695764) also passed all seven jobs.
+
+The local Windows parallel run had four timing failures, all of which passed the serial follow-up (130 checks). The operations-oriented Django tests had 21 Windows failures and all 430 passed under Ubuntu 24.04/WSL. Commands, denominators and omissions are in the [P19 integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md). The [pose replay method](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/iteration-5/pose-evaluation.md) and [load test protocol](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/iteration-5/matchmaking-load.md) are recorded separately.
