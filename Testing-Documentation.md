@@ -389,27 +389,43 @@ Plan committed before the first run: the evaluation plan and the README in the e
 
 ## 5.2 Results
 
-#### Large web-video benchmark · how the push-up judge improved from Iteration 3 to Iteration 5
+#### Large-scale web-video benchmark · push-up judge, Iteration 3 → Iteration 5
 
-In addition to the frozen 32-clip set (whose plan, labels and thresholds are unchanged), the team built a much larger push-up benchmark from public datasets so that judge changes could be measured on many more people, rooms and camera set-ups than the team's own recordings.
+**Purpose.** The frozen 32-clip set (5.1) remains the course-plan evaluation, and its labels, thresholds and results are unchanged. Because 32 clips from four team members cannot show how the judge behaves across many users, rooms and camera set-ups, the team built a complementary large-scale benchmark from public push-up datasets and used it to compare successive judge designs under identical conditions.
 
-**Data.** 1,464 original front-view videos from public datasets (mainly Qualcomm QEVD-FIT-300K, plus Mendeley multi-view and Hugging Face sets; licences recorded with the collection) were cut into 4,975 single-repetition intervals and replayed through the app's own on-device pose model (ML Kit accurate, streaming, Android) as 133,327 sampled frames. Originals from the same source group stay on one side of the split: development 1,170 originals / 304 groups, held-out test 294 originals / 83 groups (378 normal and 470 faulty attempts).
+**Dataset.**
 
-**Reference labels.** The PM defined the nine-class taxonomy and the review rules, and Codex applied them interval by interval (nine chronological original frames per interval, 44,775 frame positions on 311 review boards); the PM's direct corrections are recorded where they were made (e.g. `Q00011226__001`). 4,230 intervals received a label and 745 were set aside as undecidable (cut, occluded or dark). No separate unit-by-unit human verification pass is recorded, so these are the team's adopted reference labels rather than independently adjudicated ground truth. Belly-down, non-floor push-ups and phone movement have no positive web examples and are covered by the frozen set and sensor tests instead.
+| Item | Value |
+| --- | --- |
+| Sources | Qualcomm QEVD-FIT-300K (main source), Mendeley multi-view fitness dataset, Hugging Face exercise datasets; licences recorded with the collection; videos are kept locally and not published |
+| Originals | 1,464 front-view videos (QEVD selection limited to the exact `pushups` class; burpee, yoga/spider-man and dedicated knee-push-up classes excluded) |
+| Units | 4,975 single-repetition intervals after boundary review (3,765 complete top–down–top cycles) |
+| Pose input | The app's own on-device model (ML Kit Pose Detection, accurate, streaming) on Android; 133,327 sampled frames; frames without a detected person kept in the stream |
+| Split | Grouped by source and participant so that no group appears on both sides: development 1,170 originals / 304 groups; held-out test 294 originals / 83 groups |
+| Held-out denominators | 378 normal and 470 faulty labelled attempts (848 total) |
 
-**Results on the held-out 848 attempts** (same attempts and labels in every row; a repetition with no verdict counts as a miss):
+**Reference labels.** The PM defined the nine-class taxonomy (normal, insufficient depth, incomplete extension, shoulders not level, knees down, arms straight, belly down, non-floor push-up, phone moved) and the review rules. Codex applied them interval by interval on 311 review boards (nine chronological original frames per interval, 44,775 frame positions), and the PM's direct corrections are recorded where made (for example `Q00011226__001`). 4,230 intervals carry a label; 745 were set aside as undecidable (start or return cut off, occlusion, darkness). No separate unit-by-unit human verification pass is recorded, so these labels are the team's adopted reference rather than independently adjudicated ground truth. Belly-down, non-floor and phone-movement faults have no positive web examples and are evaluated through the frozen set and the sensor tests instead.
 
-| Judge | Normal reps recognised | Faulty reps explicitly rejected | Balanced accuracy | Reason-level macro F1 |
+**Protocol.** One judge instance runs continuously over each original, so it sees no labels, cut boundaries or file names. Verdicts are matched to reference intervals in time order, one-to-one, with a fixed 200 ms allowance after the interval end. An attempt with no matching verdict counts as a miss for both classes; unmatched verdicts are reported separately as extra events. Model scaling and weights are fitted on development groups only; the held-out split is used for the final comparison.
+
+**Metrics.** *Normal recognised* = normal attempts awarded a counted rep ÷ all normal attempts. *Fault rejected* = faulty attempts given an explicit rejection ÷ all faulty attempts. *Balanced accuracy* = mean of the two. *Macro F1* = reason-level F1 averaged over the six represented classes.
+
+**Results (held-out, 848 attempts, identical in every row).**
+
+| Judge | Normal recognised | Fault rejected | Balanced accuracy | Macro F1 |
 | --- | ---: | ---: | ---: | ---: |
-| Iteration 3 depth rules | 98/378 (25.9%) | 68/470 (14.5%) | 20.2% | 10.68% |
-| Iteration 4 app (calibrated rules) | 108/378 (28.6%) | 188/470 (40.0%) | 34.3% | 20.88% |
-| Binary MLP at the app's own rep events (Iteration 4 study that led to the Iteration 5 battle MLP) | **213/378 (56.3%)** | 160/470 (34.0%) | **45.2%** | — |
-| Same MLP with ideal rep boundaries (upper bound for the classifier) | 287/378 (75.9%) | 377/470 (80.2%) | 78.1% | — |
+| Iteration 3 · depth rules | 98/378 (25.9%) | 68/470 (14.5%) | 20.2% | 10.68% |
+| Iteration 4 · calibrated rule judge (shipped) | 108/378 (28.6%) | 188/470 (40.0%) | 34.3% | 20.88% |
+| Iteration 4 study → Iteration 5 · binary validity MLP at the app's own rep events | **213/378 (56.3%)** | 160/470 (34.0%) | **45.2%** | — |
+| Reference ceiling · same MLP with ideal rep boundaries | 287/378 (75.9%) | 377/470 (80.2%) | 78.1% | — |
 
-- **Iteration 3 → 4:** explicit rejection of faulty reps almost tripled (14.5% → 40.0%), balanced accuracy rose from 20.2% to 34.3%, and reason-level macro F1 doubled (10.68% → 20.88%; paired gain on an earlier configuration +8.40 points, 95% bootstrap interval +5.41 to +11.46).
-- **Toward Iteration 5:** adding the learned validity model at the app's real rep events doubled normal-rep recognition (28.6% → 56.3%) and raised balanced accuracy by another 10.9 points (34.3% → 45.2%). This is the evidence behind enabling the validity MLP in the battle judge. Faulty-rep rejection in that study dropped from 40.0% to 34.0%; the shipped battle judge adds the knee specialist and frame-level knee evidence on top to protect knee faults (all ten Nov 18 knee push-ups score zero, below).
-- **Remaining gap:** with ideal boundaries the same classifier reaches 78.1% balanced accuracy, so most of the remaining error comes from rep detection on continuous web video (391 of 848 attempts had no verdict at the app's event times), not from the form classifier. Improving the event finder is the main lever for the next iteration.
-- **Scope.** These rows are replays of recorded landmark streams, not live-phone sessions. The study MLP rows use the Iteration 4 study configuration; the exact Iteration 5 battle configuration was scored on the team's recordings below, not re-scored on this web set. Sources: [`pushup-nine-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-nine-benchmark.md), [`pushup-span-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-span-benchmark.md).
+**Analysis.**
+
+- **Iteration 3 → 4.** Explicit rejection of faulty repetitions rose from 14.5% to 40.0% (2.8×), balanced accuracy from 20.2% to 34.3%, and reason-level macro F1 from 10.68% to 20.88% (1.96×). On an intermediate configuration the paired macro-F1 gain was +8.40 points with a 95% grouped-bootstrap interval of +5.41 to +11.46, so the improvement is not a sampling artefact.
+- **Iteration 4 → 5.** Adding the learned validity model at the app's real repetition events doubled normal-rep recognition (28.6% → 56.3%) and raised balanced accuracy by a further 10.9 points (34.3% → 45.2%), giving +25.0 points over Iteration 3. This result is the basis for enabling the validity MLP in the Iteration 5 battle judge. The trade-off is a lower explicit fault-rejection rate in the study configuration (40.0% → 34.0%); the shipped battle judge therefore keeps the knee specialist and frame-level knee evidence on top of the MLP, and all ten recorded knee push-ups of the November 18 set score zero (entry below).
+- **Where the remaining error is.** With ideal boundaries the same classifier reaches 78.1% balanced accuracy, while 391 of the 848 attempts receive no verdict at the app's event times. Most of the remaining gap is therefore in repetition detection on continuous video rather than in form classification, which sets the priority for the next iteration: the event finder.
+
+**Limitations.** Results are replays of recorded landmark streams, not live phone sessions; web videos carry no phone-tilt signal, so phone-movement checks are not exercised. The MLP rows use the Iteration 4 study configuration; the exact Iteration 5 battle configuration (validity MLP plus knee specialist and frame-level knee evidence) is scored on the team's recordings in the entry below and was not separately re-scored on this web set. Sources and reproduction steps: [`pushup-nine-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-nine-benchmark.md), [`pushup-span-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-span-benchmark.md).
 
 #### 2026-11-28 · battle judge evaluated at `d10d0dc`
 
