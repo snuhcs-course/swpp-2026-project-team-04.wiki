@@ -4,7 +4,7 @@ Input prompts only. Dates and times are shown in Asia/Seoul where available. Bac
 
 | Member | Source | Prompts | Evidence |
 | --- | --- | ---: | --- |
-| Sangwoo Hahn (PM) | Selected Codex inputs, grouped by task and date | 10 | [Repository log](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/Sangwoo-Hahn-Prompt-Log.md) |
+| Sangwoo Hahn (PM) | Selected Codex inputs, grouped by task and date | 21 | [Repository log](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/Sangwoo-Hahn-Prompt-Log.md) |
 | Woohyun Song | Claude Code inputs from the course Session Exporter | 153 | [Repository log](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/g1fted13-Prompt-Log.md) |
 | Hyunwoo Song | Claude Code inputs from the course Session Exporter | 203 | [Repository log](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/hyun-1210-Prompt-Log.md) |
 | Jinyoung Park | Claude Code inputs from the course Session Exporter | 257 | [Repository log](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/ishlove77-Prompt-Log.md) |
