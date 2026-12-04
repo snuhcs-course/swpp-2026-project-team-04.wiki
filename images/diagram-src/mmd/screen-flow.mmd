@@ -1,0 +1,69 @@
+---
+title: Figure 2 · Screen flow (as on main 320f578, 2026-12-04)
+---
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#F3F5F9','clusterBorder':'#D5DAE3','fontFamily':'Arial, Noto Sans CJK KR, sans-serif','fontSize':'18px','primaryColor':'#FFFFFF','primaryBorderColor':'#141A26','lineColor':'#141A26','noteBkgColor':'#FFF6EA','noteBorderColor':'#D5DAE3','actorBkg':'#F6FFE6','actorBorder':'#141A26','signalColor':'#141A26','labelBoxBkgColor':'#F3F5F9'}}}%%
+flowchart LR
+    classDef screen fill:#ffffff,stroke:#141A26,stroke-width:1.3px,color:#141A26
+    classDef gate fill:#F3F5F9,stroke:#586073,stroke-dasharray:4 3,color:#141A26
+    classDef hold fill:#FFF6EA,stroke:#141A26,color:#141A26
+
+    subgraph AUTH["Sign-in (GymRatsApp auth gate)"]
+        L[LoginScreen<br/>Google · 아이디로 로그인 sheet] --> SG[SocialSignupScreen<br/>nickname for a new Google account]
+        L --> SU[SignupScreen]
+        SG --> BI[BodyInfoScreen<br/>height · weight, optional]
+        SU --> BI
+        BI --> TUT[HelpScreen<br/>tutorial, new account only]
+    end
+
+    TUT --> H
+    L -- returning account --> H
+
+    subgraph HOME["Home"]
+        H[HomeScreen<br/>게임 시작 · 캐릭터 · 운동일지 · 환경설정 · ?]
+        H --> P[PlayScreen<br/>온라인 대결 · 아케이드 · 친구와의 대전]
+        H --> CS[CharacterSelectScreen]
+        H --> HI[HistoryScreen 운동일지<br/>전체 · 경기 tabs]
+        H --> ST[SettingsScreen<br/>body info · safety notice · sound]
+        H --> HP[HelpScreen tutorial]
+    end
+
+    subgraph ONLINE["Online battle (main queue)"]
+        P -- 온라인 대결 --> EX[Exercise sheet<br/>push-up · squat]
+        EX -.-> WR[WeeklyRankingsScreen]
+        EX --> OL[OnlineLobbyScreen<br/>radar · FIFO, simulated after 10 s]
+        OL --> VS1[VersusScreen + safety notice]
+        VS1 --> OB[OnlineBattleScreen<br/>setup on the stage, then 30 s]
+        OB --> RS[ResultScreen<br/>victory scene · rank ladder]
+        RS --> CO[CoachScreen<br/>character's talk, mission]
+        RS --> FB[FeedbackScreen<br/>상세 리포트]
+        CO --> FB
+    end
+
+    subgraph FRIEND["Friend battle"]
+        P -- 친구와의 대전 --> FR[FriendsScreen<br/>code · requests · friends · invites]
+        FR --> FW[Waiting room<br/>1-minute ring]
+        BAN[Invite banner<br/>on every page]:::gate --> FW
+        FW -- accepted --> OL2[OnlineLobbyScreen<br/>friend_id]
+    end
+    OL2 --> VS1
+
+    subgraph ARCADE["Arcade (single player, 24 stages)"]
+        P -- 아케이드 --> AM[ArcadeScreen<br/>building map 1F–4F]
+        AM -- fight --> SH[ArcadeStageSheet<br/>도전]
+        SH --> VS2[VersusScreen]
+        VS2 --> AB[BattleScreen<br/>vs AI at LV 1–16]
+        AM -- hold --> HS[HoldStageScreen<br/>brief · setup · hold · result]:::hold
+        AM -- boss --> BO[ArcadeBossScreen<br/>intro]
+        BO --> VS2
+        AB -- boss R1 won --> BR[ArcadeBossScreen<br/>break before R2]
+        BR --> VS2
+        AB --> AR[ArcadeResultScreen<br/>stars · next stage]
+        AR -.-> RS2[ResultScreen<br/>리포트 보기]
+        AR -- 아케이드로 / 다음 --> AM
+        HS --> AM
+    end
+
+    HI --> RS3[ResultScreen of a past battle]
+    HI --> HR[HoldReportScreen]
+
+    class L,SG,SU,BI,TUT,H,P,CS,HI,ST,HP,EX,WR,OL,VS1,OB,RS,CO,FB,FR,FW,OL2,AM,SH,VS2,AB,BO,BR,AR,RS2,RS3,HR screen

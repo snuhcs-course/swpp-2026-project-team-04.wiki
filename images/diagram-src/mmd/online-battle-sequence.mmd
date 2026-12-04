@@ -1,0 +1,48 @@
+---
+title: Figure 8 · Online battle message sequence (protocol v1, as on main 320f578)
+---
+%%{init: {'theme':'base','themeVariables':{'clusterBkg':'#F3F5F9','clusterBorder':'#D5DAE3','fontFamily':'Arial, Noto Sans CJK KR, sans-serif','fontSize':'18px','primaryColor':'#FFFFFF','primaryBorderColor':'#141A26','lineColor':'#141A26','noteBkgColor':'#FFF6EA','noteBorderColor':'#D5DAE3','actorBkg':'#F6FFE6','actorBorder':'#141A26','signalColor':'#141A26','labelBoxBkgColor':'#F3F5F9'}}}%%
+sequenceDiagram
+    autonumber
+    participant A as Phone A (OnlineBattleSession)
+    participant S as Battle server (Dart)
+    participant D as Django API (loopback)
+    participant B as Phone B or simulated player
+    A->>S: connect WSS /ws/v1/battle (JWT)
+    S->>D: GET /api/users/me (check JWT)
+    S-->>A: session.welcome
+    A->>S: clock.sync ×3 (fastest round trip wins)
+    A->>S: queue.join {exercise, avatar_id, accept_virtual | friend_id}
+    alt real player waiting in the same exercise queue (FIFO)
+        S-->>A: match.found {players, duration_ms, fever_start_ms, ko_lead}
+        S-->>B: match.found
+    else nobody within 10 s and accept_virtual
+        Note over S: SkillIndex.nearest → SimulatedPlayer (made-up nickname)
+        S-->>A: match.found (opponent looks like any player)
+    else friend_id
+        Note over S: paired only with that friend, never simulated
+    end
+    Note over A,B: VS screen and safety notice, then the pose setup on the battle screen
+    A->>S: match.setup (camera on)
+    B->>S: match.setup
+    S-->>A: match.setup_state (30 s each, 90 s cap)
+    A->>S: match.setup_ok true (green: my clock stops)
+    A->>S: match.ready true (after 3 s held)
+    B->>S: match.ready true
+    S->>D: POST /internal/battles/start
+    S-->>A: match.start {start_at_ms, end_at_ms}
+    S-->>B: match.start
+    Note over A,B: 3-2-1 countdown, 30 s round, fever from 20 s
+    loop every judged rep
+        A->>S: rep.submit {rep_seq, valid, grade, reason}
+        S-->>A: rep.accepted {combo, points, game_score}
+        S-->>B: rep.updated
+        A->>S: pose.frame (≤ 10 per second)
+        S-->>B: pose.frame (relayed, not stored)
+    end
+    Note over S: KO at a 100-point lead, or time-up: score, then valid reps, else draw
+    S-->>A: match.finished {result_id, players[], reason}
+    S-->>B: match.finished
+    S->>D: POST /internal/results (real players only)
+    S->>D: POST /internal/telemetry/battle
+    A->>D: PUT /api/matches/feedback/{result_id} (form report, via nginx)

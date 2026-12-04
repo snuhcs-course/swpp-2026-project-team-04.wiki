@@ -24,7 +24,7 @@
 |Rev.2.4|2026-11-05|Section 7: the screen table removed; the flow images carry the per-screen functionality and failure handling|
 |Rev.2.5|2026-11-09|Project renamed from GymRats to GymMouse|
 |Rev.2.6|2026-11-12|UAT story wording (team meeting 11-11, UAT sheet): 5.5 user story focuses on a real-time match with a real person (the health bar stays in 5.8); 5.4 and 5.8 stories reworded; 5.8 criterion 5 (fever starts) names the fever chip beside the timer of the new battle screen. Display wording only; the acceptance criteria are unchanged|
-|Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "자세 피드백 전체 보기". Display wording only; the acceptance criteria are unchanged|
+|Rev.2.7|2026-11-14|5.11 criterion 4 names the result report's button "상세 리포트 보기". Display wording only; the acceptance criteria are unchanged|
 |Rev.2.8|2026-11-15|5.11 (UAT-6) revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules, opened after sign-up and from "?"; criteria now cover the intro, getting ready, points and rules (incl. combo, fever, KO) and the report. A change after the 11-06 freeze; to be confirmed with the TA|
 |Rev.2.9|2026-11-16|Iteration 4 as merged: abstract (game lobby, tutorial, characters, 기록보관소); 5.1 criterion 5 and 5.10 point to the tutorial; 5.2 starts from "게임 시작" and the safety warning is on the VS screen with the 환경설정 switch "매 경기 안전 안내"; 5.6 and 5.7 use the game report and 기록보관소; 5.9 uses the AI setup screen; new 5.12 Choosing a Character and 5.13 Settings and Sound; Privacy, Safety and Accuracy rows; section 7 lists the Iteration 4 screen flow. UAT acceptance criteria unchanged apart from screen and button names|
 |Rev.2.10|2026-11-18|As merged on 2026-11-17/18: new 5.3 criterion 5 (short two-line setup cue and status frame, readable from where the user exercises), new 5.4 criterion 4 (person check when someone walks behind, a build option that is off by default), new 5.6 criterion 4 (the character's talk after a battle with two goals or "사양할래", saved per account and exercise); abstract, 5.7 criterion 2, the Accuracy row (re-run on main, same result) and the section 7 flow follow the new report. UAT acceptance criteria (5.3 criteria 1–3, 5.4 criteria 1–3, 5.6 criteria 1–3) unchanged|
@@ -33,10 +33,11 @@
 |Rev.2.13|2026-11-19|Abstract shortened to one paragraph; 5.10 Learning the Rules merged into 5.11 (its "finding the rules again" criterion is now 5.11 criterion 5, outside UAT-6; its safety criterion was 5.2 criterion 5), and 5.10 kept as a one-line pointer so the story numbers in the UAT sheet stay the same. UAT acceptance criteria (5.11 criteria 1–4) unchanged|
 |Rev.2.14|2026-11-24|Iteration 5 report redesign: UAT-4 AC2 no longer requires a tip for each form issue or a per-rep table. Earlier UAT results use the frozen criteria.|
 |Rev.2.15|2026-11-27|Iteration 5 P13 updates UAT-4 AC3 and 5.7 AC1 for 운동일지. Earlier UAT results retain the criteria in effect when tested.|
+| Rev.3.0 | 2026-12-04 | Update the current release requirements and UI for arcade, friends, rankings, Google sign-in, reports and setup. |
 
 ## 2. Project Abstract
 
-GymMouse is a real-time 1v1 push-up and squat battle game for people who find it hard to keep exercising alone at home. Each phone counts only correct reps with on-device pose estimation (Google ML Kit) and our rep judge, and tells you right away why a rep did not count. After the 30-second battle a game report shows the result and your form, and your character talks you through the battle and offers a mission for the next one. You can battle an AI bot at three levels or a real opponent online; camera video never leaves your phone.
+GymMouse is a real-time 1v1 push-up and squat battle game for people who find it hard to keep exercising alone at home. On-device pose estimation (Google ML Kit) and the rep judge score the player’s movement and display form cues. Players can enter main online matchmaking, invite a friend, or progress through the solo arcade. The arcade includes push-ups, squats, high plank, and chair holds. Battles and completed holds provide reports, and the exercise archive shows past activity. Camera frames stay on the phone.
 
 ## 3. Customer
 
@@ -68,7 +69,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 | Form feedback after the workout | X | O | O |
 | Reps graded and scored as a game (combo, fever, KO) | X | X | O |
 | A second exercise (squats) judged with its own rules | X | O | O |
-| AI rival with selectable levels for solo practice | X | X | O |
+| Solo arcade with staged AI and hold exercises | X | X | O |
 
 ## 5. Functional Requirements
 
@@ -103,50 +104,24 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - When the app opens for the first time with it
    - Then GymMouse shows the tutorial of 5.11 once, with "건너뛰기", "이전", "다음" and "완료", and then opens Home; a later log-in with this account on this phone goes straight to Home
 
+
+6. **Google sign-in and body settings**
+   - A returning Google user signs in directly. A new Google user confirms a nickname before account creation. The optional height and weight screen saves values only with consent.
+
 ---
 
 ### 5.2 Finding an Opponent
 
-**User Story:** As a beginner who wants a quick workout, I want the app to find me an opponent for the exercise I choose, so that I can start a match without arranging one.
+**User Story:** As a player, I want to start an online duel or invite a friend for my chosen exercise.
 
 **Acceptance Criteria:**
 
-1. **Online match**
-   - Given I am on Home
-   - When I tap "게임 시작", then the "온라인 1v1" card, and choose push-up or squat on the exercise sheet
-   - Then GymMouse opens the online lobby, searches, and pairs me with the player who has been waiting longest **for the same exercise**, then shows both nicknames on the match-found screen
-
-2. **Practice against AI**
-   - Given I am on Home
-   - When I tap "게임 시작", then the "AI 1v1" card, choose the exercise and a level (초보, 중수, 고수) on the AI setup screen and tap "대결 시작"
-   - Then GymMouse starts a match against the AI rival at that level, shown as "AI 봇 · 초보" (or 중수 / 고수) on the match-found, battle and result screens
-
-3. **Cancel search**
-   - Given GymMouse is searching for an opponent
-   - When I tap "매칭 취소", or press Back and confirm
-   - Then GymMouse takes me out of the queue and returns to Home
-
-4. **Match cancelled before start**
-   - Given an online match has been found
-   - When either player leaves, or a player is not ready within 60 seconds
-   - Then GymMouse cancels the match for both players and shows "Match cancelled"
-
-5. **Safety reminder**
-   - Given a match has been found, online or against the AI
-   - When the VS screen opens before the pose setup
-   - Then GymMouse shows the reminder "무리하지 마세요" with "확인" before the pose setup can start; online it closes by itself after 5 seconds so the 60-second ready deadline is not used up; with "매 경기 안전 안내" off in 환경설정 it is shown only until I have seen it once
-
-6. **Closing a sheet**
-   - Given the exercise sheet or the AI setup screen is open
-   - When I close it without choosing
-   - Then GymMouse goes back to "게임 시작"
-
-7. **Playing again with the last setup**
-   - Given I have played before
-   - When I tap "최근 설정으로 다시 하기" in "게임 시작"
-   - Then GymMouse starts a search with the same mode, exercise and level as my last match
-
----
+1. **Main matchmaking.** From 게임 시작, open 온라인 대결 and choose push-ups or squats. The server pairs waiting live players FIFO for that exercise. If nobody is available after about 10 seconds, the server may supply a simulated opponent calibrated from past performance.
+2. **Friend battle.** Open 친구와의 대전, add a friend using their nickname and tag, and invite them for the chosen exercise. The invited player can accept within one minute. Decline, expiry, or sender cancellation ends the invitation.
+3. **Cancel search.** The cancel action exits the queue.
+4. **Setup timeout and retry.** Online setup opens after the VS countdown and safety reminder. The initial readiness phase has a 60-second limit. During setup each player has 30 seconds of unpaused time. Green posture pauses that player's timer; losing it resumes the timer. A server-side 90-second hard limit bounds the setup phase. A timeout offers another search.
+5. **Safety reminder.** “무리는 금물!” opens before setup with “알겠어요”. Online it dismisses after five seconds. Arcade waits for acknowledgement. The setting controls whether it repeats every match.
+6. **Weekly rankings.** Open 주간 랭킹 from the online exercise sheet. Results are separated by exercise and can be filtered to friends. The week starts Monday at 00:00 KST. Main online games award 10 for KO wins, 5 for other wins, 3 for draws, 1 for regular losses, and 0 for forfeits or disconnect losses. Only human players receive points in simulated matches.
 
 ### 5.3 Setting Up the Phone and Pose
 
@@ -230,7 +205,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 2. **Both set up before the start**
    - Given a match has been found
    - When one of the two players has not finished the pose setup
-   - Then the battle does not start and the other player sees "준비 완료" with a waiting note; it starts 3 seconds after both are ready, and a player who is not ready within 60 seconds cancels the match for both
+   - Then the battle does not start and the other player sees "준비 완료" with a waiting note; it starts 3 seconds after both are ready, and setup expires according to the server limits in 5.2 criterion 4
 
 3. **Short network drop**
    - Given an online battle is running
@@ -259,7 +234,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 2. **Form feedback**
    - Given the game report is shown
-   - When I tap "자세 피드백 전체 보기"
+   - When I tap "상세 리포트 보기"
    - Then GymMouse shows my counted and rejected reps, my top form issues (push-up: e.g., losing depth late in the round, left-right imbalance; squat: e.g., not deep enough, knees caving in), depth and joint-angle charts, and reps over time
 
 3. **Feedback over time**
@@ -340,27 +315,19 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ---
 
-### 5.9 Choosing the Bot's Level
+### 5.9 Progressing Through the Arcade
 
-**User Story:** As a beginner, I want to pick how strong the AI rival is, so that I can win sometimes and still be challenged later.
+**User Story:** As a solo player, I want short stages with different challenges so that I can practise and advance at my own pace.
 
 **Acceptance Criteria:**
 
-1. **Three levels**
-   - Given I chose the exercise for an AI battle
-   - When the AI setup screen ("RepBot과 겨룰 종목과 난이도를 골라요") opens
-   - Then I can pick 초보 (5–7 reps, 실수가 잦아요), 중수 (8–10, 가끔 콤보) or 고수 (10–14, 콤보가 많아요)
-
-2. **Level kept**
-   - Given I finished an AI battle
-   - When I tap "다시 대결" on the game report, or "최근 설정으로 다시 하기" in "게임 시작"
-   - Then the next battle uses the same exercise and level
-
----
+1. Open 아케이드 from 게임 시작. The map presents 24 stages across four floors, including boss encounters. Each stage states its exercise and star objectives.
+2. Rep stages use push-ups or squats and a stage-assigned opponent. Hold stages use a high plank or chair pose. A broken hold pauses credited time and warns the player. A second warning fails the attempt.
+3. Results show stars and completion feedback. Completed stages and best stars persist locally. Hold results offer a detailed report and appear in the exercise archive.
 
 ### 5.10 Learning the Rules
 
-Merged into 5.11: the rules are taught by the tutorial, which also opens again from Home, "게임 시작" and 환경설정 (5.11 criterion 5); the safety advice is on the VS screen (5.2 criterion 5).
+Merged into 5.11: the rules are taught by the tutorial, which also opens again from Home and 환경설정 (5.11 criterion 5); the safety advice is on the VS screen (5.2 criterion 5).
 
 
 ### 5.11 Understanding the Game through the Tutorial
@@ -374,7 +341,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 1. **Opening the tutorial**
    - Given I have just signed up, or I tap "?" on Home
    - When the tutorial opens
-   - Then its first page shows that GymMouse is a 1:1 battle with push-ups or squats against a person or a bot, and "완료" on the last page takes me to Home; it replaces the separate rules screen
+   - Then the introduction explains online battles, weekly rankings, and arcade. The last page introduces the exercise archive, and "완료" returns me to Home
 
 2. **A battle and getting ready**
    - Given I go on from the first page
@@ -392,8 +359,8 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
    - Then it shows that a report comes after the battle and that the form feedback is opened from it; the squat pages follow the push-up pages
 
 5. **Opening the tutorial again** (not part of UAT-6)
-   - Given I am on Home, in "게임 시작" or in 환경설정
-   - When I tap "?" (게임 규칙), "규칙 보기" or "게임 규칙 다시 보기"
+   - Given I am on Home or in 환경설정
+   - When I tap "?" (게임 규칙) or "게임 규칙 다시 보기"
    - Then the tutorial opens, and "완료" or Back returns to where I was
 
 ---
@@ -411,7 +378,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 
 2. **In the battle**
    - Given I have chosen a character
-   - When a battle starts (online or against RepBot)
+   - When a battle starts (online or in an arcade rep stage)
    - Then my character stands on my side of the battle stage
 
 ---
@@ -425,7 +392,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 1. **Sound**
    - Given 환경설정 is open
    - When I switch "효과음" off or on
-   - Then the music in the lobby and the battle and the hit sound of each counted rep stop or play from then on; the "음성 안내" switch is also there, but no screen speaks yet (the spoken setup hints were dropped after testing on the phones)
+   - Then the music in the lobby and the battle and the hit sound of each counted rep stop or play from then on; music and hit effects share this control
 
 2. **Safety reminder**
    - Given 환경설정 is open
@@ -452,55 +419,19 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 
 ## 7. User Interface Requirements
 
-The wireframe follows the screens of the Iteration 4 release build (`main` 7680df6, 2026-11-18) and shows the app's Korean on-screen text as it appears in the app.
-The screens are frames of the team's Iteration 4 demo video (2026-11-18, recorded on a Galaxy phone; faces pixelated): sign-up and the tutorial, the lobby and character select, a push-up battle against the AI bot (중수), the game report with the character's talk and a mission, and an online squat battle that ends in a K.O.
-Each flow is split into images of at most six screens so that the text stays readable; click an image to open it at full size. Each screen has an ID (e.g., **4-2**) shown above its image in the flows; the captions and the arrows give what the user can do on each screen and what happens on failure.
+The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케이드, or 친구와의 대전. Follow the safety and posture guidance, complete the round or hold, and open the result and detailed report. The exercise archive and character selection remain accessible from the main navigation.
 
-* **Blue arrow:** user input (tap or Back)
-* **Gray dashed arrow:** automatic transition
-* **Red dashed arrow:** failure case
-* **Blue tag:** a screen shown in another flow image
+![Iteration 5 screen flow](images/class-diagram/screen-flow.png)
 
-#### Flow 1. Sign up and tutorial
-Log in, or sign up → the game tutorial (intro, then push-up and squat: setup, grades, combo, fever, K.O.; once after sign-up) → lobby; "?", "규칙 보기" and "게임 규칙 다시 보기" open the tutorial again.
+<img src="images/wireframe/iter5/mode-select.png" width="215" alt="mode-select"> <img src="images/wireframe/iter5/character-select.png" width="215" alt="character-select">
 
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-1-sign-up-tutorial-1.png"><img width="1000" alt="Flow 1: Sign up and tutorial (1/2)" src="images/wireframe/iter4/flow-1-sign-up-tutorial-1.png" /></a>
+<img src="images/wireframe/iter5/arcade-map.png" width="215" alt="arcade-map"> <img src="images/wireframe/iter5/arcade-challenge.png" width="215" alt="arcade-challenge">
 
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-1-sign-up-tutorial-2.png"><img width="1000" alt="Flow 1: Sign up and tutorial (2/2)" src="images/wireframe/iter4/flow-1-sign-up-tutorial-2.png" /></a>
+<img src="images/wireframe/iter5/battle.png" width="215" alt="battle"> <img src="images/wireframe/iter5/game-report.png" width="215" alt="game-report">
 
-#### Flow 2. Lobby, character and starting a match
-Lobby → character select; lobby → 게임 시작 → AI 1v1 (exercise and bot level) or online 1v1 (exercise sheet with the "미션!" sticker) → matching → safety reminder → versus → pose setup.
+<img src="images/wireframe/iter5/weekly-rankings.png" width="215" alt="weekly-rankings"> <img src="images/wireframe/iter5/exercise-archive.png" width="215" alt="exercise-archive">
 
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-1.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (1/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-1.png" /></a>
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-2.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (2/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-2.png" /></a>
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-2-lobby-start-match-3.png"><img width="1000" alt="Flow 2: Lobby, character and starting a match (3/3)" src="images/wireframe/iter4/flow-2-lobby-start-match-3.png" /></a>
-
-#### Flow 3. Pose setup and battle
-Silhouette and two-line cue until the pose fits and the phone stands still → countdown → one battle stage with both characters, grades, misses with their reason, fever → time up → result banner.
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-3-setup-battle-1.png"><img width="1000" alt="Flow 3: Pose setup and battle (1/2)" src="images/wireframe/iter4/flow-3-setup-battle-1.png" /></a>
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-3-setup-battle-2.png"><img width="1000" alt="Flow 3: Pose setup and battle (2/2)" src="images/wireframe/iter4/flow-3-setup-battle-2.png" /></a>
-
-#### Flow 4. Game report, character talk and archive
-Game report → the character's talk (reps, the biggest form problem, a choice of two missions or "사양할래") → back to the report; form records and the rep table; 기록보관소 → a past battle's report.
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-4-report-talk-archive-1.png"><img width="1000" alt="Flow 4: Game report, character talk and archive (1/2)" src="images/wireframe/iter4/flow-4-report-talk-archive-1.png" /></a>
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-4-report-talk-archive-2.png"><img width="1000" alt="Flow 4: Game report, character talk and archive (2/2)" src="images/wireframe/iter4/flow-4-report-talk-archive-2.png" /></a>
-
-#### Flow 5. Online battle, squat
-Pose setup with the opponent's status → countdown → combo and fever → K.O. → KO win → game report.
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-5-online-battle-1.png"><img width="1000" alt="Flow 5: Online battle (1/2)" src="images/wireframe/iter4/flow-5-online-battle-1.png" /></a>
-
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter4/flow-5-online-battle-2.png"><img width="1000" alt="Flow 5: Online battle (2/2)" src="images/wireframe/iter4/flow-5-online-battle-2.png" /></a>
-
-The draw.io source of the five flows is [gymrats-wireframe-iter4.drawio](images/wireframe/iter4/gymrats-wireframe-iter4.drawio). The Iteration 3 flows stay for reference: [Flow 1](images/wireframe/iter3/flow-1-start-match.png), [Flow 2](images/wireframe/iter3/flow-2-battle-result.png), [Flow 3](images/wireframe/iter3/flow-3-sign-up-rules.png), [Flow 4](images/wireframe/iter3/flow-4-history-profile.png), [Flow 5](images/wireframe/iter3/flow-5-online-battle.png); the Iteration 2 flows: [Flow 1](images/wireframe/flow-1-start-match.png), [Flow 2](images/wireframe/flow-2-battle-result.png), [Flow 3](images/wireframe/flow-3-sign-up-log-in.png), [Flow 4](images/wireframe/flow-4-history-profile.png).
-
-## 8. Iteration 5 release requirements
+## Iteration 5 release traceability
 
 This supplement describes the submitted release. Earlier acceptance criteria remain the reference for the frozen Cycle 2 UAT.
 
