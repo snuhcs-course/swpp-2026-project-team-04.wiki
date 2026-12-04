@@ -43,7 +43,7 @@
 |Rev.2.14|2026-11-19|Consistency fixes before the Iteration 4 submission: 3.1 Iteration 4 revision (PM Hyunwoo Song, Iteration 4 areas; the online battle row without avatars); 4.1 the avatar WebView marked as removed; 5.2 the `a9e6cd4` entry points to the confirmed labels of the `7680df6` entry; UAT-4 criterion 3 and procedure step 4 name the current place of the statistics (display wording only; the acceptance criteria are unchanged); 6.4 cycle 1 build commit and phones, the testers' teams, a 95 % interval for the acceptance rate, and the larger squat text and status frame marked done in Iteration 4 (#73, #77)|
 |Rev.2.15|2026-12-04|Iteration 5 ownership, CI and server verification, battle-judge replay, UAT cycle 2 and alpha/beta plan and results.|
 |Rev.2.16|2026-12-04|Document the five alpha tasks, the November 28 beta protocol and cohort boundaries. Cross-reference the December 2 decisions and the beta-build replay.|
-|Rev.2.17|2026-12-04|7.2: P24 closeout scoped to the alpha and telemetry baseline; beta criteria status table (all pending, beta 12/7–11); alpha 15/15 stated as self-reported. 5.2: frozen-set over-counting (107 vs 63 counted reps, 6 / 130 extra events, 1,385 vs 630–1,125 base points) and the in-sample caveat. 4.2: Iteration 5 coverage image caption corrected (numbers come from CI run 47057535959); integration row split into automated dummy-input run, S22 debug-build manual check and not-verified items. 6.4: cycle 2 had one tester sheet whose device field reads "?"|
+|Rev.2.17|2026-12-04|7.2: P24 closeout scoped to the alpha and telemetry baseline; beta criteria status table (all pending, beta 12/7–11); alpha 15/15 stated as self-reported. 5.2: new large web-video benchmark summary (1,464 originals, 4,975 intervals; held-out 848 attempts: Iteration 3 → 4 → MLP study, balanced accuracy 20.2% → 34.3% → 45.2%) with label provenance; frozen-set over-counting (107 vs 63 counted reps, 6 / 130 extra events, 1,385 vs 630–1,125 base points) and the in-sample caveat. 4.2: Iteration 5 coverage image caption corrected (numbers come from CI run 47057535959); integration row split into automated dummy-input run, S22 debug-build manual check and not-verified items. 6.4: cycle 2 had one tester sheet whose device field reads "?"|
 
 # 2. Overview
 
@@ -388,6 +388,28 @@ Plan committed before the first run: the evaluation plan and the README in the e
 - Iteration 5 battle settings: `RepJudge.forBattle` enables the validity MLP, knee specialist, frame-level knee evidence and the battle depth gate by default. The build flag discussed below describes the earlier Iteration 4 configuration.
 
 ## 5.2 Results
+
+#### Large web-video benchmark · how the push-up judge improved from Iteration 3 to Iteration 5
+
+In addition to the frozen 32-clip set (whose plan, labels and thresholds are unchanged), the team built a much larger push-up benchmark from public datasets so that judge changes could be measured on many more people, rooms and camera set-ups than the team's own recordings.
+
+**Data.** 1,464 original front-view videos from public datasets (mainly Qualcomm QEVD-FIT-300K, plus Mendeley multi-view and Hugging Face sets; licences recorded with the collection) were cut into 4,975 single-repetition intervals and replayed through the app's own on-device pose model (ML Kit accurate, streaming, Android) as 133,327 sampled frames. Originals from the same source group stay on one side of the split: development 1,170 originals / 304 groups, held-out test 294 originals / 83 groups (378 normal and 470 faulty attempts).
+
+**Reference labels.** The PM defined the nine-class taxonomy and the review rules, and Codex applied them interval by interval (nine chronological original frames per interval, 44,775 frame positions on 311 review boards); the PM's direct corrections are recorded where they were made (e.g. `Q00011226__001`). 4,230 intervals received a label and 745 were set aside as undecidable (cut, occluded or dark). No separate unit-by-unit human verification pass is recorded, so these are the team's adopted reference labels rather than independently adjudicated ground truth. Belly-down, non-floor push-ups and phone movement have no positive web examples and are covered by the frozen set and sensor tests instead.
+
+**Results on the held-out 848 attempts** (same attempts and labels in every row; a repetition with no verdict counts as a miss):
+
+| Judge | Normal reps recognised | Faulty reps explicitly rejected | Balanced accuracy | Reason-level macro F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Iteration 3 depth rules | 98/378 (25.9%) | 68/470 (14.5%) | 20.2% | 10.68% |
+| Iteration 4 app (calibrated rules) | 108/378 (28.6%) | 188/470 (40.0%) | 34.3% | 20.88% |
+| Binary MLP at the app's own rep events (Iteration 4 study that led to the Iteration 5 battle MLP) | **213/378 (56.3%)** | 160/470 (34.0%) | **45.2%** | — |
+| Same MLP with ideal rep boundaries (upper bound for the classifier) | 287/378 (75.9%) | 377/470 (80.2%) | 78.1% | — |
+
+- **Iteration 3 → 4:** explicit rejection of faulty reps almost tripled (14.5% → 40.0%), balanced accuracy rose from 20.2% to 34.3%, and reason-level macro F1 doubled (10.68% → 20.88%; paired gain on an earlier configuration +8.40 points, 95% bootstrap interval +5.41 to +11.46).
+- **Toward Iteration 5:** adding the learned validity model at the app's real rep events doubled normal-rep recognition (28.6% → 56.3%) and raised balanced accuracy by another 10.9 points (34.3% → 45.2%). This is the evidence behind enabling the validity MLP in the battle judge. Faulty-rep rejection in that study dropped from 40.0% to 34.0%; the shipped battle judge adds the knee specialist and frame-level knee evidence on top to protect knee faults (all ten Nov 18 knee push-ups score zero, below).
+- **Remaining gap:** with ideal boundaries the same classifier reaches 78.1% balanced accuracy, so most of the remaining error comes from rep detection on continuous web video (391 of 848 attempts had no verdict at the app's event times), not from the form classifier. Improving the event finder is the main lever for the next iteration.
+- **Scope.** These rows are replays of recorded landmark streams, not live-phone sessions. The study MLP rows use the Iteration 4 study configuration; the exact Iteration 5 battle configuration was scored on the team's recordings below, not re-scored on this web set. Sources: [`pushup-nine-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-nine-benchmark.md), [`pushup-span-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-span-benchmark.md).
 
 #### 2026-11-28 · battle judge evaluated at `d10d0dc`
 
