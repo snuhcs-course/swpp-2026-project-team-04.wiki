@@ -34,6 +34,7 @@
 |Rev.2.14|2026-11-24|Iteration 5 report redesign: UAT-4 AC2 no longer requires a tip for each form issue or a per-rep table. Earlier UAT results use the frozen criteria.|
 |Rev.2.15|2026-11-27|Iteration 5 P13 updates UAT-4 AC3 and 5.7 AC1 for 운동일지. Earlier UAT results retain the criteria in effect when tested.|
 | Rev.3.0 | 2026-12-04 | Update the current release requirements and UI for arcade, friends, rankings, Google sign-in, reports and setup. |
+| Rev.3.1 | 2026-12-04 | Align the release criteria with the recorded decisions on grading, matchmaking, the coach, the archive and the tutorial. Update the accuracy evidence and distinguish battle data from study data. |
 
 ## 2. Project Abstract
 
@@ -53,7 +54,7 @@ Experienced lifters can play too, but they are not the group we design for.
 **Specific customer types**
 * **The bored quitter:** Knows push-ups are good for them but stops after a few days of solo workouts. Plays a quick match whenever they have a minute, and the live opponent gives them a reason to come back.
 * **The unsure beginner:** Worries about doing push-ups wrong (half reps, knees on the floor) and does not want a gym or a personal trainer. Uses the rep-by-rep judging and the post-match feedback to learn proper form.
-* **The not-yet-able:** Cannot do many push-ups yet. Starts with squat battles and the beginner-level AI rival, and moves up as the bar and the points show progress.
+* **The not-yet-able:** Cannot do many push-ups yet. Can practise in early arcade stages and see progress through stage stars and past reports.
 
 ## 4. Competitive Landscape
 
@@ -75,14 +76,14 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.1 Creating an Account and Logging In
 
-**User Story:** As a new user, I want to create an account, so that my match records stay with me even if I change phones.
+**User Story:** As a new user, I want to create an account, so that I can retrieve my server-saved battle records when I change phones. Arcade progress, hold records and selected missions are stored locally per account.
 
 **Acceptance Criteria:**
 
 1. **Sign up**
    - Given the sign-up screen is open
    - When I enter a nickname (up to 12 characters), an ID (4–20 lowercase letters, digits, or `_`), and a password (8 or more characters) twice, and tap "Sign up"
-   - Then GymMouse creates my account, logs me in, and opens Home
+   - Then GymMouse creates my account and signs me in. I can enter or skip my body details before the first-run tutorial and Home.
 
 2. **Invalid or taken ID**
    - Given the sign-up screen is open
@@ -116,12 +117,13 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 **Acceptance Criteria:**
 
-1. **Main matchmaking.** From 게임 시작, open 온라인 대결 and choose push-ups or squats. The server pairs waiting live players FIFO for that exercise. If nobody is available after about 10 seconds, the server may supply a simulated opponent calibrated from past performance.
+1. **Main matchmaking.** From 게임 시작, open 온라인 대결 and choose push-ups or squats. The server pairs waiting live players FIFO for that exercise. The client requests a fallback automatically in the main queue. If no live player is available after 10 seconds, the server assigns a simulated player based on the nearest per-exercise skill estimate. The match uses a generated nickname from the VS screen through the result and archive. The ordinary online screen shows the nickname without a separate AI badge.
 2. **Friend battle.** Open 친구와의 대전, add a friend using their nickname and tag, and invite them for the chosen exercise. The invited player can accept within one minute. Decline, expiry, or sender cancellation ends the invitation.
 3. **Cancel search.** The cancel action exits the queue.
-4. **Setup timeout and retry.** Online setup opens after the VS countdown and safety reminder. The initial readiness phase has a 60-second limit. During setup each player has 30 seconds of unpaused time. Green posture pauses that player's timer; losing it resumes the timer. A server-side 90-second hard limit bounds the setup phase. A timeout offers another search.
+4. **Setup timeout and retry.** After the safety reminder closes, the online VS screen counts down 3–2–1 and opens setup automatically. From match-found, the initial readiness deadline is 60 seconds until both cameras open. From that point each player has 30 seconds of unpaused time. Green posture pauses that player's timer; losing it resumes the timer. A server-side 90-second hard limit bounds the setup phase. A timeout offers another search.
 5. **Safety reminder.** “무리는 금물!” opens before setup with “알겠어요”. Online it dismisses after five seconds. Arcade waits for acknowledgement. The setting controls whether it repeats every match.
-6. **Weekly rankings.** Open 주간 랭킹 from the online exercise sheet. Results are separated by exercise and can be filtered to friends. The week starts Monday at 00:00 KST. Main online games award 10 for KO wins, 5 for other wins, 3 for draws, 1 for regular losses, and 0 for forfeits or disconnect losses. Only human players receive points in simulated matches.
+6. **Weekly rankings.** Open 주간 랭킹 from the online exercise sheet. Results are separated by exercise and can be filtered to friends. The week starts Monday at 00:00 KST. Main online games award 10 for KO wins, 5 for other wins, 3 for draws, 1 for regular losses, and 0 for forfeits or disconnect losses. Only human players receive points in simulated matches. A ranked result opens immediately. Its rank-change display uses a server-confirmed position when available. Friend and arcade results do not show a weekly rank change.
+7. **Clothing tip.** On the first tap of 온라인 대결 by an account created on this phone, a clothing tip appears before exercise selection. Acknowledging it opens the exercise sheet. Later taps, ordinary sign-ins, arcade and friend battles skip this tip.
 
 ### 5.3 Setting Up the Phone and Pose
 
@@ -152,7 +154,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
    - Then GymMouse tells me to allow the camera and offers a button that opens the phone's settings
 
 5. **Readable from where I exercise**
-   - Given the pose setup is shown on the battle screen (AI or online battle)
+   - Given the pose setup is shown on the battle screen (arcade rep battle or online battle)
    - When I am where the exercise is done (squat: about 2.5 m from the phone; push-up: about 1 m)
    - Then the hint of criteria 1–3 is a short two-line cue in large type with an icon (e.g., "폰을 더 / 세워요", "손이 / 안 보여요", "실루엣에 / 맞춰요", "그대로 / 멈춰요" with a hold bar, "준비 / 완료!") on a board above the camera view, with both players' ready chips ("나 · 세팅 중", "나 · 준비 완료") under it, so the cue covers nothing of my body; the names, clock and scores come back with the countdown. The camera area has a status frame: green when the pose is right, red when something must be fixed; a new cue waits until the one shown has been up for 600 ms, and the full sentence stays as the screen-reader label
    - From the countdown on, the frame is green for a counted rep and amber (Average) or red (no points) while a rep's sign is shown; the reject sign, the lines and the silhouettes are drawn larger and bolder, the camera shows no joint dots or skeleton (in the setup or the battle), and the squat round shows no line of text. How reps are judged does not change
@@ -175,7 +177,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 2. **Rejected rep**
    - Given a battle is running
    - When a rep is too shallow, or for push-ups my arms do not straighten, my shoulders tilt, my knees or belly are on the floor, or my arms never bend, or for squats I do not stand back up
-   - Then the rep is not counted and the reason appears at once (e.g., "Go lower", "Knees up", "Sit lower")
+   - Then the rep is not counted and the reason appears at once (e.g., "Go lower", "무릎을 바닥에서 떼요", "Sit lower"). A detected knee push-up adds zero valid reps and zero points, including during fever. The player sees the knee correction without an Average grade
 
 3. **Phone moved**
    - Given a battle is running
@@ -239,16 +241,17 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 3. **Feedback over time**
    - Given I have played several battles
-   - When I open "운동일지" from Home and choose a period and an exercise filter in the "전체" tab ("전체", "푸쉬업", "스쿼트" or "버티기")
+   - When I open "운동일지" from Home and choose a period and an exercise filter in the "전체" tab ("전체", "푸시업", "스쿼트" or "버티기")
    - Then I see the summary for the selected period and exercise in that tab, including locally saved holds when the hold filter is selected
 
 4. **Talking it over with my character**
-   - Given the game report of a battle with a form report is shown (AI or online battle, or a past battle opened from 기록보관소)
+   - Given the game report of a battle with a form report is shown (an arcade rep battle, an online battle, or a saved battle reopened from 운동일지)
    - When I tap "이야기 듣기" on the character card under the score row
    - Then my character goes through the battle one line at a time (the character I played in that battle; for a battle saved before this was kept, my current one): my counted reps against my latest 5 earlier battles of the exercise, my pace, the main form issue with its fix, and a praise; the lines are built by fixed rules from the battle's numbers, not by a language model
-   - At the end it asks for the next mission ("다음 판 미션, 뭐로 할까…?", in the character's own line ending) and offers two missions for my next battle of this exercise (one record mission, one weak-point mission) and "사양할래"; a picked mission is saved for my account and this exercise on this phone, "사양할래" removes it, and Back saves nothing. "건너뛰기" on the card goes straight to the mission question, and "자세 기록 표로 보기 ›" under the card opens the form feedback of criterion 2
-   - When I next choose this exercise, the mission is shown before and during the battle: a "미션!" sticker on the exercise's card (AI setup screen and online exercise sheet) and, on the AI setup screen, the mission row; "이번 판 미션!" with the mission on the VS screen; and in the battle a mission chip under the valid counts (e.g., "미션 12/20") and "미션 성공!" once when it is reached. The mission does not change the game's points
-   - In the next talk about this exercise, my character first recalls the mission set before that battle ("지난번 미션 기억나…?"), shows a result card with the mission's number beside this battle's ("성공!" or how many were missing), and then offers the next mission (the same again, a step up or an easier one, and "사양할래")
+   - “다음” advances one line. From the second line, “이전” revisits the immediately preceding line. The first line has no earlier line to revisit.
+   - The coach offers a record mission, a form mission, or “사양할래”. The selection is saved for this account and exercise on this phone. The next battle can show the chosen mission and its outcome without changing the score.
+   - The character ending follows a statement ending in *-다* or an instruction ending in *-라*. Questions keep their ordinary endings. For GYM마우스, the question is “다음 판 미션을 정할 차례다찍! 뭐로 할까?” and the farewell is “오늘 이야기는 여기까지다찍! 자세한 건 상세 리포트에서 볼 수 있어.”
+   - At the end, “돌아가기” returns to the result and “상세 리포트로” opens the detailed report. A player can also open “상세 리포트 보기” directly from the game report.
 
 ---
 
@@ -261,12 +264,12 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 1. **Archive**
    - Given I am logged in
    - When I tap "운동일지" on Home and open the "경기" tab
-   - Then I see my matches from newest to oldest, each with the opponent, exercise, date, my score and result ("승", "패", "KO승" or "무"); my personal best per exercise ("최고 220점", or "최고 32회" for a best without points) is on the exercise sheet and the AI setup screen
+   - Then I see battles and locally saved holds by date, newest first. A battle row identifies the opponent, exercise and outcome. A hold row opens its time, warnings and posture report.
 
 2. **A past battle**
    - Given the 경기 tab of 운동일지 is open
    - When I tap a match
-   - Then GymMouse opens that battle's game report, and "자세 기록 표로 보기" opens its saved form feedback
+   - Then GymMouse opens that battle's game report, and the “상세 리포트 보기” preview opens the detailed feedback for that match
 
 3. **Saving fails**
    - Given the server cannot be reached when a battle ends
@@ -311,7 +314,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 6. **Double score**
    - Given fever is on
    - When I complete a counted rep
-   - Then it earns twice the game points the same rep earns before fever and the health bar moves toward me accordingly; a rejected rep still earns no points, the same as before fever
+   - Then it earns twice the game points the same rep earns before fever and the health bar moves toward me accordingly; a shallow push-up with a measured elbow angle of 120° or less can earn Average (5 base points, 10 in fever) without adding a valid rep. Knee push-ups and other ungraded rejections remain at zero
 
 ---
 
@@ -321,8 +324,8 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 **Acceptance Criteria:**
 
-1. Open 아케이드 from 게임 시작. The map presents 24 stages across four floors, including boss encounters. Each stage states its exercise and star objectives.
-2. Rep stages use push-ups or squats and a stage-assigned opponent. Hold stages use a high plank or chair pose. A broken hold pauses credited time and warns the player. A second warning fails the attempt.
+1. Open 아케이드 from 게임 시작. The map presents 24 stages across four floors, including boss encounters. Each stage states its exercise and star objectives. Floor 1 uses the base rules. On floor 2 fever begins at 15 seconds, on floor 3 the combo bonus doubles and on floor 4 Excellent points double.
+2. Rep stages use push-ups or squats and a stage-assigned opponent. Hold stages use a high plank or chair pose. A broken hold pauses credited time and warns the player. A second warning ends the hold. The result keeps stars already earned for credited hold time. Finishing with zero stars leaves the stage uncleared.
 3. Results show stars and completion feedback. Completed stages and best stars persist locally. Hold results offer a detailed report and appear in the exercise archive.
 
 ### 5.10 Learning the Rules
@@ -341,7 +344,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 1. **Opening the tutorial**
    - Given I have just signed up, or I tap "?" on Home
    - When the tutorial opens
-   - Then the introduction explains online battles, weekly rankings, and arcade. The last page introduces the exercise archive, and "완료" returns me to Home
+   - Then the 24-page tutorial introduces online battles, weekly rankings and arcade. The last page shows where to find 운동일지 and reopen a past report, and "완료" returns me to Home
 
 2. **A battle and getting ready**
    - Given I go on from the first page
@@ -392,7 +395,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 1. **Sound**
    - Given 환경설정 is open
    - When I switch "효과음" off or on
-   - Then the music in the lobby and the battle and the hit sound of each counted rep stop or play from then on; music and hit effects share this control
+   - Then the music in the lobby and the battle and the hit sound of each counted rep stop or play from then on; music and hit effects share this control. The unused “음성 안내” toggle was removed
 
 2. **Safety reminder**
    - Given 환경설정 is open
@@ -408,12 +411,12 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 
 | Category | Requirement |
 |---|---|
-| Performance | On-device pose estimation (the ML Kit accurate model) must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. Measured 17–26 FPS on the 32 recordings of the AI evaluation set (S22, S23 Ultra, S26 FE, S947N). |
+| Performance | On-device pose estimation (the ML Kit accurate model) must run at 15 FPS or higher during setup and a battle on the Samsung Galaxy S22 and Galaxy S23. Earlier measurements on the 32 push-up recordings ranged from 17–26 FPS (S22, S23 Ultra, S26 FE, S947N). These measurements cover only the listed devices and exercise. |
 | Response Latency | The result of my own rep (score increase or rejection reason) must appear on screen within 300 ms after the rep is completed. |
 | Opponent Sync | The opponent's score and rep results must update on my screen within 1 second of their rep. |
-| Accuracy | For correct push-ups, the valid rep count must match a manual count with at least 90% accuracy, and at least 90% of intentionally incorrect reps must be rejected. Measured on the frozen 32-case set as M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80% ([Testing Documentation 5](Testing-Documentation#5-ai-module-testing)); first run 2026-11-03: M1 46.0%, M2 91.3%, M3 57.0%; after the 2026-11-03 tuning and with the Iteration 4 judge (2026-11-16, and re-run unchanged on 2026-11-18): M1 79.4%, M2 90.8%, M3 59.9%, so M1 and M3 are not met yet. A unified knee rule, a build option that is off by default, gave M1 81.0%, M2 87.4%, M3 63.3% on the same set (2026-11-18), so the normal build keeps the rule above. |
-| Privacy | Camera video and images never leave the device. Only joint coordinates, the chosen character, rep results with their grade and game points, and the form report (measurements and a few normalized poses) are sent to the server. |
-| Safety | The VS screen shows the reminder "무리하지 마세요" before the setup of every match (or only until it was seen once, if "매 경기 안전 안내" is off in 환경설정). A rep done with the form broken is never counted, and there is no reward for speed beyond the 1.5 s combo window. |
+| Accuracy | On the frozen 32-clip push-up set, the target for counting valid reps (M1) is 90%, for rejecting invalid reps (M2) 90%, and for giving the correct reason (M3) 80%. The November 28 battle judge at `d10d0dc` reached 52/63 (82.5%), 158/207 (76.3%) and 88/207 (42.5%) respectively. All three missed their targets. The battle path enables the MLP and knee evidence. [Evaluation and earlier results](Testing-Documentation#52-results) |
+| Privacy | Camera video and images stay on the phone. Online battles relay joint coordinates for live play. A saved form report may include derived measurements and selected normalized stick-figure poses. Height and weight are stored with consent. Recent eligible results inform simulated opponents’ skill estimates. Telemetry events and beta study exports exclude images and joint coordinates. |
+| Safety | The VS screen shows “무리는 금물!” with “숨이 차거나 아프면 바로 멈춰요.” before setup. The player can acknowledge it with “알겠어요”. The repeat setting controls future appearances. |
 | Security | All app–server traffic uses HTTPS and WSS. Passwords are stored on the server only as bcrypt hashes, and the login token is stored encrypted on the phone. |
 | Reliability | An online battle continues through a network drop of up to 10 seconds without losing either player's score. A match that could not be saved waits on the phone and is saved when the connection is back. |
 
@@ -433,7 +436,7 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 ## Iteration 5 release traceability
 
-This supplement describes the submitted release. Earlier acceptance criteria remain the reference for the frozen Cycle 2 UAT.
+The December 3 One Store beta used `4d9866b`. The December 4 documentation snapshot at `320f578` has the same app and server source. Cycle 2 was run on November 23 (`ad8a6f7`) using the criteria and screens in effect then. [Release comparison](https://github.com/snuhcs-course/swpp-2026-project-team-04/compare/4d9866b...320f578)
 
 | Feature | Release behaviour |
 | --- | --- |
@@ -443,6 +446,6 @@ This supplement describes the submitted release. Earlier acceptance criteria rem
 | Setup and safety | Online play enters setup after the VS countdown and safety notice. Player clocks pause at green readiness and resume when readiness is lost. After both cameras open, the server observes a 90-second maximum. Timeout explains who was unready and offers retry. |
 | Arcade | Rep-based battles and high-plank and chair-hold stages award stars and unlock later stages. Arcade does not contribute to online rank. |
 | Results and reports | Win, defeat and draw are visually distinct. The result card and exercise archive open the detailed report. Reports compare the current account's sessions. Coach dialogue supports replay of the previous line. |
-| Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Camera video and joint coordinates stay on device. |
+| Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Video stays on device. Live online pose relay and saved form reports use numeric pose data as described in section 6. Beta study records exclude joint coordinates. |
 
-[Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
+The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a real opponent first. The shipped main queue uses FIFO for live players and recent rep history for its fallback. The initial AI character-selection plan became the 24-stage arcade by November 25. The November 28 playtest informed the per-player setup clocks and knee correction. The December 2 review added the fallback nickname, removed the unused sound toggle and improved coach and archive navigation. [Team meeting decisions](Meeting-Logs) · [Merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) · [Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)

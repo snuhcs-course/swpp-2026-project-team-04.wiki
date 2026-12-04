@@ -37,6 +37,7 @@
 | Rev.2.6–2.10 | 2026-11-16 – 11-19 | Iteration 4: light theme, drawn characters, battle stage, game report, character's talk and missions, statistics, tutorial; figures redrawn |
 | Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
 | **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
+| Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
 
 # 2. System Design
 
@@ -231,7 +232,9 @@ The pose model is Google ML Kit Pose Detection, used as it is (accurate model, s
 
 All checks passing for 1.5 s makes the player ready; failing for 0.5 s clears it. There is no start button: 3 s after ready the round starts by itself (arcade) or the phone sends `match.ready` (online).
 
-**Online setup time.** Each player has 30 s of setup time, counted once both cameras are on. A player's clock stops while their pose is right (green) and runs again when it is not. The server also caps the whole setup at 90 s. If time runs out, the match is cancelled with no winner.
+**First main match after sign-up.** Before exercise selection, the play screen asks `ClothingTipViewModel` whether the current account signed up on this phone. `ClothingTipStore` keeps the per-account flag across app restarts. `ClothingTipDialog` explains that loose clothing can make pose detection harder. This one-time notice is separate from the repeatable VS safety reminder.
+
+**Online setup time.** The server allows 60 s from match-found while waiting for the two cameras to open. Once both are open, each player has 30 s of setup time. A player's clock stops while their pose is right (green) and runs again when it is not. The server also caps the whole setup at 90 s. If time runs out, the match is cancelled with no winner.
 
 **Phone moved during the round.** When the round starts, `PhoneTiltMonitor.lock()` stores the angle. A lean of 10° or more, or shaking over 1.2 rad/s, held for 0.4 s, flags the phone as moved. The sensors are read in Kotlin and sent over an event channel.
 
@@ -316,9 +319,9 @@ Every floor has the same order: fight · fight · hold (high plank) · fight · 
 
 **Game report (`ResultScreen`).** Opens with a victory, defeat, or draw scene, then shows the result, both scores, a preview card (score, counted and rejected reps), and the entries to the character's talk and the detailed report. After a ranked online battle, the rank ladder shows the weekly rank change.
 
-**Detailed report (`FeedbackScreen`).** `ReportMetrics` computes a form score from four axes: accuracy 30%, depth 25%, late-round hold 20%, left–right balance 15% (push-ups only). It also shows counted reps, estimated kcal and lifted weight (body weight from settings, or 65 kg), highlights, and the trend over recent battles of the same account. `FormAnalyzer` supplies the findings.
+**Detailed report (`FeedbackScreen`).** `ReportMetrics` computes a form score from the measured axes. The relative weights are 0.30 for accuracy, 0.25 for depth, 0.20 for late-round form and 0.15 for left–right balance (push-ups only). It divides by the sum of the weights actually measured. Tempo is excluded from this score. It also shows counted reps, estimated kcal and lifted weight (body weight from settings, or 65 kg), highlights, and the trend over recent battles of the same account. `FormAnalyzer` supplies the findings.
 
-**Character's talk (`CoachScreen`).** `CoachScript` builds every line by rules from the battle's numbers, never with a language model: last mission result → summary → pace → form → praise → a choice of two missions (or 사양할래). The user's character speaks; for a past battle, the character played in it. The chosen mission is stored per account and exercise (`GoalStore`) and shown before and during the next battle of that exercise.
+**Character's talk (`CoachScreen`).** `CoachScript` builds every line by rules from the battle's numbers, never with a language model: last mission result → summary → pace → form → praise → a choice of two missions (or 사양할래). The user's character speaks; for a past battle, the character played in it. The previous-line control is available after the first line. On the closing page, 돌아가기 returns to the game report and 상세 리포트로 opens its detailed feedback. The chosen mission is stored per account and exercise (`GoalStore`) and shown before and during the next battle of that exercise.
 
 **운동일지 (`HistoryScreen`).** Two tabs. 전체 summarizes a period (this week, month, all) for push-ups, squats, or holds. 경기 lists battles and holds by day, page by page; a row opens its report.
 
@@ -340,7 +343,7 @@ Every floor has the same order: fight · fight · hold (high plank) · fight · 
 
 ### 2.3.9 REST API
 
-Base URL `https://52.78.38.225/api`. All endpoints except sign-up, log-in, Google log-in, and `/health` need `Authorization: Bearer <JWT>` (valid 30 days). Errors come as `{"detail": ...}`.
+Base URL `https://52.78.38.225/api`. Authenticated app requests use a bearer JWT (valid 30 days). Sign-up, log-in, Google log-in and health are public. Internal server routes use the separate loopback and shared-secret checks described below. Errors come as `{"detail": ...}`.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -393,12 +396,12 @@ The owner reviews changes to their area. A change across areas goes through the 
 
 * **Woohyun Song:** arcade art, stage rules, screens, high-plank and chair holds, the user's character in holds; sign-in screens; defeat and draw scenes; friend battle UI; tutorial (24 pages); rankings design and rank ladder; UI refresh; report redesign; coach back button; safety notice.
 * **Jinyoung Park:** Google sign-in and body info; friends and friend battles; simulated opponents and skill matching, made-up nicknames; weekly rankings; matching load test; health check, off-host backup, failover rehearsal; clothing tip; app icon.
-* **Hyunwoo Song:** online setup timeout, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
+* **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)), recorded under Jinyoung Park in the team schedule. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
 * **Sangwoo Hahn (PM):** setup readiness; push-up depth grading and knee push-ups at 0 points; P10 protocol; ranking index; socket isolation; pose evaluation (P18); integration verification (P19); iteration report.
 
 ### 2.3.12 Privacy, security, and operations
 
-* **Privacy.** Camera frames, images, and audio never leave the phone. The network carries joint coordinates, rep events, scores, and form reports (numbers and stick-figure points). Height and weight are optional and stored only with consent.
+* **Privacy.** Camera frames, images, and audio never leave the phone. The network carries joint coordinates, rep events, scores, and form reports (numbers and stick-figure points). Height and weight are optional and stored only with consent. The six app telemetry events and the server battle-end event exclude joint coordinates. The beta study also excludes them from its exports.
 * **Accounts.** Passwords are bcrypt hashes; Google accounts have no password and are checked against Google's keys. The JWT is kept in Android secure storage.
 * **Transport and secrets.** The app uses only HTTPS and WSS. Server secrets live in an environment file, never in Git or the APK. `/internal/*` needs loopback, no forwarding header, and the shared secret.
 * **Trust.** The phone judges its own reps and the server trusts it; a modified app could send false reps (out of scope).
