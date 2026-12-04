@@ -35,6 +35,7 @@
 |Rev.2.15|2026-11-27|Iteration 5 P13 updates UAT-4 AC3 and 5.7 AC1 for 운동일지. Earlier UAT results retain the criteria in effect when tested.|
 | Rev.3.0 | 2026-12-04 | Update the current release requirements and UI for arcade, friends, rankings, Google sign-in, reports and setup. |
 | Rev.3.1 | 2026-12-04 | Align the release criteria with the recorded decisions on grading, matchmaking, the coach, the archive and the tutorial. Update the accuracy evidence and distinguish battle data from study data. |
+| Rev.3.2 | 2026-12-04 | The UAT key-story headers (5.4, 5.5, 5.6, 5.8, 5.11) name the criteria that changed after the 11-06 freeze and now describe the Iteration 5 release; the frozen wording used in UAT cycles 1–2 stays in Testing Documentation 6.3. New 5.14 lists each change with its date and wiki commit. 5.2 criterion 4 and the "Setup and safety" row give the setup deadlines as in the server code (60 s ready deadline until both setups open, 30 s per player paused while green, 90 s limit from both setups open). The "Online and friends" row says every main-queue search accepts a simulated opponent after 10 s. |
 
 ## 2. Project Abstract
 
@@ -120,7 +121,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 1. **Main matchmaking.** From 게임 시작, open 온라인 대결 and choose push-ups or squats. The server pairs waiting live players FIFO for that exercise. The client requests a fallback automatically in the main queue. If no live player is available after 10 seconds, the server assigns a simulated player based on the nearest per-exercise skill estimate. The match uses a generated nickname from the VS screen through the result and archive. The ordinary online screen shows the nickname without a separate AI badge.
 2. **Friend battle.** Open 친구와의 대전, add a friend using their nickname and tag, and invite them for the chosen exercise. The invited player can accept within one minute. Decline, expiry, or sender cancellation ends the invitation.
 3. **Cancel search.** The cancel action exits the queue.
-4. **Setup timeout and retry.** After the safety reminder closes, the online VS screen counts down 3–2–1 and opens setup automatically. From match-found, the initial readiness deadline is 60 seconds until both cameras open. From that point each player has 30 seconds of unpaused time. Green posture pauses that player's timer; losing it resumes the timer. A server-side 90-second hard limit bounds the setup phase. A timeout offers another search.
+4. **Setup timeout and retry.** After the safety reminder closes, the online VS screen counts down 3–2–1 and opens setup automatically. From match-found, a 60-second ready deadline applies until both phones have opened their setup cameras. Once both setups are open, each player has 30 seconds of setup time; it stops while that player's pose is green and runs again when the pose is lost. The server also ends the setup 90 seconds after both setups opened (three setup times) if the match has not started. A timeout cancels the match with no winner and offers another search.
 5. **Safety reminder.** “무리는 금물!” opens before setup with “알겠어요”. Online it dismisses after five seconds. Arcade waits for acknowledgement. The setting controls whether it repeats every match.
 6. **Weekly rankings.** Open 주간 랭킹 from the online exercise sheet. Results are separated by exercise and can be filtered to friends. The week starts Monday at 00:00 KST. Main online games award 10 for KO wins, 5 for other wins, 3 for draws, 1 for regular losses, and 0 for forfeits or disconnect losses. Only human players receive points in simulated matches. A ranked result opens immediately. Its rank-change display uses a server-confirmed position when available. Friend and arcade results do not show a weekly rank change.
 7. **Clothing tip.** On the first tap of 온라인 대결 by an account created on this phone, a clothing tip appears before exercise selection. Acknowledging it opens the exercise sheet. Later taps, ordinary sign-ins, arcade and friend battles skip this tip.
@@ -163,7 +164,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.4 Counting Only Fair Reps
 
-*UAT key story — UAT-2, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-2, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing)). Criterion 2 below was changed on 2026-12-04 and describes the Iteration 5 release; the frozen wording used in UAT cycles 1–2 is in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (see [5.14](#514-changes-to-uat-key-story-criteria-after-the-freeze))*
 
 **User Story:** As a beginner, I want only correct push-ups or squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
@@ -193,7 +194,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.5 Battling an Opponent in Real Time
 
-*UAT key story — UAT-3, criteria 1–4 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-3, criteria 1–4 and 5.2 criterion 1, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing)). Criterion 2 below and 5.2 criterion 1 were changed on 2026-12-04 and describe the Iteration 5 release; the frozen wording used in UAT cycles 1–2 is in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (see [5.14](#514-changes-to-uat-key-story-criteria-after-the-freeze))*
 
 **User Story:** As a user, I want to battle a real person online, starting and ending together and seeing each score right away, so that it feels like a real-time match.
 
@@ -223,7 +224,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.6 Result and Feedback
 
-*UAT key story — UAT-4, criteria 1–3, for push-ups and squats, frozen from 2026-11-06; criterion 2 revised for Iteration 5 on 2026-11-24 and criterion 3 on 2026-11-27 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-4, criteria 1–3, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing)). Criterion 2 below (changed 2026-11-24 and 2026-12-04) and criterion 3 (changed 2026-11-27) describe the Iteration 5 release; the frozen wording used in UAT cycles 1–2 is in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (see [5.14](#514-changes-to-uat-key-story-criteria-after-the-freeze))*
 
 **User Story:** As a beginner, I want to see who won and what to fix in my form after each push-up or squat battle, so that I improve next time instead of only counting reps.
 
@@ -280,7 +281,7 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ### 5.8 Game Points, the Health Bar and Fever Time
 
-*UAT key story — UAT-5, criteria 2, 4–6, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-5, criteria 2, 4–6, for push-ups and squats, frozen from 2026-11-06 ([test plan](Testing-Documentation#6-acceptance-testing)). Criterion 6 below was changed on 2026-12-04 and describes the Iteration 5 release; the frozen wording used in UAT cycles 1–2 is in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (see [5.14](#514-changes-to-uat-key-story-criteria-after-the-freeze))*
 
 **User Story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my score doubles, so that the battle feels like a game and stays exciting until the last second.
 
@@ -335,7 +336,7 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
 
 ### 5.11 Understanding the Game through the Tutorial
 
-*UAT key story — UAT-6, criteria 1–4, for push-ups and squats, frozen from 2026-11-06 and revised by the team on 2026-11-15 ([test plan](Testing-Documentation#6-acceptance-testing))*
+*UAT key story — UAT-6, criteria 1–4, for push-ups and squats, frozen from 2026-11-06 and revised by the team on 2026-11-15 ([test plan](Testing-Documentation#6-acceptance-testing)). Criterion 1 below was changed on 2026-12-04 and describes the Iteration 5 release; the 2026-11-15 wording used in UAT cycles 1–2 is in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (see [5.14](#514-changes-to-uat-key-story-criteria-after-the-freeze))*
 
 **User Story:** As a new user, I want a short tutorial that shows how a battle works, from getting ready to the report after it, so that I know what to do before my first battle.
 
@@ -407,6 +408,21 @@ Merged into 5.11: the rules are taught by the tutorial, which also opens again f
    - When I change my character, or tap "로그아웃" and confirm "로그아웃할까요?"
    - Then the new character is used from then on, or GymMouse logs me out and opens the log-in screen
 
+### 5.14 Changes to UAT key-story criteria after the freeze
+
+The UAT key-story criteria were frozen on 2026-11-06, and UAT cycles 1 (2026-11-16) and 2 (2026-11-23) used the frozen wording kept in [Testing Documentation 6.3](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) (UAT-6 with its 2026-11-15 revision). The criteria below were changed in this page afterwards and describe the Iteration 5 release; the cycle 1–2 results apply to the frozen wording. "Frozen" is the wording at wiki commit `9bf5444` (2026-11-22, start of Iteration 5).
+
+| Story / criterion | Frozen wording (short) | Release wording (short) | Changed (date, wiki commit) |
+|---|---|---|---|
+| UAT-3 / 5.2-1 | Pairs me with the player waiting longest for the same exercise; both nicknames on the match-found screen | FIFO pairing per exercise; with no live player after 10 s the server assigns a simulated opponent with a generated nickname | 2026-12-04, `b4dd65f`; reworded in `63662a4` |
+| UAT-2 / 5.4-2 | Rejected rep not counted, reason at once (e.g., "Go lower", "Knees up", "Sit lower") | Knee reason "무릎을 바닥에서 떼요"; a knee push-up adds zero valid reps and zero points, also in fever, without an Average grade | 2026-12-04, `63662a4` |
+| UAT-3 / 5.5-2 | A player not ready within 60 s cancels the match for both | Setup expires according to the server limits in 5.2 criterion 4 | 2026-12-04, `b4dd65f` |
+| UAT-4 / 5.6-2 | "자세 피드백 전체 보기"; top form issues each with one tip; per-rep record | No tip per issue and no per-rep record | 2026-11-24, `aab1393` |
+| | | Button "상세 리포트 보기" | 2026-12-04, `b4dd65f` |
+| UAT-4 / 5.6-3 | "기간별 통계" in 기록보관소; all records, this month or this week; per exercise average counted reps, date–reps graph and form-issue frequency | "운동일지" from Home; period and exercise filter (incl. "버티기") in the "전체" tab; summary for that period and exercise, incl. locally saved holds | 2026-11-27, `5ccb92a`; filter spelling in `63662a4` |
+| UAT-5 / 5.8-6 | A rejected rep still earns no points | A shallow push-up with an elbow angle of 120° or less can earn Average (5, 10 in fever) without a valid rep; knee push-ups and other ungraded rejections stay at zero | 2026-12-04, `63662a4` |
+| UAT-6 / 5.11-1 | First page: a 1:1 battle with push-ups or squats against a person or a bot; "완료" takes me to Home | 24-page tutorial introducing online battles, weekly rankings and arcade; last page shows 운동일지 and reopening a past report | 2026-12-04, `b4dd65f`; reworded in `63662a4` |
+
 ## 6. Non-Functional Requirements
 
 | Category | Requirement |
@@ -441,9 +457,9 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 | Feature | Release behaviour |
 | --- | --- |
 | Accounts | Google login supports new and returning users. New Google users select a nickname before signup. Height and weight are optional and editable in settings. |
-| Online and friends | Main-queue live players match FIFO within each exercise. After 10 seconds, an opted-in search can receive a simulated opponent of comparable skill with a generated nickname. Friend battles use a friend invitation and separate entry. |
+| Online and friends | Main-queue live players match FIFO within each exercise. The app sends `accept_virtual` with every main-queue search (not with friend battles), so a main-queue search that finds no live player within 10 seconds receives a simulated opponent of comparable skill with a generated nickname. Friend battles use a friend invitation and separate entry. |
 | Ranking | Weekly global and friend rankings are split by exercise. Weeks begin Monday at 00:00 KST. Eligible main-queue games award 10 for KO win, 5 for win, 3 for draw, 1 for ordinary loss, and 0 for a player forfeiting or disconnecting. Simulated players do not earn points. |
-| Setup and safety | Online play enters setup after the VS countdown and safety notice. Player clocks pause at green readiness and resume when readiness is lost. After both cameras open, the server observes a 90-second maximum. Timeout explains who was unready and offers retry. |
+| Setup and safety | Online play enters setup after the VS countdown and safety notice. From match-found, a 60-second ready deadline applies until both setup cameras open. After that each player has 30 seconds of setup time that pauses while that player's pose is green, and the server ends the setup 90 seconds after both setups opened if the match has not started. A timeout cancels the match with no winner, explains who was unready and offers retry. |
 | Arcade | Rep-based battles and high-plank and chair-hold stages award stars and unlock later stages. Arcade does not contribute to online rank. |
 | Results and reports | Win, defeat and draw are visually distinct. The result card and exercise archive open the detailed report. Reports compare the current account's sessions. Coach dialogue supports replay of the previous line. |
 | Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Video stays on device. Live online pose relay and saved form reports use numeric pose data as described in section 6. Beta study records exclude joint coordinates. |

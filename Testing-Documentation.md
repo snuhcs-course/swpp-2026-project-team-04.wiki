@@ -43,6 +43,7 @@
 |Rev.2.14|2026-11-19|Consistency fixes before the Iteration 4 submission: 3.1 Iteration 4 revision (PM Hyunwoo Song, Iteration 4 areas; the online battle row without avatars); 4.1 the avatar WebView marked as removed; 5.2 the `a9e6cd4` entry points to the confirmed labels of the `7680df6` entry; UAT-4 criterion 3 and procedure step 4 name the current place of the statistics (display wording only; the acceptance criteria are unchanged); 6.4 cycle 1 build commit and phones, the testers' teams, a 95 % interval for the acceptance rate, and the larger squat text and status frame marked done in Iteration 4 (#73, #77)|
 |Rev.2.15|2026-12-04|Iteration 5 ownership, CI and server verification, battle-judge replay, UAT cycle 2 and alpha/beta plan and results.|
 |Rev.2.16|2026-12-04|Document the five alpha tasks, the November 28 beta protocol and cohort boundaries. Cross-reference the December 2 decisions and the beta-build replay.|
+|Rev.2.17|2026-12-04|7.2: P24 closeout scoped to the alpha and telemetry baseline; beta criteria status table (all pending, beta 12/7–11); alpha 15/15 stated as self-reported. 5.2: frozen-set over-counting (107 vs 63 counted reps, 6 / 130 extra events, 1,385 vs 630–1,125 base points) and the in-sample caveat. 4.2: Iteration 5 coverage image caption corrected (numbers come from CI run 47057535959); integration row split into automated dummy-input run, S22 debug-build manual check and not-verified items. 6.4: cycle 2 had one tester sheet whose device field reads "?"|
 
 # 2. Overview
 
@@ -344,11 +345,15 @@ On Windows, 6,137 Flutter tests passed, four timing-sensitive cases failed and t
 
 **Reproduce.** In `gymrats_app/`, run `flutter analyze`, `flutter test`, and the per-file coverage jobs in [the CI workflow](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/.github/workflows/tests.yml). In `server/`, run `python -m pytest --cov` under Linux/WSL. The [P19 integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) records the exact commands and environment.
 
-![Iteration 5 CI coverage artifact](images/testing/iter5-ci-coverage-4d9866b.png)
+The layer percentages in the table above come from the CI run on `4d9866b` ([GitHub Actions run 47057535959](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959)), which is the evidence for them. Hit/found line counts per layer are not recorded on this page. The image below is the top of the per-layer coverage report from that run. It shows only the list of input coverage files; the layer table is below the captured area, so the image does not show the numbers.
+
+![Top of the Iteration 5 per-layer coverage report (CI on 4d9866b): input-file list only, layer table not captured](images/testing/iter5-ci-coverage-4d9866b.png)
 
 | Further validation | Result | Scope |
 | --- | --- | --- |
-| App and WebSocket integration | 348 serial dummy-input cases passed. On the S22, an existing session opened, main-match setup timed out, ranking tabs switched, the friends empty state and invite form loaded, and a saved detailed report reopened from the archive. The local server completed a simulated round through final outcome. | Fresh Google sign-in, a two-phone invitation and a newly camera-scored round were outside this run. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
+| App and WebSocket integration (a): automated dummy-input run | 348 Flutter tests passed in one serial run (`--concurrency=1`) on the `4d9866b` runtime code. The battle server ran on loopback. Account flows used the fake authentication repository and Google provider; pose setup used fixed landmarks; the online match ran through final scores and outcome with synthetic poses and submitted rep events; friend, arcade, result and archive tests used test accounts, fixtures or repositories. | Dummy input only: no real camera, no real Google sign-in, no production match. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
+| App and WebSocket integration (b): manual check on one phone | Galaxy S22 (SM-S901N, Android 13), **debug** build of `4d9866b`, already signed-in session. Observed: cold start; the existing authenticated session opened; main push-up matchmaking reached the safety notice and camera permission and entered the setup window; letting preparation expire showed the cancellation screen with the local player unready and rematch / return-home actions; the ranking showed overall and friends tabs and switched exercises; the friend screen loaded its empty state and invite form; a prior AI push-up match reopened from the archive with its game report and detailed form analysis. | One phone, debug build, existing session. Confirming the P17 events from these flows is pending. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
+| App and WebSocket integration (c): not verified in Iteration 5 | Not run | A fresh Google sign-in; a friend invitation across two phones; a live match between two phones; a new camera-scored round; the store-signed build (the phone check used the debug build). A successful rematch and a disconnect during play are also pending. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
 | Dart WebSocket server load | 200 concurrent synthetic clients, 600/600 client rounds completed across 301 distinct matches, p50 3 ms and p99 1.61 s real-opponent wait on the team host. | Isolated loopback test with a separate server process. [Load report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/matchmaking-load.md) |
 | API and battle server recovery | The November 28 drill verified service restarts and an isolated restore. On November 29 the team restored an off-host bucket copy and verified login and history. The replacement-instance drill reached external connectivity in 4 min 27 s, approximately 24 min including snapshot creation. | Used a replacement IP. Production IP transfer and reconnect from an already installed app remain unverified. [Recovery report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/server-failover.md) |
 
@@ -391,6 +396,10 @@ Plan committed before the first run: the evaluation plan and the README in the e
 | M1 · Valid motion counted | ≥90% | 52/63 (82.5%) | Fail |
 | M2 · Invalid motion uncounted | ≥90% | 158/207 (76.3%) | Fail |
 | M3 · Exact rejection reason | ≥80% | 88/207 (42.5%) | Fail |
+
+**Over-counting on the frozen set.** The replay emitted 107 counted reps where the labels expect 63, and 1,385 base points where the labels give an expected range of 630–1,125. The scorer aligns each clip's labelled reps with the emitted events by minimum edits; 6 extra valid events and 130 extra rejected events had no labelled partner and are kept out of the M1–M3 denominators. The counts and points above include every emitted event, extras included.
+
+**In-sample caveat.** The model and thresholds were previously developed or inspected on related data. These results describe these recordings only: there was no new training, and they are not an unseen-person estimate or a live-camera validation.
 
 M2 fell below its target after passing in Iteration 4. Across the supplemental recordings, all ten knee push-ups earned zero points. Six of ten incomplete-extension push-ups were **incorrectly counted**, and 11/20 valid squats counted. The full replay covered 48 recordings and 350 labelled reps. The runner and scoring-boundary checks passed; the frozen-set targets above still failed. P19 repeated the 48-clip replay on the beta build on December 4. It again recorded zero points on both knee clips, six counted incomplete extensions and 11/20 valid squats. The M1–M3 table above reports the November 28 run. [Beta-build verification](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md) [Method, per-clip results and reproduction command](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md)
 
@@ -702,6 +711,8 @@ Praised: the characters, the clean design, and the battles being fun even when t
 
 The available [Cycle 2 workbook](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit) contains one populated tester tab. It records **28/28 Accepted**, three minor observations, and mean satisfaction **4.89/5**. The linked classroom APK is the `ad8a6f7` build. The plan expected two testers; the available workbook supports a single-tester result.
 
+**Deviation from 6.1.** 6.1 and the cycle 2 plan call for two testers on the Galaxy S22 and S23. The submitted workbook (`team4-iter5-uat.xlsx`) has one tester sheet, `test1`, and its Testing Device field (cell C3) reads "?". Which phone cycle 2 ran on is therefore not recorded.
+
 | Story | Recorded result | Verdict |
 | --- | ---: | --- |
 | UAT-1 Phone and pose setup | 6/6 | Pass on the recorded run |
@@ -762,7 +773,7 @@ The worksheet used the earlier “AI 1v1” menu wording for S2 and S3. The rele
 
 ## 7.2 Results and follow-up
 
-Three alpha respondents completed **15/15** scenario entries (8 unaided, 2 with difficulty, 5 without an aid classification).
+**November 30 alpha.** The three alpha respondents marked all **15/15** scenario entries (3 testers × 5 tasks) as completed: 8 unaided, 2 completed with difficulty, and 5 completed without an aid classification. These are the participants' self-reported completion statuses. They do not establish that every acceptance detail of each scenario passed, and they do not tie any P17 production event to these participants. They are separate from the beta's criterion on unaided first online pose setup.
 
 | Observation | Triage | Follow-up |
 | --- | --- | --- |
@@ -775,4 +786,15 @@ Three alpha respondents completed **15/15** scenario entries (8 unaided, 2 with 
 
 The December 2 review led to four changes in the beta build: generated opponent nicknames ([A21](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139)), removal of the unused voice toggle ([A22](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134)), previous-line navigation in the coach dialogue ([A23](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/135)) and an archive page at the end of the tutorial ([A24](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136)). For tutorial telemetry, compare last-page positions only within the same page numbering. A24 made 운동일지 page 24 and moved completion to that page.
 
-**December 4 closeout.** The team schedule and [merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) record 59/59 tasks completed and P24 closed on December 4. External participant results for December 7–11 were still pending. The alpha self-reports, production baseline and recorded-motion replay above each have their own denominator.
+**December 4 closeout.** The team schedule and [merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) record 59/59 tasks completed and P24 closed on December 4. **P24 as closed on December 4 covers the November 30 alpha and the production telemetry baseline only. The external beta has not run:** four external Android users, one recruited by each team member, test the One Store build of `4d9866b` from December 7 to 11, so no beta criterion has a result yet. The alpha self-reports, production baseline and recorded-motion replay above each have their own denominator, and none of them stands in for a beta criterion.
+
+**Beta success criteria — status on 2026-12-04**
+
+| Criterion (7.1) | Data each will use | Status |
+| --- | --- | --- |
+| First online pose setup: at least 3 of 4 testers finish without help | Tester code, device and build, first attempt, whether help was given | Pending (runs 12/7–11) |
+| Main matchmaking: at least 3 testers and at least 8 attempts; at least 85% find an opponent (simulated opponents count as found); median wait of successful searches at most 15 s | Search starts as the denominator, matched to consented accounts and attempt IDs; each attempt counted once; ends not observed recorded separately | Pending (runs 12/7–11) |
+| Feedback during exercise: at least 3 of 4 testers understand and act on an in-round cue | Task records and the follow-up questions | Pending (runs 12/7–11) |
+| Rep counts: at least 3 of 4 testers within one rep of their own count in both push-ups and squats | Observed count and the app's count, for each exercise | Pending (runs 12/7–11) |
+
+After December 11, the numerator, denominator and missing values of each criterion are recorded here.

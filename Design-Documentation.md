@@ -38,6 +38,7 @@
 | Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
 | **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
 | Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
+| Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
 
 # 2. System Design
 
@@ -234,7 +235,7 @@ All checks passing for 1.5 s makes the player ready; failing for 0.5 s clears it
 
 **First main match after sign-up.** Before exercise selection, the play screen asks `ClothingTipViewModel` whether the current account signed up on this phone. `ClothingTipStore` keeps the per-account flag across app restarts. `ClothingTipDialog` explains that loose clothing can make pose detection harder. This one-time notice is separate from the repeatable VS safety reminder.
 
-**Online setup time.** The server allows 60 s from match-found while waiting for the two cameras to open. Once both are open, each player has 30 s of setup time. A player's clock stops while their pose is right (green) and runs again when it is not. The server also caps the whole setup at 90 s. If time runs out, the match is cancelled with no winner.
+**Online setup time.** The server allows 60 s from `match.found` (`readyTimeoutMs`) for both setup cameras to open (`match.setup`). This deadline applies only until both setups are open; if it passes first, the match is cancelled with `ready_timeout`. Once both setups are open, each player has 30 s of setup time (`battleSetupTimeout`). A player's clock runs only while that player is not green or ready, and stops while they are. If either player's clock runs out before the match starts, the match is cancelled with `setup_timeout`. The server also cancels the match with `setup_timeout` if it has not started 90 s after both setups opened (`setupLimitMs` = 3 × the setup time), even when both clocks are paused. A cancelled match has no winner.
 
 **Phone moved during the round.** When the round starts, `PhoneTiltMonitor.lock()` stores the angle. A lean of 10° or more, or shaking over 1.2 rad/s, held for 0.4 s, flags the phone as moved. The sensors are read in Kotlin and sent over an event channel.
 
@@ -267,7 +268,7 @@ The full message contract (fields, error codes, edge cases) is the battle protoc
 **Matching.**
 
 * **Main queue.** Real players in the same exercise queue are paired at once, first come first served.
-* **Simulated opponent.** If a player who sent `accept_virtual: true` waits 10 s, the server starts a match with a simulated player. Its strength copies the account whose skill estimate is closest; its nickname is made up. The server plays it through setup, ready, reps, and the same end rules, so the phone uses the normal online flow. Only the real player's result is saved.
+* **Simulated opponent.** If a player who sent `accept_virtual: true` waits 10 s (the app sends it on every main-queue search, not on friend battles, so players do not opt in), the server starts a match with a simulated player. Its strength copies the account whose skill estimate is closest; its nickname is made up. The server plays it through setup, ready, reps, and the same end rules, so the phone uses the normal online flow. Only the real player's result is saved.
 * **Skill estimate.** Per exercise, the median valid reps of the latest 5 countable battles (online, arcade, or older AI battles). A KO of 10 s or more is scaled to 30 s; shorter KOs and forfeits are skipped. No history means the average of all players, or 9.
 * **Friend battle.** `queue.join` with `friend_id` is paired only with that friend, who must name this player back. It never gets a simulated opponent and never counts for the ranking.
 
@@ -275,8 +276,8 @@ The full message contract (fields, error codes, edge cases) is the battle protoc
 |---|---|
 | Battle length | 30 s, timed by the server |
 | Start countdown | 3 s after both players are ready |
-| Ready deadline | 60 s after `match.found` (for a setup that never opens) |
-| Setup time | 30 s per player, paused while green; 90 s cap |
+| Ready deadline | 60 s after `match.found`; applies only until both setups are open (cancel reason `ready_timeout`) |
+| Setup time | From both setups open: 30 s per player, running only while that player is not green; match cancelled (`setup_timeout`) if not started 90 s after both setups opened |
 | Simulated opponent wait | 10 s |
 | Reconnect grace | 10 s (the clock keeps running) |
 | Heartbeat | `session.ping` every 5 s; 15 s of silence means disconnected |
@@ -396,7 +397,7 @@ The owner reviews changes to their area. A change across areas goes through the 
 
 * **Woohyun Song:** arcade art, stage rules, screens, high-plank and chair holds, the user's character in holds; sign-in screens; defeat and draw scenes; friend battle UI; tutorial (24 pages); rankings design and rank ladder; UI refresh; report redesign; coach back button; safety notice.
 * **Jinyoung Park:** Google sign-in and body info; friends and friend battles; simulated opponents and skill matching, made-up nicknames; weekly rankings; matching load test; health check, off-host backup, failover rehearsal; clothing tip; app icon.
-* **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)), recorded under Jinyoung Park in the team schedule. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
+* **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)); the team schedule lists both Jinyoung Park and Hyunwoo Song as Worker for P12. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
 * **Sangwoo Hahn (PM):** setup readiness; push-up depth grading and knee push-ups at 0 points; P10 protocol; ranking index; socket isolation; pose evaluation (P18); integration verification (P19); iteration report.
 
 ### 2.3.12 Privacy, security, and operations
