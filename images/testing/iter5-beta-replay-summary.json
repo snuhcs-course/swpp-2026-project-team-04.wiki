@@ -1,0 +1,55 @@
+{
+  "date_kst": "2026-12-04",
+  "release_commit": "4d9866b2e1983fbbb709138f7e768632bd67d8e7",
+  "source": "2026-12-04-iter5-pose-evaluation.json",
+  "summaries": {
+    "nov18-pushUp": {
+      "m1": 0.9,
+      "m2": 0.7,
+      "m3": 0.36666666666666664,
+      "normal": 10,
+      "normalCounted": 9,
+      "incorrect": 30,
+      "incorrectNotCounted": 21,
+      "rightReason": 11,
+      "explicitRejected": 21,
+      "missedIncorrect": 0,
+      "extraCounted": 0,
+      "extraRejected": 6,
+      "pendingCases": 0,
+      "scoredCases": 8
+    },
+    "nov18-squat": {
+      "m1": 0.55,
+      "m2": 1.0,
+      "m3": 0.5,
+      "normal": 20,
+      "normalCounted": 11,
+      "incorrect": 20,
+      "incorrectNotCounted": 20,
+      "rightReason": 10,
+      "explicitRejected": 13,
+      "missedIncorrect": 7,
+      "extraCounted": 0,
+      "extraRejected": 0,
+      "pendingCases": 0,
+      "scoredCases": 8
+    },
+    "frozen-pushUp": {
+      "m1": 0.8253968253968254,
+      "m2": 0.7632850241545893,
+      "m3": 0.4251207729468599,
+      "normal": 63,
+      "normalCounted": 52,
+      "incorrect": 207,
+      "incorrectNotCounted": 158,
+      "rightReason": 88,
+      "explicitRejected": 158,
+      "missedIncorrect": 0,
+      "extraCounted": 6,
+      "extraRejected": 130,
+      "pendingCases": 0,
+      "scoredCases": 32
+    }
+  }
+}

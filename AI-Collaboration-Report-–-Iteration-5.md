@@ -11,7 +11,7 @@ Compiled by PM Sangwoo Hahn (Sangwoo-Hahn) from the four member records and inpu
 | Hyunwoo Song (hyun-1210) | Claude Code (Opus 5.5) and a read-only reviewer: setup timeout, telemetry, account-scoped exercise archive, reports. | [Report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/hyun-1210.md) |
 | Woohyun Song (g1fted13) | Claude Code (Opus 5.5), its read-only reviewer, and Claude Design: arcade stages and artwork, tutorial and result UI. | [Report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/g1fted13.md) |
 
-People chose scoring and design rules, approved shared-file exceptions, ran device checks and made merge decisions; GitHub Codex reviews gave SHA-specific feedback. AI was deliberately not used for product rules such as Jinyoung's skill-estimate rule, real-players-first and wait times, or for choosing where failover rehearsals ran (his report). Members did not record time saved; the team schedule's Metrics sheet records 91.05, 142.9, 69 and 76.62 agent hours (박진영, 송우현, 송현우, 한상우) and 118.85 human hours in Iteration 5.
+Jinyoung chose the matching rule and failover rehearsal environment. Hyunwoo spotted missing bars on his phone despite passing widget tests and dropped the endurance index after a 30-second round scored 54 against a 14-second KO. Woohyun chose safety-notice design A over Claude’s B and checked the release on a Galaxy S26+. The four reports give no measured hours saved. The schedule lists 91.05, 142.9, 69 and 76.62 agent hours (Jinyoung, Woohyun, Hyunwoo, Sangwoo) and 118.85 human hours; some entries are estimates.
 
 ## 2. Prompt history
 
@@ -53,7 +53,7 @@ One representative input per member, verbatim.
 
 ## 4. Errors and detection
 
-In P20, Claude inferred an early server exit from a process-name filter; a later port collision revealed the still-running server, invalidating two runs (cost: about 10 minutes, per Jinyoung's report). A reviewer caught lifetime-average CPU presented as a five-second sample; the report was recomputed from timed samples. In #112, Codex's wrong result-payload assertion was exposed by a failing test and corrected to the actual fields; no cost was recorded for these two.
+In P20, Claude inferred an early server exit from a process-name filter; a later port collision revealed the still-running server, invalidating two runs (cost: about 10 minutes, per Jinyoung's report). A reviewer caught lifetime-average CPU presented as a five-second sample; the report was recomputed from timed samples. In #112, Codex's wrong result-payload assertion was exposed by a failing test and corrected to the actual fields; neither error has a recorded time cost. The missing chart bars cost Hyunwoo one rebuild and reinstall.
 
 ## 5. Revisions
 
