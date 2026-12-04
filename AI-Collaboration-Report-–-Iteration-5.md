@@ -1,6 +1,6 @@
 # AI Collaboration Report: Iteration 5 (2026-11-21 ~ 2026-12-04)
 
-Evidence through 2026-12-04 KST, compiled by PM Sangwoo Hahn (Sangwoo-Hahn) from the four member records and input-only logs: 21 selected Codex inputs (PM) and 153, 203 and 257 Claude Code inputs exported with the course Session Exporter. **Full input prompts:** [Prompt Log](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log).
+Compiled by PM Sangwoo Hahn (Sangwoo-Hahn) from the four member records and input-only logs: 21 selected Codex inputs (PM) and 153, 203 and 257 Claude Code inputs exported with the course Session Exporter. **Full input prompts:** [Prompt Log](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log).
 
 ## 1. Where AI was used
 
@@ -11,7 +11,7 @@ Evidence through 2026-12-04 KST, compiled by PM Sangwoo Hahn (Sangwoo-Hahn) from
 | Hyunwoo Song (hyun-1210) | Claude Code (Opus 5.5) and a read-only reviewer: setup timeout, telemetry, account-scoped exercise archive, reports. | [Report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/hyun-1210.md) |
 | Woohyun Song (g1fted13) | Claude Code (Opus 5.5), its read-only reviewer, and Claude Design: arcade stages and artwork, tutorial and result UI. | [Report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/ai-collaboration/iteration-5/g1fted13.md) |
 
-People chose scoring and design rules, approved shared-file exceptions, ran device checks and made merge decisions; GitHub Codex reviews gave SHA-specific feedback.
+People chose scoring and design rules, approved shared-file exceptions, ran device checks and made merge decisions; GitHub Codex reviews gave SHA-specific feedback. AI was deliberately not used for product rules such as Jinyoung's skill-estimate rule, real-players-first and wait times, or for choosing where failover rehearsals ran (his report). Members did not record time saved; the team schedule's Metrics sheet records 91.05, 142.9, 69 and 76.62 agent hours (박진영, 송우현, 송현우, 한상우) and 118.85 human hours in Iteration 5.
 
 ## 2. Prompt history
 
@@ -29,7 +29,7 @@ One representative input per member, verbatim.
 > t=1150으로 바꿔. 디자이너가 11/28에 SPEC 4절(v1.2)과 디자인 원본(TutShotOnline 기본값)도 1150으로 고쳤어. 그러니 progress.md와 PR 본문에는 '원본에서 벗어남'이 아니라 '11/28 SPEC 수정: 960은 바닥 순간 10ms 뒤라 GOOD이 거의 안 보이던 원본 오류'로 적어. 나머지 절차(새 커밋 하나, push, push 후 검증, @codex review 재요청)는 네가 제안한 대로 진행해.
 
 - Decision: t 960 → 1150 per the designer's SPEC v1.2, recorded as a SPEC correction, not a deviation; the agent's proposed follow-up steps were kept.
-- Result: A12 tutorial redesign [#110](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/110), final `eda5256`; at 14:45 he asked to resolve the earlier review and check a new Codex comment.
+- Result: A12 tutorial redesign [#110](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/110), final `eda5256`.
 
 **[Hyunwoo Song](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#hyunwoo-song) · 11-23 13:20**
 
@@ -48,17 +48,25 @@ One representative input per member, verbatim.
 ## 3. What worked
 
 - Codex connected recorded landmarks, runtime judge and scorer in [P18 #116](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/116), exposing the gap between regression pass and judgement accuracy across 48 recordings.
-- [#112](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/112) paired a narrow send guard with a test keeping the unaffected match running. [P19 #140](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/140) consolidated CI, device observations, local match results and a separately labelled dummy-input run.
-- [P20 #111](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/111) separated load and skill-index benchmarks, measuring queue delay and data-processing cost independently.
+- [#112](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/112) paired a narrow send guard with a test keeping the unaffected match running.
+- [P20 #111](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/111) measured queue delay and data-processing cost separately.
 
 ## 4. Errors and detection
 
-In P20, Claude inferred an early server exit from a process-name filter; a later port collision revealed the still-running server, invalidating two runs. A reviewer caught lifetime-average CPU presented as a five-second sample; the report was recomputed from timed samples. In #112, Codex's wrong result-payload assertion was exposed by a failing test and corrected to the actual fields.
+In P20, Claude inferred an early server exit from a process-name filter; a later port collision revealed the still-running server, invalidating two runs (cost: about 10 minutes, per Jinyoung's report). A reviewer caught lifetime-average CPU presented as a five-second sample; the report was recomputed from timed samples. In #112, Codex's wrong result-payload assertion was exposed by a failing test and corrected to the actual fields; no cost was recorded for these two.
 
 ## 5. Revisions
 
-The PM changed the knee-rep policy from +5 to 0 across scorer, tutorial expectation and online score reconciliation ([Knee scoring](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/94)). In [P12 #86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86), review required the global deadline before both cameras opened and the setup deadline afterwards; the revision applied this to periodic checks and requests, with boundary regressions.
+PM, 11-27, P10 protocol handoff ([Prompt Log](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#sangwoo-hahn-pm)). Before:
+
+> docs/iteration-2-protocol.md에 새 메시지를 추가해 줘. 내 범위 밖 파일이야.
+
+After:
+
+> docs/iteration-2-protocol.md에 accept_virtual과 결과의 simulated 선수 추가 부탁해.
+
+Why it worked: naming the exact fields removed the agent's guesswork about which messages to add.
 
 ## 6. Manual changes and next iteration
 
-The cited P12/P14/P17 edits and several arcade steps record no manual code edits; PM and load-test logs separate human decisions and checks from agent edits. No code edit is attributed without a member's record. Next: record the intended invariant before prompting, verify run environment and review SHA, and keep real-device evidence separate from simulated inputs.
+The cited P12/P14/P17 edits and several arcade steps record no manual code edits. Next: record the intended invariant before prompting, verify run environment and review SHA, and keep real-device evidence separate from simulated inputs.
