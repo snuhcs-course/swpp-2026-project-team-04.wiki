@@ -17,13 +17,31 @@ People selected scoring and design rules, approved shared-file exceptions, perfo
 
 ## 2. Prompt history
 
-Representative instructions, quoted from the linked member logs:
+One representative input from each member’s log. The wording follows the input log.
 
-- Sangwoo-Hahn, 11/24: “무릎대고 푸쉬업하면 +5점 주던거 +0점으로 바꿔줘. PR 머지까지 진행해줘.”
-- hyun-1210, 11/25: “남겨둬 그러면” (decision to retain the screen-reader announcement).
-- g1fted13, 11/23: “이건 Iteration 5 하네스의 로컬 설정만 고치는 작업이야. 브랜치는 바꾸지 말고 코드도 아직 쓰지 마.”
+**[Sangwoo Hahn](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#sangwoo-hahn-pm) · 11-28**
 
-The individual logs retain the fuller context, including the sign-in scope changes for ishlove77. This summary links the existing input-only logs without copying their session identifiers, personal paths, access links, or raw transcripts.
+> P20에서 내 후속으로 남긴 대전 서버의 닫힌 소켓 예외도 지금 고쳐줘. 한 명의 연결이 끊겨도 다른 경기는 계속되는지 테스트하고, PR 올려서 Codex 리뷰랑 CI 통과하면 머지해줘.
+
+Tests fault isolation by requiring an unrelated match to continue after a disconnect.
+
+**[Woohyun Song](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#woohyun-song) · 11-28 14:12**
+
+> t=1150으로 바꿔. 디자이너가 11/28에 SPEC 4절(v1.2)과 디자인 원본(TutShotOnline 기본값)도 1150으로 고쳤어. 그러니 progress.md와 PR 본문에는 '원본에서 벗어남'이 아니라 '11/28 SPEC 수정: 960은 바닥 순간 10ms 뒤라 GOOD이 거의 안 보이던 원본 오류'로 적어. 나머지 절차(새 커밋 하나, push, push 후 검증, @codex review 재요청)는 네가 제안한 대로 진행해.
+
+Ties a concrete animation frame to the visual defect, the revised design specification, and post-change verification.
+
+**[Hyunwoo Song](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#hyunwoo-song) · 11-23 13:20**
+
+> 그럼 p6오기전에 못하네. 텔레멘트리는. 다른 것들부터 해야하는 방식으로? 그럼 너가 인지하고 있는 작업순서가 지금 어떻게 되지? 그리고 p13이나 p15는 바로 고치지말고 시안을 artifact로 후보 나눠서 보여줘
+
+Surfaces the telemetry dependency and asks for design alternatives before changing the archive or report flow.
+
+**[Jinyoung Park](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log#jinyoung-park) · 11-27 00:11**
+
+> 유져의 실력 추정치는 최근 5개의 경긱 각가을 평균을 구하고 그것의 median으로 해서 평가를 좀 해줘. 그리고 그 user의 닉네임이 배틀시에 떠야함. 내 생각에는 그렇게 구한 실력추정치를 저장해 놓은 자료구조를 만들고 실제 어떤 유저가 배틀 시에는 실력추정치에 가장 가까운 실력추정치의 유저의 가상 플레어가 뜨도록. 또한 현 플레이어의 실력 추정치도 최근 5개의경기 median 이용.
+
+Specifies a recent-match median, a reusable skill index, and nearest-skill selection for a simulated opponent.
 
 ## 3. What worked
 
