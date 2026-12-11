@@ -395,6 +395,19 @@ Plan committed before the first run: the evaluation plan and the README in the e
 
 ## 5.2 Results
 
+#### Iteration 5 push-ups with two reporting categories
+
+The November 18 supplemental set contains eight push-up clips (four per recorder, five repetitions per clip). This post-hoc analysis uses the [P18 per-clip replay](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md). It groups both the reference and predicted reasons: belly contact with knees down, and incomplete arm extension with insufficient depth. Counted repetitions retain their original verdict. The original exact-reason M3 remains the benchmark for the shipped judge.
+
+| Metric | Original reasons | Two categories |
+|---|---:|---:|
+| M1: valid repetitions counted | 9/10 (90.0%) | 9/10 (90.0%) |
+| M2: invalid repetitions uncounted | 21/30 (70.0%) | 21/30 (70.0%) |
+| M3: rejection reason matches the reference | 11/30 (36.7%) | 20/30 (66.7%) |
+
+Of the 30 invalid repetitions, the grouped reasons matched on 10/10 knee, 7/10 belly and 3/10 incomplete-extension repetitions. Grouping adds nine matches (+30.0 percentage points) without changing any app verdict. There were no clips labelled insufficient depth in this subset.
+
+
 #### Large-scale web-video benchmark · push-up judge, Iteration 3 → Iteration 5
 
 *Measured on November 15–16, 2026. The nine-class judge used `d866b45`. The shipped Iteration 4 row uses the calibrated judge after the November 16 lockout correction ([`327a9ff`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/327a9fff81e9d66c8a80550592ad317aff20db56/docs/iteration-4/pushup-span-benchmark.md)). The MLP results come from the same week’s span-benchmark study. All rows use the same labels and held-out split.*
