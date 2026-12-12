@@ -566,15 +566,9 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 
 ## 9. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
-|Version|Date|Description|
-|-------|----|-----------|
+| Version | Date | Description |
+| --- | --- | --- |
 | Rev.3.8 | 2026-12-13 | Organize requirements and screen references around player tasks. Link the six classroom acceptance stories to their frozen criteria and later release wording. |
-
-<details>
-<summary>Previous versions</summary>
-
-|Version|Date|Description|
-|-------|----|-----------|
 | Rev.3.7 | 2026-12-04 | Section 7 records the friend-code error messages and the retry or settings action shown when camera permission is denied during a hold stage. |
 | Rev.3.6 | 2026-12-04 | Match the screen-flow caption, lead label and fever chip to the app. Mark English UI translations and clarify the scope of #134. |
 | Rev.3.5 | 2026-12-04 | Section 7 links release-specific behaviour to 5.14 and documents unavailable inputs, cancellation and retry from the release source. |
@@ -603,5 +597,3 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 |Rev.1.2|2026-10-07|Added user interface requirements (wireframe and screen specification) and updated the round result requirement (5.3) to the battle flow|
 |Rev.1.1|2026-10-04|Added competitive landscape, functional requirements (camera setup, push-up rep counting, round result), and non-functional requirements|
 |Rev.1.0|2026-09-28|Initial version: skeleton, project abstract, and customer|
-
-</details>

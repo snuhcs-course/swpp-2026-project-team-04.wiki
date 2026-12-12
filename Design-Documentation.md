@@ -623,14 +623,8 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 ## 3. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
 | Version | Date | Description |
-|---|---|---|
+| --- | --- | --- |
 | Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
-
-<details>
-<summary>Previous versions</summary>
-
-| Version | Date | Description |
-|---|---|---|
 | Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
 | Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
 | Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
@@ -643,5 +637,3 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 | Rev.1.2 | 2026-10-10 | UI design system (colors, fonts, spacing, components) |
 | Rev.1.1 | 2026-10-09 | UML class diagram of the Flutter client |
 | Rev.1.0 | 2026-09-28 | Initial version |
-
-</details>

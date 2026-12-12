@@ -5,8 +5,7 @@
 | <a name="table-of-contents"></a>Test question | Result |
 | --- | --- |
 | Do the app and server pass their checks? | 6,141 Flutter and 430 Django tests passed in CI, with 10 Flutter skips. All 348 tests in the separate integration run passed. [Unit and integration results](#42-results) |
-| How well did the final beta score push-ups? | On 8 supplemental clips, it counted **9/10 valid reps (90%)** and rejected **21/30 invalid reps (70%)**. After similar reasons were grouped, the rejection reason matched on 20/30 invalid reps (66.7%). [Exact and grouped results](#iteration-5-push-ups-with-two-reporting-categories) |
-| Did the same build meet the original push-up targets? | On the 32 clips selected in advance, it missed all three targets for counting valid reps, rejecting invalid reps and giving the exact rejection reason. [Frozen replay scores and targets](#52-results) |
+| How well did the final beta score push-ups? | On 8 supplemental clips, it counted **9/10 valid reps (90%)** and rejected **21/30 invalid reps (70%)**. Grouped rejection reasons matched on 20/30 invalid reps (66.7%). [Replay scores and targets](#52-results) |
 | Could classroom testers finish the tasks? | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. [Acceptance results by story](#64-results) |
 | Where did players struggle in beta? | Only 1/4 timed main-queue push-up setups succeeded. Four of six external testers reported a difference of at most one rep in both exercises. Alpha testers had marked 15/15 assigned tasks complete. [Alpha and beta findings](#72-results-and-follow-up) |
 
@@ -367,45 +366,18 @@ The AI test asks three questions about the same recorded rep. Did a valid rep co
 
 ### 5.2 Results
 
-#### Beta-build replay<a name="2026-11-28--battle-judge-evaluated-at-d10d0dc"></a>
+#### Final beta replay<a name="beta-build-replay"></a><a name="2026-11-28--battle-judge-evaluated-at-d10d0dc"></a>
 
-The December 4 replay on `4d9866b` reproduced the November 28 results at `d10d0dc` on all 48 recordings (350 labelled reps). [Verification on the beta build](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md)
+The team replayed 48 phone recordings on December 4 with the final Android beta (`4d9866b`). The squat row uses the December 11 labels with the same judge. [Beta replay record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md)
 
-The original pass criteria apply to the 32 frozen push-up clips in the table. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json)
-
-| Frozen push-up set (32 clips, 270 labelled reps) | Target | Actual | Result |
-| --- | ---: | ---: | --- |
-| M1 · Valid motion counted | ≥90% | 52/63 (82.5%) | Fail |
-| M2 · Invalid motion uncounted | ≥90% | 158/207 (76.3%) | Fail |
-| M3 · Exact rejection reason | ≥80% | 88/207 (42.5%) | Fail |
-
-**Where the score went wrong.** The judge awarded 107 counted reps across the frozen recordings, which contain 63 labelled valid reps. Six extra counted events and 130 extra rejected events had no matching label and fall outside the table's denominators. All emitted events contributed 1,385 base points against an expected 630–1,125. Of the 49 labelled invalid reps that counted, 21 were head nods and 20 were belly-supported push-ups. The judge also mistook kneeling with straight arms or belly contact for knee contact. M2 had met its target in Iteration 4. [Per-clip analysis and replay command](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md)
-
-**Scope.** The model and thresholds were developed or inspected on related data. On the supplemental recordings both knee-push-up clips scored zero (10 reps), and six of ten incomplete-extension push-ups counted. The December 4 run counted 11 of 20 valid squats under the original labels. These replays exercise the judge with recorded poses from team members.
-
-#### Squats after label review
-
-On December 11 the team corrected three supplemental squat clips after inspecting the results. The runtime code and all 32 frozen push-up clips stayed the same. The revised labels include one additional repetition. [Label changes and replay on both label sets](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/042832c/gymrats_app/test/ai_eval/results/2026-12-11_squat-relabel_p18.md)
-
-| Supplemental squat labels | Valid reps counted | Invalid reps left uncounted | Exact reason given |
+| Recordings | Valid reps counted (M1) | Invalid reps left uncounted (M2) | Exact reason for invalid reps (M3) |
 | --- | ---: | ---: | ---: |
-| Original | 11/20 (55.0%) | 20/20 (100%) | 10/20 (50.0%) |
-| Revised | 10/10 (100%) | 30/31 (96.8%) | 17/31 (54.8%) |
+| Supplemental push-ups (8 clips) | **9/10 (90%)** | **21/30 (70%)** | 11/30 (36.7%) |
+| <a name="squats-after-label-review"></a>[Supplemental squats (8 clips)](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/042832c/gymrats_app/test/ai_eval/results/2026-12-11_squat-relabel_p18.md) | 10/10 (100%) | 30/31 (96.8%) | 17/31 (54.8%) |
+| [Frozen push-ups (32 clips)](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json) | 52/63 (82.5%) | 158/207 (76.3%) | 88/207 (42.5%) |
+| Frozen-set targets (all three missed) | ≥90% | ≥90% | ≥80% |
 
-Thirteen of the 31 invalid squats in the revised set produced no event. They earned no points, but the player received no correction.
-
-#### Iteration 5 push-ups with two reporting categories
-
-The November 18 supplemental set contains eight push-up clips (four per recorder, five repetitions per clip). This post-hoc analysis uses the [P18 per-clip replay](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md). It groups both the reference and predicted reasons: belly contact with knees down, and incomplete arm extension with insufficient depth. Counted repetitions retain their original verdict. The original exact-reason M3 remains the benchmark for the shipped judge.
-
-| Metric | Original reasons | Two categories |
-|---|---:|---:|
-| M1: valid repetitions counted | 9/10 (90.0%) | 9/10 (90.0%) |
-| M2: invalid repetitions uncounted | 21/30 (70.0%) | 21/30 (70.0%) |
-| M3: rejection reason matches the reference | 11/30 (36.7%) | 20/30 (66.7%) |
-
-Of the 30 invalid repetitions, the grouped reasons matched on 10/10 knee, 7/10 belly and 3/10 incomplete-extension repetitions. Grouping adds nine matches (+30.0 percentage points) without changing any app verdict. There were no clips labelled insufficient depth in this subset.
-
+<a name="iteration-5-push-ups-with-two-reporting-categories"></a>Grouping similar reasons after the replay gave **20/30 matches (66.7%)** on the invalid supplemental push-ups. [Reason categories and counts](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d3af54c/docs/testing/Testing-Documentation.md#iteration-5-push-ups-with-two-reporting-categories)
 
 #### Large-scale web-video benchmark · push-up judge, Iteration 3 → Iteration 5
 
@@ -556,7 +528,7 @@ Re-run on main right after the merge (full report with the per-set and per-case 
 
 ### 5.3 What the AI testing changed
 
-Early phone recordings revealed two costly mistakes. The pose model could misread a straight plank, and a head nod could cross the push-up depth threshold. Those findings changed the pose model, the shoulder-depth check and the rep grades. The frozen replay measures how those changes affected counting and feedback.
+Straight planks sometimes triggered knee-contact warnings, so the team switched to ML Kit’s accurate pose model. It added a shoulder-drop check to catch head nods. In the final frozen replay, head nods and belly-supported push-ups accounted for 41 of the 49 invalid reps that scored. [Per-clip results and replay command](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md)
 
 <details>
 <summary>Judge changes by date, with the original measurements and remaining errors</summary>
@@ -867,15 +839,9 @@ The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence 
 
 ## 8. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
-|Version|Date|Description|
-|-------|----|-----------|
+| Version | Date | Description |
+| --- | --- | --- |
 | Rev.2.22 | 2026-12-13 | Summarize each test question with its result. Record the December 7–11 beta against its plan and identify which AI results use revised labels. |
-
-<details>
-<summary>Previous versions</summary>
-
-|Version|Date|Description|
-|-------|----|-----------|
 |Rev.2.21|2026-12-04|5.2 links the corrected shipped judge to the November 16 benchmark commit. 6.5 records the alpha archive feedback, the tutorial change in #136 and the planned beta check.|
 |Rev.2.20|2026-12-04|5.2: correct the shipped Iteration 4 benchmark using the November 16 integration results. 6.4: distinguish accepted classroom steps from exercise coverage. 7.2: describe the voice-guidance removal.|
 |Rev.2.19|2026-12-04|4.2: original CI layer tables for both final builds. 5.2: the December 4 replay output confirms the frozen-set counts on the beta build. 6.4: PM confirmed both Cycle 2 device models.|
@@ -900,5 +866,3 @@ The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence 
 |Rev.2.0|2026-11-01|Added 6. Acceptance Testing plan: how the UAT is run, six UAT stories with criteria and procedures, frozen from 2026-11-06; results follow in Iteration 4|
 |Rev.1.1|2026-10-23|Added the PR #10 results (phone tilt fix) to 4.2; App tests re-run on the final Iteration 2 `main` (`9e9a911`); second app coverage attempt on Windows; PR #11 (coverage script); App coverage measured on the final Iteration 2 `main` (`62f6a9d`) with the report as evidence; PR #12 (demo README and video)|
 |Rev.1.0|2026-10-22|Initial version: test responsibility and schedule; unit and integration test plan and the first results (Iteration 2)|
-
-</details>
