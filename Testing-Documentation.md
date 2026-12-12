@@ -1,4 +1,4 @@
-## Beta build results<a name="2-overview"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
+## 1. Beta build results<a name="beta-build-results"></a><a name="2-overview"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
 
 **The December 3 Android beta passed all seven CI jobs.** Players still struggled to complete push-up setup, and three external testers reported knee-contact penalties while their knees were off the floor. [Evaluated build](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7)
 
@@ -9,6 +9,10 @@
 | Did the same build meet the original push-up targets? | On the 32 clips selected in advance, it missed all three targets for counting valid reps, rejecting invalid reps and giving the exact rejection reason. [Frozen replay scores and targets](#52-results) |
 | Could classroom testers finish the tasks? | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. [Acceptance results by story](#64-results) |
 | Where did players struggle in beta? | Only 1/4 timed main-queue push-up setups succeeded. Four of six external testers reported a difference of at most one rep in both exercises. Alpha testers had marked 15/15 assigned tasks complete. [Alpha and beta findings](#72-results-and-follow-up) |
+
+## 2. Test methods
+
+Automated tests exercise the app and servers. Pose replays compare the judge’s decisions with labelled reps. Classroom testers follow six user stories, and beta surveys and event logs record what happened during play.
 
 <details>
 <summary>Reproduce a result or check the original plan</summary>
@@ -446,7 +450,7 @@ Of the 30 invalid repetitions, the grouped reasons matched on 10/10 knee, 7/10 b
 <details>
 <summary>Earlier phone replays (November 3 and 18), settings and per-case failures</summary>
 
-##### 2026-11-18 · code at commit `7680df6` · AI module evaluation, final Iteration 4 main (frozen set unchanged)
+#### 2026-11-18 · code at commit `7680df6` · AI module evaluation, final Iteration 4 main (frozen set unchanged)
 Final Iteration 4 re-run on main after every Iteration 4 pull request was merged, including PR #75 (Sangwoo Hahn, merged as `82113be`), which unified the push-up knee evidence into one rule behind the build flag `PUSHUP_FRAME_KNEE`, **off by default**. The frozen set of 5.1 (32 cases, 270 labelled reps) and the thresholds are unchanged; no commit since `dccd84a` touches the cases folder. The PM ran `flutter test --no-pub test/ai_eval/ai_eval_test.dart` from `gymrats_app/` on 2026-11-18 (19:46 KST) on a tree whose `gymrats_app/` is identical to main `7680df6` (1 test passed; Windows, Flutter 3.47.5 / Dart 3.13.4; default build).
 
 | Metric | Default build, rule off (main `7680df6`) | Rule on (`PUSHUP_FRAME_KNEE=true`, `a9e6cd4`, entry below) | Threshold | Result (default build) |
@@ -459,7 +463,7 @@ Final Iteration 4 re-run on main after every Iteration 4 pull request was merged
 - **Why the rule stays off:** with the rule on, M1 and M3 rise (one more normal rep counted, seven more rejections with the right reason), but M2 falls below its threshold (seven more incorrect reps not rejected), and the supplemental Iteration 4 set (`gymrats_app/test/ai_eval/cases_iter4/`, 16 cases; evaluator in `gymrats_app/test/ai_eval/iter4/`; reports `gymrats_app/test/ai_eval/results/2026-11-18_pr75_fixed_iter4_{on,off}.md`) now has confirmed labels: with the rule on its M1–M3 rise from 56.7 / 84.0 / 44.0 % to 70.0 / 90.0 / 50.0 % (entry below), but the set is small, not a fresh holdout, and the frozen-set M2 still falls below its threshold. Sangwoo Hahn's notes add that Hyunwoo's new clips informed the rule, so that set is not a fresh holdout for it (`docs/testing/iteration-4/Sangwoo-Hahn.md`).
 - The team deferred the battle configuration decision at the time of this run. The Iteration 5 outcome appears above.
 
-##### 2026-11-18 · code at commit `7680df6` (final main) · supplemental Iteration 4 set with confirmed labels, knee rule off and on
+#### 2026-11-18 · code at commit `7680df6` (final main) · supplemental Iteration 4 set with confirmed labels, knee rule off and on
 The recorders (Hyunwoo Song, Sangwoo Hahn) confirmed with the PM that every clip is five repetitions of its filmed scenario, so each case is labelled 5 × its scenario (`valid` for normal and chair, otherwise the reject reason; 80 labelled reps). The labels are in each case file and the record sheets, and the manifest is refreshed (`--verify-only` passes). Frozen-set numbers are the same as in the entry below.
 
 | Supplemental set (16 cases, 80 reps) | M1 rule off | M1 rule on | M2 rule off | M2 rule on | M3 rule off | M3 rule on |
@@ -476,7 +480,7 @@ The recorders (Hyunwoo Song, Sangwoo Hahn) confirmed with the PM that every clip
 
 Run by the PM on 2026-11-18 (Windows, Flutter 3.47.5): `flutter test --no-pub --dart-define=PUSHUP_FRAME_KNEE=false test/ai_eval/iter4` and the same with `true`, 13 tests passed each; reports `gymrats_app/test/ai_eval/results/2026-11-18_main-7680df6_iter4_confirmed_{off,on}.{md,json}`.
 
-##### 2026-11-18 · code at commit `a9e6cd4` (the knee-evidence change with main `0a17580` merged in; merged to main as `82113be`) · unified knee rule off and on, and the supplemental Iteration 4 set
+#### 2026-11-18 · code at commit `a9e6cd4` (the knee-evidence change with main `0a17580` merged in; merged to main as `82113be`) · unified knee rule off and on, and the supplemental Iteration 4 set
 > **Superseded for the supplemental set:** its labels were confirmed later the same day, and the `7680df6` entry above scores it (M1–M3 there). "Labels pending" and "N/A" below describe this run only.
 
 The change adds a unified push-up knee rule behind the build flag `PUSHUP_FRAME_KNEE` (default false; [Design Documentation 2.3.2](Design-Documentation#232-rep-judging-on-device-ai-module)) and a separate supplemental set. Both modes were run on the same code; the frozen set of 5.1 and its scorer are unchanged.
@@ -502,7 +506,7 @@ python tools/diagnose/import_iter4_video_cases.py --verify-only --output gymrats
 ```
 Evaluator tests: 13 passed with the rule off and 13 with it on. Next: the recorders or the PM confirm the actual counts and per-rep labels on the record sheets, the labels go into the case files (`--refresh-manifest`), and both modes are run again before the default is decided.
 
-##### 2026-11-18 · code at commit `9841a60` · AI module evaluation, Iteration 4 re-run on main (frozen set unchanged)
+#### 2026-11-18 · code at commit `9841a60` · AI module evaluation, Iteration 4 re-run on main (frozen set unchanged)
 Re-run of the frozen set (5.1) on main after PR #74. The 32 cases, 270 labelled reps and the thresholds are unchanged: no commit since the freeze at `dccd84a` touches the cases folder. Command, from `gymrats_app/`: `flutter pub get`, then `flutter test test/ai_eval/ai_eval_test.dart` (1 test passed; report printed and written to `build/ai_eval/report.md`). The PM ran it on 2026-11-18 (Windows, Flutter 3.47.5 / Dart 3.13.4; ML Kit pose detection 0.16.1, `accurate` model, the rep judge's default configuration at the commit). The replay is deterministic, so any machine gives the same numbers.
 
 | Metric | Iteration 3 after the tuning (`269eba7`) | Iteration 4 main (`9841a60`) | Threshold | Result |
@@ -515,7 +519,7 @@ Re-run of the frozen set (5.1) on main after PR #74. The 32 cases, 270 labelled 
 - **Failure analysis:** unchanged from the 2026-11-03 run below. The open items of 5.3 are still open: the set 4 lock-out reason, the `armsStraight` reason of set 8, belly-down reps that are counted, and the normal reps of SWH set 7. Sangwoo Hahn's S1 work also measured the judge on a larger set of recorded videos with labels the agent proposed. Those numbers are not part of this plan (5.1): the labels were not adjudicated by people, and the set was not frozen before the run. They are reported in his notes and the push-up benchmark reports under `docs/iteration-4/`, not here.
 - **Pull request #75, then open:** an earlier version (push-up knee endpoint rule, on by default; `b15bb3a`) scored M1 77.8 % (49/63) on the frozen set in its PR body, one more false rejection in JP's set 1 normal recording, with M2 and M3 unchanged. It was revised before the merge; the final version and the final re-run (schedule P20) are the `7680df6` entry above.
 
-##### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
+#### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
 The four judge changes of that tuning (5.3) were chosen from these same 32 recordings, so this run is **in-sample**; it is reported beside the first run, not instead of it, and a check on new recordings at other phone angles is Iteration 4 work. Full report: in the results folder of the evaluation set (file named by the date and the commit); Hyunwoo's own run before the merge gave the same numbers.
 
 | Metric | First run (`dccd84a`) | After the tuning (`269eba7`) | Threshold | Result |
@@ -526,7 +530,7 @@ The four judge changes of that tuning (5.3) were chosen from these same 32 recor
 
 Per person M1: JP 14.3 → 90 %, SWH 20 → 53 %, HS 87.5 → 88 %, HSW 81.8 → 82 %. Per set: set 1 M1 63.3 → 86.7 %, set 7 34.5 → 75.9 %, set 4 M1 0 → 50 % and M3 9.4 → 34.4 %, sets 2, 3 and 5 unchanged (set 2 M3 100 → 94.3 %), set 6 (belly down) unchanged at M2 62.9 %. Cost on the 12 earlier push-up fixtures: 3 cheat reps now count (two head nods, one bow). Still open: belly-down reps (13 of 35 counted, phone angle suspected), the lower-body jitter of SWH set 7, the set 4 and set 8 reasons.
 
-##### 2026-11-03 · code at commit `dccd84a` · AI module evaluation, first run on main (the evaluation set merged)
+#### 2026-11-03 · code at commit `dccd84a` · AI module evaluation, first run on main (the evaluation set merged)
 Re-run on main right after the merge (full report with the per-set and per-case tables in the results folder of the evaluation set). The numbers are identical to the first run below, as the judge code did not change between `e6b16fe` and `dccd84a`, and to Hyunwoo's independent run during the review of the evaluation set.
 
 #### First run · 2026-11-03 · before the merge (labels at `08bd2e9`, judge code = main `e6b16fe`)
@@ -861,7 +865,7 @@ The December 2 review led to four changes in the beta build: generated opponent 
 The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence covered the November 30 alpha and the initial production baseline. The December beta results above use their own survey and telemetry denominators. [Team closeout](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U)
 
 
-## Document revision history<a name="1-document-revision-history"></a>
+## 8. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
 |Version|Date|Description|
 |-------|----|-----------|

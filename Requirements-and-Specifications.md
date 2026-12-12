@@ -1,10 +1,12 @@
-## Project abstract<a name="project-gymmouse--real-time-1v1-exercise-battles"></a><a name="2-project-abstract"></a>
+## 1. Project abstract<a name="project-abstract"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a><a name="2-project-abstract"></a>
 
 GymMouse turns a home workout into a 30-second push-up or squat battle. It is designed for beginners who find it hard to keep exercising alone. Players can compete online or practise in a 24-stage solo arcade with rep battles and timed plank and chair holds. The phone judges movement locally, so camera video stays on the device.
 
-1. <a name="table-of-contents"></a>**Find an opponent.** Join the queue for the same exercise or invite a friend. After 10 seconds without a live match, the main queue can supply a simulated opponent. [Matchmaking rules](#52-finding-an-opponent)
-2. **Play a round.** Follow the camera cue and hold the starting pose. Once play starts, rep grades earn points. A 100-point lead wins by knockout. [How scoring works](#58-game-points-the-health-bar-and-fever-time)
-3. **Learn from the result.** See which reps counted, review form feedback and choose a mission for next time. The exercise journal (운동일지) lets the player reopen the match later. [What the match report shows](#56-result-and-feedback)
+## 2. How a match works
+
+- <a name="table-of-contents"></a>**Find an opponent.** Join the queue for the same exercise or invite a friend. After 10 seconds without a live match, the main queue can supply a simulated opponent. [Matchmaking rules](#52-finding-an-opponent)
+- **Play a round.** Follow the camera cue and hold the starting pose. Once play starts, rep grades earn points. A 100-point lead wins by knockout. [How scoring works](#58-game-points-the-health-bar-and-fever-time)
+- **Learn from the result.** See which reps counted, review form feedback and choose a mission for next time. The exercise journal (운동일지) lets the player reopen the match later. [What the match report shows](#56-result-and-feedback)
 
 <details>
 <summary>Look up a specific requirement</summary>
@@ -323,10 +325,9 @@ For a rule that changed later, section 5.14 gives the classroom wording, the rel
 
 </details>
 
-### 5.10 Learning the Rules
+### 5.10 Learning the Rules (merged into 5.11)<a name="510-learning-the-rules"></a>
 
-Merged into 5.11: the rules are taught by the tutorial, which also opens again from Home and 환경설정 (5.11 criterion 5); the safety advice is on the VS screen (5.2 criterion 5).
-
+Players can reopen the tutorial from Home or 환경설정. See [5.11, criterion 5 for reopening the tutorial](#511-understanding-the-game-through-the-tutorial) and [5.2, criterion 5 for the pre-match safety notice](#52-finding-an-opponent).
 
 ### 5.11 Understanding the Game through the Tutorial
 
@@ -437,6 +438,8 @@ The classroom testers used the criteria recorded in Wiki revision `9bf5444`, inc
 
 ## 7. User Interface Requirements
 
+### 7.1 Screen flow
+
 English UI phrases in this document, including “Hold the phone still” and “Leave game”, translate the Korean interface for the reader. Korean labels and the “FEVER ×2” chip are quoted as displayed.
 
 The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케이드, or 친구와의 대전. Follow the safety and posture guidance, complete the round or hold, and open the result and detailed report. The exercise archive and character selection remain accessible from the main navigation.
@@ -447,16 +450,16 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Figure 7-1. Screen flow.** Arrows show screen changes. A tap or selection triggers most transitions. Labels such as “boss R1 won” and “accepted” mark automatic transitions. Select the image to enlarge it. [Design diagram](Design-Documentation#221-frontend)
 
-### Screens: functionality, inputs and failure handling
+### 7.2 Screen inputs and failure handling<a name="screens-functionality-inputs-and-failure-handling"></a>
 
 | What is the player trying to do? | Screens and recovery steps |
 | --- | --- |
-| Create an account, learn the rules or change character | [Sign-in, tutorial and Home](#account-tutorial-and-home) |
-| Join the queue, check rankings or invite a friend | [Finding an opponent](#finding-an-opponent) |
-| Set up the camera, play a match or complete a hold | [Setup, battle and arcade](#getting-ready-and-playing) |
-| Review a result, choose a mission or change a setting | [Reports, journal and settings](#after-a-round-and-settings) |
+| Create an account, learn the rules or change character | [Sign-in, tutorial and Home](#721-account-tutorial-and-home) |
+| Join the queue, check rankings or invite a friend | [Finding an opponent](#722-finding-an-opponent) |
+| Set up the camera, play a match or complete a hold | [Setup, battle and arcade](#723-getting-ready-and-playing) |
+| Review a result, choose a mission or change a setting | [Reports, journal and settings](#724-after-a-round-and-settings) |
 
-#### Account, tutorial and Home
+#### 7.2.1 Account, tutorial and Home<a name="account-tutorial-and-home"></a>
 
 **Sign-in and sign-up**
 
@@ -478,7 +481,7 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 - “게임 시작” opens the play menu, “운동일지” the journal and “?” the rules. Under “캐릭터”, choose one of five characters and confirm with “이 캐릭터로 하기”. The account keeps the choice. Incoming friend invitations appear in a banner. [Character selection](#512-choosing-a-character)
 - Home offers “다시 시도” if the profile fails to load. Unsaved matches show “저장하지 못한 경기 N개 · 연결되면 다시 저장해요” and retry when connectivity returns. [History](#57-checking-my-match-history)
 
-#### Finding an opponent
+#### 7.2.2 Finding an opponent<a name="finding-an-opponent"></a>
 
 **Play menu and exercise selection**
 
@@ -495,7 +498,7 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 - Enter a code such as `nickname#0042` to add a friend, then invite them to an exercise. Only the two friends can pair. A friend game has no fallback opponent or ranking points. An invitation ends on decline, cancellation or one minute without acceptance. Each sender can have one pending invitation.
 - The invite banner waits while a battle, setup, arcade stage or friends page is open. A failed friends list offers “다시 시도”. A malformed code shows “친구 코드는 닉네임#0000 모양이에요.” An unknown one shows “그런 친구 코드가 없어요. 닉네임과 번호를 확인해 주세요.” [Friend-code messages](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/viewmodels/friends_viewmodel.dart#L16-L17)
 
-#### Getting ready and playing
+#### 7.2.3 Getting ready and playing<a name="getting-ready-and-playing"></a>
 
 **Versus screen and safety notice**
 
@@ -523,7 +526,7 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 - Hold a high plank or chair pose to earn stars at three time targets. A fault held for 0.5 seconds pauses credited time and gives a warning. Restoring form for 0.6 seconds resumes timing. A second warning ends the hold and preserves earned stars. The plank checks arms, knees and head. The chair pose checks hip height and inward knees. [Hold judging](Design-Documentation#232-rep-judging-on-device-ai-module)
 - If the camera permission is denied, “카메라 권한이 필요해요” offers “다시 시도”. If the phone blocks further requests, “카메라 권한이 꺼져 있어요” offers “설정 열기” to open app settings. [Camera guidance](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/hold_stage_play.dart#L1298-L1307)
 
-#### After a round and settings
+#### 7.2.4 After a round and settings<a name="after-a-round-and-settings"></a>
 
 **Result, coach and detailed report**
 
@@ -540,7 +543,7 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 - Toggle sound (“효과음”) or the repeat safety notice (“매 경기 안전 안내”), change character or body details, or reopen “게임 규칙 다시 보기”. Turning sound off silences lobby and battle music and hit sounds. [Settings criteria](#513-settings-and-sound)
 - “로그아웃” asks “로그아웃할까요?” Confirm to return to sign-in or cancel to stay on Settings. [Settings screen](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/settings_screen.dart)
 
-## Iteration 5 release traceability
+## 8. Iteration 5 release traceability<a name="iteration-5-release-traceability"></a>
 
 The December 3 One Store beta used `4d9866b`. The December 4 documentation snapshot at `320f578` has the same app and server source. Cycle 2 was run on November 23 (`ad8a6f7`) using the criteria and screens in effect then. [Release comparison](https://github.com/snuhcs-course/swpp-2026-project-team-04/compare/4d9866b...320f578)
 
@@ -561,7 +564,7 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 - **Navigation.** The December 2 review added generated fallback nicknames and improved the coach and journal navigation. [Team merge record](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U)
 - **Sound.** The team removed the voice-guidance toggle, spoken cues and text-to-speech code. Players can still control sound effects and hear battle audio. [Voice-guidance change](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134)
 
-## Document revision history<a name="1-document-revision-history"></a>
+## 9. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
 |Version|Date|Description|
 |-------|----|-----------|

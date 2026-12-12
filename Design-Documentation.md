@@ -1,8 +1,10 @@
-## How a rep becomes a score<a name="2-system-design"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
+## 1. How a rep becomes a score<a name="how-a-rep-becomes-a-score"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
 
-1. <a name="table-of-contents"></a>**The phone judges the movement.** Google ML Kit reads joint positions from camera frames. The Flutter app uses those positions to judge the push-up and give immediate form feedback. Video stays on the phone. [How the rep judge works](#232-rep-judging-on-device-ai-module)
-2. **Both players see the score.** The phone sends the rep grade over a WebSocket. The Dart battle server keeps the shared clock, applies the scoring rules and sends the updated scores to both phones. Solo arcade battles use the same rules locally. [Online battle sequence](#235-online-battle-and-matchmaking)
-3. **The result goes into the journal.** Django saves each player’s result in SQLite. The phone’s form report carries the same match identifier, so the player can reopen the score and feedback together. [How matches and reports are stored](#223-database)
+- <a name="table-of-contents"></a>**The phone judges the movement.** Google ML Kit reads joint positions from camera frames. The Flutter app uses those positions to judge the push-up and give immediate form feedback. Video stays on the phone. [How the rep judge works](#232-rep-judging-on-device-ai-module)
+- **Both players see the score.** The phone sends the rep grade over a WebSocket. The Dart battle server keeps the shared clock, applies the scoring rules and sends the updated scores to both phones. Solo arcade battles use the same rules locally. [Online battle sequence](#235-online-battle-and-matchmaking)
+- **The result goes into the journal.** Django saves each player’s result in SQLite. The phone’s form report carries the same match identifier, so the player can reopen the score and feedback together. [How matches and reports are stored](#223-database)
+
+## 2. System design
 
 <details>
 <summary>Find a component or design decision</summary>
@@ -10,7 +12,7 @@
 | Development question | Reference |
 | --- | --- |
 | What runs on each phone and on the server? | [System architecture](#21-system-architecture) |
-| Which libraries handle the camera, pose detection and networking? | [External libraries](#external-libraries) |
+| Which libraries handle the camera, pose detection and networking? | [External libraries](#212-external-libraries) |
 | Which classes own the battle, accounts and saved results? | [Class and database diagrams](#22-class-diagrams) |
 | How do exercises share an interface, and how do screens access data? | [Design patterns and code examples](#24-design-patterns) |
 
@@ -39,7 +41,7 @@
 | App ↔ Dart battle server (WSS) | One connection from lobby to result carries rep grades, score updates and up to 10 sets of pose keypoints per second. Video and audio stay on the phone. |
 | Battle server → Django (loopback) | The server checks the JWT with `GET /api/users/me`. Internal endpoints with a shared secret save results, retrieve skill estimates and record battle telemetry. |
 
-#### Architectural decisions
+#### 2.1.1 Architectural decisions<a name="architectural-decisions"></a>
 
 | Decision | Why |
 |---|---|
@@ -52,7 +54,7 @@
 | SQLite | Few concurrent players, no separate database process. The database URL is a setting (`dj-database-url`), so PostgreSQL is a configuration change. Backed up off the host twice a day (2.3.12). |
 | MVVM with interfaces at the edges | Screens read view-model state; services sit behind interfaces, so tests use in-memory versions (2.4). |
 
-#### External libraries
+#### 2.1.2 External libraries<a name="external-libraries"></a>
 
 | Library | Used for |
 |---|---|
@@ -618,7 +620,7 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 * **Highlighter:** `AppHighlight` puts color behind ink text (WIN on lime, LOSE on pink).
 
 
-## Document revision history<a name="1-document-revision-history"></a>
+## 3. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
 | Version | Date | Description |
 |---|---|---|

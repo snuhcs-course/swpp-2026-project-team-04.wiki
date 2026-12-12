@@ -2,7 +2,7 @@
 
 **Conditional Go. Keep the Android beta open. Reassess public release after fixing push-up setup and scoring.**
 
-- **Why continue the beta?** Across 14 tracked sessions, the measured ANR rate was **0%**, with **0 crash reports**. All 40 saved matches produced a form report, and all six external testers rated the rules clear. [Measured reliability and feature use](#reliability-response-time-and-exercise-data)
+- **Why continue the beta?** Across 14 tracked sessions, the measured ANR rate was **0%**, with **0 crash reports**. All 40 saved matches produced a form report, and all six external testers rated the rules clear. [Measured reliability and feature use](#23-reliability-response-time-and-exercise-data)
 - **What holds up public release?** Only 1 of 4 timed main-queue push-up setups succeeded, compared with 5 of 5 for squats. Three external testers reported knee-contact warnings while their knees were off the floor. A false rejection can change who wins. [Open defects](#4-defects-regression-evidence-and-test-readiness)
 - **What would change the decision?** New players need to finish setup unaided, and new labelled recordings need to show that valid push-ups earn their points and invalid reps stay uncounted. [Retest thresholds](#5-final-readiness-assessment-and-hypothetical-action-plan)
 
@@ -12,7 +12,7 @@
 
 ## 2. Quantitative Telemetry Analysis
 
-### Results against the beta plan<a name="21-results-against-the-beta-testing-plan"></a>
+### 2.1 Results against the beta plan<a name="results-against-the-beta-plan"></a><a name="21-results-against-the-beta-testing-plan"></a>
 
 | Planned outcome | Observed result | Assessment |
 | --- | --- | --- |
@@ -21,9 +21,13 @@
 | **Guidance** — 3/4 understand and act on a cue | 5/6 external testers said feedback matched their movement and 6/6 understood the rules (ratings ≥4/5). | Survey ratings exceeded the 75% reference. Action on a cue was unobserved. |
 | **Rep counts** — 3/4 within one rep of their own count in both exercises | 4/6 external testers met the criterion in both exercises (6/9 across both groups). By exercise, 4/6 met it for push-ups and 5/6 for squats. | Four testers met the count. The 67% share fell below 75%. |
 
-<a name="22-what-happened-during-matchmaking"></a>The plan called for task sheets from four external testers. Six returned surveys. The December 11 main-queue query showed that six cancellations came at 8.2–9.8 seconds, just before the 10-second simulated-opponent fallback. All 14 searches that stayed active found a match within 10.1 seconds. Friend searches matched in 2/2 attempts. The records give no reason for the cancellations. [December 11 matchmaking analysis](https://github.com/snuhcs-course/swpp-2026-project-team-04/wiki/Release-Readiness-Report/bdc4d86b05c9ff90a4053fa9b3d4d310827381d9#22-what-happened-during-matchmaking)
+The plan called for task sheets from four external testers. Six returned surveys.
 
-### Reliability, response time and exercise data<a name="23-reliability-response-time-and-feature-use"></a>
+### 2.2 Matchmaking outcomes<a name="22-what-happened-during-matchmaking"></a>
+
+The December 11 main-queue query showed that six cancellations came at 8.2–9.8 seconds, just before the 10-second simulated-opponent fallback. All 14 searches that stayed active found a match within 10.1 seconds. Friend searches matched in 2/2 attempts. The records give no reason for the cancellations. [December 11 matchmaking analysis](https://github.com/snuhcs-course/swpp-2026-project-team-04/wiki/Release-Readiness-Report/bdc4d86b05c9ff90a4053fa9b3d4d310827381d9#22-what-happened-during-matchmaking)
+
+### 2.3 Reliability, response time and exercise data<a name="reliability-response-time-and-exercise-data"></a><a name="23-reliability-response-time-and-feature-use"></a>
 
 | Required measure | Beta evidence |
 | --- | --- |
@@ -34,7 +38,7 @@
 
 **How ANRs and crashes were counted.** The app pairs each start and end by attempt ID. All 52 setup attempts, 23 searches and 6 tutorials had matching end events. An unmatched start flags an abrupt exit in that session. This method covers interruptions in those three flows and can miss a freeze that resolves on its own. [Telemetry event definitions](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/4d9866b/docs/iteration-5/telemetry-events.md)
 
-### Usage by feature
+### 2.4 Usage by feature<a name="usage-by-feature"></a>
 
 | Feature | Activity through December 10 | Source |
 | --- | --- | --- |
