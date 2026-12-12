@@ -1,4 +1,4 @@
-## 2. System Design<a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
+## How a rep becomes a score<a name="2-system-design"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
 
 In an online GymMouse battle, the phone judges the rep and the server awards the points. The Flutter app uses Google ML Kit to read joint positions and gives form feedback without waiting for the network. A WebSocket carries the verdict to the Dart battle server, which runs the shared clock, updates both scores and saves the result through Django. Solo arcade fights use the same scoring rules on the phone.
 

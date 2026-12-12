@@ -2,11 +2,9 @@
 
 GymMouse is a 30-second push-up and squat game for beginners who find it hard to keep exercising alone at home. Players can join a match, invite a friend or practise in a 24-stage arcade that also offers timed plank and chair holds. The phone camera tracks movement, the app scores each rep, and the exercise journal keeps the result and form feedback. Camera video stays on the phone.
 
-| <a name="table-of-contents"></a>Player task | What the player can expect | Requirements |
-| --- | --- | --- |
-| Find a game | Match with someone doing the same exercise. After 10 seconds the main queue can supply a simulated opponent. Friend invitations pair only the two friends. | [Matchmaking and rankings](#52-finding-an-opponent) · [Arcade](#59-progressing-through-the-arcade) |
-| Play a round | Follow the framing cue, hold the starting pose and exercise once the round begins. Rep grades determine points. A 100-point lead ends the battle early. | [Pose setup](#53-setting-up-the-phone-and-pose) · [Rep judging](#54-counting-only-fair-reps) · [Scoring](#58-game-points-the-health-bar-and-fever-time) |
-| Learn from a match | Open the form report, choose a mission with the coach or revisit a past session in the journal (운동일지). | [Result and feedback](#56-result-and-feedback) · [Match history](#57-checking-my-match-history) |
+- <a name="table-of-contents"></a>**Find a game.** The main queue pairs players doing the same exercise. After 10 seconds it can supply a simulated opponent. A friend invitation pairs only the two friends. [Matchmaking](#52-finding-an-opponent) · [Arcade](#59-progressing-through-the-arcade)
+- **Play a round.** Follow the framing cue and hold the starting pose. Rep grades determine points. A 100-point lead wins by knockout. [Setup](#53-setting-up-the-phone-and-pose) · [Rep judging](#54-counting-only-fair-reps) · [Scoring](#58-game-points-the-health-bar-and-fever-time)
+- **Review progress.** Open the form report, choose a mission with the coach or revisit a past session in the journal (운동일지). [Feedback](#56-result-and-feedback) · [Match history](#57-checking-my-match-history)
 
 [Target players](#3-customer) · [Competitor comparison](#4-competitive-landscape) · [Quality targets](#6-non-functional-requirements) · [Screen flow and failure cases](#7-user-interface-requirements) · [Release changes](#514-changes-to-uat-key-story-criteria-after-the-freeze)
 

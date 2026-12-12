@@ -1,13 +1,13 @@
-## 2. Overview<a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
+## Beta build results<a name="2-overview"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
 
 **The December 3 Android beta passed the automated suite.** Public release still depends on helping players finish push-up setup and preventing false knee-contact penalties. [Evaluated build](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7) · [Release decision](Release-Readiness-Report)
 
 | <a name="table-of-contents"></a>Evidence | What we learned |
 | --- | --- |
-| [Unit and integration tests](#42-results) | 6,141 Flutter tests and 430 Django tests passed in CI. Ten Flutter tests were skipped. A separate 348-test run exercised the app and WebSocket flow with synthetic inputs. |
-| [AI replay](#52-results) | On 32 frozen push-up clips the judge counted 82.5% of valid reps, left 76.3% of invalid reps uncounted and gave the expected reason for 42.5%. All three missed their targets. |
-| [Classroom acceptance tests](#64-results) | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. The second cycle lacked squat results for three of the six stories. |
-| [Alpha and beta](#72-results-and-follow-up) | Three alpha testers completed 15/15 assigned tasks. In beta, 4/6 external respondents reported counts within one rep in both exercises. Only 1/4 timed main-queue push-up setups succeeded. |
+| [Unit and integration](#42-results) | 6,141 Flutter and 430 Django tests passed in CI. Ten Flutter tests were skipped. The separate 348-test integration run also passed. |
+| [AI replay](#52-results) | On 32 frozen push-up clips, valid reps counted (82.5%), invalid reps left uncounted (76.3%) and correct reasons (42.5%) all fell below target. |
+| [Classroom acceptance](#64-results) | 73/74 steps accepted in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. |
+| [Alpha and beta](#72-results-and-follow-up) | Alpha testers completed 15/15 tasks. In beta, 4/6 external testers reported counts within one rep for both exercises. Only 1/4 timed main-queue push-up setups succeeded. |
 
 [Test owners](#31-who) · [Commands and coverage targets](#41-plan) · [Frozen acceptance criteria](#63-stories-acceptance-criteria-and-test-procedures) · [Submitted beta plan](#71-plan)
 
