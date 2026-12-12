@@ -5,7 +5,8 @@
 | <a name="table-of-contents"></a>Test question | Result |
 | --- | --- |
 | Do the app and server pass their checks? | 6,141 Flutter and 430 Django tests passed in CI, with 10 Flutter skips. All 348 tests in the separate integration run passed. [Unit and integration results](#42-results) |
-| Does the judge score push-ups correctly? | On 32 frozen clips it counted 82.5% of valid reps, left 76.3% of invalid reps uncounted and gave the expected reason for 42.5% of invalid reps. All three missed their targets. [AI replay results](#52-results) |
+| How well did the final beta score push-ups? | On 8 supplemental clips, it counted **9/10 valid reps (90%)** and rejected **21/30 invalid reps (70%)**. After similar reasons were grouped, the rejection reason matched on 20/30 invalid reps (66.7%). [Exact and grouped results](#iteration-5-push-ups-with-two-reporting-categories) |
+| Did the same build meet the original push-up targets? | On the 32 clips selected in advance, it missed all three targets for counting valid reps, rejecting invalid reps and giving the exact rejection reason. [Frozen replay scores and targets](#52-results) |
 | Could classroom testers finish the tasks? | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. [Acceptance results by story](#64-results) |
 | Where did players struggle in beta? | Only 1/4 timed main-queue push-up setups succeeded. Four of six external testers reported a difference of at most one rep in both exercises. Alpha testers had marked 15/15 assigned tasks complete. [Alpha and beta findings](#72-results-and-follow-up) |
 
