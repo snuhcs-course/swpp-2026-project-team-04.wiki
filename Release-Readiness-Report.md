@@ -1,123 +1,94 @@
-# **GymMouse Release Readiness Report**
+## 1. Executive Summary and Release Decision<a name="gymmouse-release-readiness-report"></a>
 
-Team 4 · Evidence available on December 12, 2026
+**Conditional Go. Keep the Android beta open. Public release depends on two fixes.**
 
-## **1\. Executive Summary and Release Decision**
+- **Help players start a push-up match.** Only 1 of 4 timed push-up setups in the main queue succeeded. All 5 timed squat setups succeeded.
+- **Score valid push-ups fairly.** Three external testers reported knee-contact warnings while their knees were off the floor. A false rejection can change who wins.
 
-**Conditional Go.** The beta supports continued testing. A public release depends on two fixes: new players must be able to complete push-up setup, and valid push-ups must no longer lose points frequently because the app detects knee contact. Three testers reported that error. Both exercises met the target for counting valid reps, and squats also met the target for excluding invalid reps.
+Across 14 tracked sessions the measured ANR rate was **0%**, with **0 crash reports**. All 40 saved matches produced a form report, and all six external testers rated the rules clear.
 
-| Evaluated build | ONE store Android beta · December 3, 2026<br>4d9866b2e1983fbbb709138f7e768632bd67d8e7 |
-| :---- | :---- |
-| Beta period | December 7–11, 2026\. All respondents used the same build. |
-| Participants | Six external respondents (E1–E6) and three in-class respondents (C1–C3). |
-| Evidence | Nine surveys, 175 telemetry events from nine accounts including team accounts, 995 nginx requests and 40 stored matches. |
+**Build evaluated** — December 3, 2026 ONE store Android beta. [Final commit `4d9866b2e1983fbbb709138f7e768632bd67d8e7`](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7)
 
-All 40 stored matches produced a form report. All six external testers rated rule comprehension at least 4/5. The API returned no 5xx errors and handled 99% of measured requests in 125 ms or less. These observations support the core game loop. Push-up setup passed in only one of four online attempts, and four of nine respondents reported setup friction.
+**Beta period** — December 7–11, 2026. Six external testers and three in-class testers returned surveys. [Beta testing plan](Testing-Documentation#71-plan)
 
-## **2\. Quantitative Telemetry Analysis**
+## 2. Quantitative Telemetry Analysis
 
-### **2.1 Results against the Beta Testing Plan**
+### Results against the beta plan<a name="21-results-against-the-beta-testing-plan"></a>
 
-| Planned criterion | Beta evidence | Assessment |
-| :---- | :---- | :---- |
-| At least 3 of 4 external testers finish first online setup unaided. | 3/6 rated registration through first play at least 4/5. Online setup passed for 1/4 push-up attempts (three timeouts) and 5/5 squat attempts. | Unaided completion was not recorded. The survey proxy reached 50%, below the planned 75%. |
-| At least 85% of main searches find an opponent. Median successful wait ≤15 s, with ≥3 testers and ≥8 searches. | All 14 searches that were not cancelled found an opponent (100%). Of 23 starts across eight accounts, nine were cancelled before 10 s. Median successful wait was 10.0 s. | Matchmaking succeeded in 14/14 non-cancelled searches. Wait and search-volume targets were met. Including cancellations, 14/23 starts converted to matches (60.9%, below the planned 85%). Unique tester count was unverified. |
-| At least 3 of 4 understand and follow in-game guidance. | 5/6 external testers said feedback matched their movement and 6/6 understood the rules (ratings ≥4/5). | Survey proxies met the target. Following cues was not directly observed. |
-| At least 3 of 4 count both exercises within one rep of their own count. | 4/6 external testers met the criterion for both exercises (6/9 including C1–C3). By exercise: push-ups 4/6, squats 5/6. | Four met the absolute target. The proportion, 67%, fell short of 75%. |
+| Planned outcome | Observed result | Assessment |
+| --- | --- | --- |
+| **First online setup** — 3/4 testers finish unaided | 3/6 external testers rated registration through first play at least 4/5. Four of nine respondents reported setup friction. | Unaided completion was unmeasured. The setup rates above exclude one voluntary exit per exercise. |
+| **Main matchmaking** — ≥85% matched, median wait ≤15 s, ≥8 starts and ≥3 testers | 14/23 starts matched (60.9%), with nine cancellations. Successful searches took a median 10.0 s. | Conversion missed 85%. Wait and volume met their goals. The eight accounts could not be linked to individual testers. |
+| **Guidance** — 3/4 understand and act on a cue | 5/6 external testers said feedback matched their movement and 6/6 understood the rules (ratings ≥4/5). | Survey ratings exceeded the 75% reference. Action on a cue was unobserved. |
+| **Rep counts** — 3/4 within one rep of their own count in both exercises | 4/6 external testers met the criterion in both exercises (6/9 across both groups). By exercise, 4/6 met it for push-ups and 5/6 for squats. | Four testers met the count. The 67% share fell below 75%. |
 
-The plan called for four external testers and task sheets. Six external testers returned surveys instead. We retain their actual denominators throughout.
+<a name="22-what-happened-during-matchmaking"></a>The plan called for task sheets from four external testers. Six returned surveys. The December 11 main-queue query showed that six cancellations came at 8.2–9.8 seconds, just before the 10-second simulated-opponent fallback. All 14 searches that stayed active found a match within 10.1 seconds. Friend searches matched in 2/2 attempts. The records give no reason for the cancellations. [December 11 matchmaking analysis](https://github.com/snuhcs-course/swpp-2026-project-team-04/wiki/Release-Readiness-Report/bdc4d86b05c9ff90a4053fa9b3d4d310827381d9#22-what-happened-during-matchmaking)
 
-### **2.2 What happened during matchmaking**
+### Reliability, response time and exercise data<a name="23-reliability-response-time-and-feature-use"></a>
 
-The December 11 query paired search starts with outcomes. All 14 searches that remained active until an opponent was assigned succeeded (14/14, 100%). Across all 23 starts, nine users cancelled after 0.7–9.8 s, six of them between 8.2 and 9.8 s. The game offers a skill-matched virtual opponent after 10 s. The maximum successful wait was 10.1 s. Friend invitations matched in 2/2 attempts. No search returned an error. The timing alone does not establish why users cancelled.
+| Required measure | Beta evidence |
+| --- | --- |
+| **Android ANR rate** (target <1%) | **0.0% (0/14 sessions), target met.** The beta measured sessions with an unresponsive-app exit during a tracked flow. |
+| **Crash reports** | **0 reported crashes.** All **14/14 tracked sessions were crash-free (100%)** by the beta measure. All **81/81** started flows recorded an end. |
+| **API response time** (target <500 ms) | **995/995** timed requests were under 500 ms at nginx. Median **6 ms**, p95 **28 ms**, p99 **125 ms**. This covers successful 2xx/3xx requests excluding health checks. Handset round-trip time was unmeasured. The broader access log recorded 24 HTTP 4xx and zero 5xx responses. |
+| **Form-based scoring** | The judge left **158/504 attempts (31.3%)** uncounted for form. These are the app’s verdicts. The labelled replay in section 3 measures their accuracy. |
 
-### **2.3 Reliability, response time and feature use**
+**How ANRs and crashes were counted.** The app pairs each start and end by attempt ID. All 52 setup attempts, 23 searches and 6 tutorials had matching end events. An unmatched start flags an abrupt exit in that session. This method covers interruptions in those three flows and can miss a freeze that resolves on its own. [Telemetry event definitions](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/4d9866b/docs/iteration-5/telemetry-events.md)
 
-| Measure | Observed result and scope |
-| :---- | :---- |
-| Android ANR rate (target \<1%) and crash reports |  None of the 14 sessions contained an unfinished tracked workflow, and all 81 tutorial, setup, or matchmaking flows recorded an end event.  |
-| API response time (target \<500 ms) | Across 995 nginx requests, median 6 ms, p95 28 ms and p99 125 ms. All were below 500 ms at the server. Handset network time was excluded. |
-| HTTP errors | No 5xx responses. There were 24 client-side 4xx responses, including expired logins. |
-| Online play and tutorial | 13 online attempts: seven ended by KO, three by exit and three by setup timeout. Of six tutorial opens, two completed and four skipped. |
-| Reports and return use | 40/40 stored matches had a form report. Report views totalled 26\. Three of nine accounts returned on at least two days. |
-| Exercise-specific measure | The judge excluded 158 of 504 recorded attempts (31.3%) for form. Section 3 compares this with independent labels and tester reports. |
+### Usage by feature
 
-We collected telemetry through December 10 and updated the matchmaking results on December 11\. The short observation window, team accounts and one account responsible for 21/40 matches limit generalization. Features without a separate counter have unknown usage. A consolidated final-day extract was still pending.
+| Feature | Activity through December 10 | Source |
+| --- | --- | --- |
+| Accounts and body profile | 3 Google sign-in requests, 3 sign-ups, 50 body-profile saves | API log |
+| First-run tutorial | 6 opens, 2 completions, 4 skips | App events |
+| Pose setup and solo play | 52 setups (39 solo, 11 main, 2 friend). 34 solo setups reached play. | App events |
+| Matchmaking and online play | 23 starts (21 main, 2 friend). Of 13 rooms, 7 ended by KO, 3 by exit and 3 by setup timeout. | App and battle-server events |
+| Results and form reports | 40 saved matches (25 push-up, 15 squat), 40 reports, 26 report views, 8 report updates | Database and API log |
+| Journal and rankings | 16 history loads, 49 statistics loads, 30 weekly ranking loads | API log |
+| Friends | 1 friend request, 1 battle invite, 589 list requests including background refreshes | API log |
 
+**Scope.** The December 10 extract contains 162 app events from nine accounts plus 13 battle-server events (175 total). The accounts include team traffic. Three accounts returned on multiple days. One contributed 21 of the 40 saved matches. API loads count requests. Character choices, settings changes, coach missions, tutorial reopens and individual arcade stages and holds had no separate counters. Event versions could not distinguish the Android beta from personal iOS test traffic. Only matchmaking had a December 11 update.
 
-## **3\. App-Specific AI Quality Evaluation**
+## 3. App-Specific AI Quality Evaluation
 
-### **3.1 Controlled replay on the beta build**
+<a name="31-controlled-replay-on-the-beta-build"></a>**The beta judge missed all three predeclared targets on the 32 frozen push-up clips.** The December 4 replay reproduced the November 28 verdicts on all 48 recordings. The targets below apply to the frozen set. The supplemental recordings show how the judge handled other movements. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json) · [Test method and earlier runs](Testing-Documentation#52-results)
 
-On December 4, Team 4 replayed the recorded movements on beta build 4d9866b. The same labels produced the same results as the November 28 run. The targets were set before evaluation: count at least 90% of valid reps (M1), exclude at least 90% of invalid reps (M2), and give the correct rejection reason for at least 80% of invalid reps (M3).
+| Recordings and judge | Valid reps counted (M1) | Invalid reps left uncounted (M2) | Correct reason given (M3) |
+| --- | ---: | ---: | ---: |
+| Frozen push-up targets | ≥90% | ≥90% | ≥80% |
+| Frozen push-ups · Iteration 3 | 79.4% | 90.8% | 59.9% |
+| **Frozen push-ups · final beta** | **82.5% (52/63)** | **76.3% (158/207)** | **42.5% (88/207)** |
+| Supplemental push-ups · final beta | 90.0% (9/10) | 70.0% (21/30) | 36.7% (11/30) |
+| Supplemental squats · original labels | 55.0% (11/20) | 100% (20/20) | 50.0% (10/20) |
+| Supplemental squats · revised labels | 100% (10/10) | 96.8% (30/31) | 54.8% (17/31) |
 
-**Supplemental recordings (November 18).** We used the fixed push-up targets as a reference for these additional recordings. After seeing the results, we corrected three squat labels and also checked how often the push-up feedback matched when similar rejection reasons were grouped together.
+<a name="32-evidence-from-beta-use"></a>**Push-ups.** Head nods and belly-supported movements accounted for 41 of 49 invalid frozen-set reps that scored. Two valid supplemental clips showed the opposite problem. The app counted nine reps and also issued three knee-contact rejections. In beta, knee contact was the top issue in 12 match reports. Three testers reported false warnings, and one reported a count discrepancy of at least five reps. The field false-warning rate is unknown.
 
-| Exercise | M1 | M2 | M3 |
-| :---- | :---- | :---- | :---- |
-| Push-up | 90.0% | 70.0% | 66.7% |
-| Squat | 100% | 96.8% | 54.8% |
+**Squats.** Four external testers reported an exact count, one a one-rep difference and one a two-rep difference. The team corrected labels on three supplemental clips after seeing the verdicts. With the revised labels, 13 invalid squats produced no event. They earned no points, but the player received no cue. [Label correction and replay](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/042832c/gymrats_app/test/ai_eval/results/2026-12-11_squat-relabel_p18.md)
 
-Exact rejection-reason agreement remains the benchmark for the shipped push-up judge. For squats, three clips were relabelled after review, once the verdicts were known. With the original labels reported in the plan, M1 was 55.0% (11 of 20); with the corrected labels, it was 100% (10 of 10). The judge counted valid squats reliably, but some shallow attempts produced no feedback, lowering M3.
+<a name="33-release-assessment"></a>**Feedback labels and missed reps.** Grouping similar push-up reasons after evaluation raised supplemental M3 to 66.7% (20/30). Exact agreement was 36.7%. In a separate held-out web-video study, valid-rep recognition rose from 28.0% with calibrated rules to 56.3% with a learned judge. Giving that model ideal rep boundaries raised balanced accuracy from 45.2% to 78.1%, pointing to missed rep starts and ends. [Grouped reasons](Testing-Documentation#iteration-5-push-ups-with-two-reporting-categories) · [Web-video study](Testing-Documentation#large-scale-web-video-benchmark--push-up-judge-iteration-3--iteration-5)
 
-**Iteration 3 versus the final build.** Iteration 3 used the fixed recordings. The final row uses the November 18 supplemental recordings. The two samples do not support a direct estimate of improvement.
+## 4. Defects, Regression Evidence, and Test Readiness
 
-| Push-up evaluation | M1 | M2 | M3 |
-| :---- | :---- | :---- | :---- |
-| Iteration 3 | 79.4% | 90.8% | 59.9% |
-| Final beta build | 90.0% | 70.0% | 36.7%  |
+| <a name="41-open-beta-defects"></a>Defect | Severity and status | Evidence or verification |
+| --- | --- | --- |
+| D1 · False knee-contact warnings | **High · Open blocker** | E1, E5 and E6 reported warnings on valid push-ups. Testers suggested loose clothing or nearby objects as possible triggers. |
+| D2 · Push-up setup times out | **High · Open blocker** | E4, E5 and C1 struggled with setup. Three main-queue attempts timed out. Successful solo push-up setup took a median 26.7 s. |
+| D4 · First-time phone placement | Medium · Open | E5 could not tell where to put the phone. A missing body part was the last cue in 24 setup records. Retest with D2. |
+| Two phones appeared to finish at different times | High · Open from alpha | A synchronized two-phone retest is outstanding. |
+| Opponent identity and journal discovery | High / medium · Changes shipped after alpha | Tests cover the generated opponent names and the new tutorial page. The beta survey did not establish whether players understood the names or found the journal unaided. [Nickname fix](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139) · [Journal tutorial](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136) |
 
-On the final supplemental set, valid-rep counting met the target; invalid-rep exclusion and rejection-reason agreement fell below target. Head-only movements and belly-supported reps accounted for most missed faults. On the separate held-out web benchmark, valid-rep recognition rose from 28.0% with the calibrated rules to 56.3% with the learned judge. With ideal rep boundaries the same model reached 78.1% balanced accuracy, suggesting that finding each rep is a priority.
+<a name="42-regression-evidence"></a>**Regression evidence.** All seven CI jobs passed on the beta commit. Flutter passed **6,141** tests and skipped 10. Django passed **430**. Every measured layer met its coverage target. A separate 348-test run covered the app and WebSocket flow with synthetic inputs. The device check used one Galaxy S22 debug build. [Beta CI run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959) · [Coverage, skips and device checks](Testing-Documentation#42-results) · [AI replay](Testing-Documentation#52-results)
 
-### **3.2 Evidence from Beta Use**
+## 5. Final Readiness Assessment and Hypothetical Action Plan
 
-**Rep counts.** Six external testers compared the app’s count with their own when clothing and movement did not interfere. The app was within one rep for 5 of 6 testers on squats and 4 of 6 on push-ups. For squats, four reported an exact match, one a one-rep difference and one a two-rep difference. One tester reported a push-up discrepancy of at least five reps. Each exercise has the same six respondents.
+<a name="51-remaining-risks"></a>**Reconsider public release when priorities 1 and 2 pass on new testers and recordings.** Setup determines whether a player can enter a match. Knee detection determines whether a valid rep earns points.
 
-**Squat setup and overall feedback.** All five recorded online squat setup attempts succeeded. In the survey, five of six external testers said the app’s form feedback matched their movement.
-
-**Push-up knee detection.** Across 40 matches, the app excluded 158 of 504 attempts (31.3%) for form. Knee contact was the most frequent issue in 12 match reports. Three external testers (E1, E5 and E6) reported a knee-contact warning while their knees were off the floor. They suggested loose clothing or nearby objects as possible causes. The reports do not establish how many warnings were false. A separate controlled replay showed a similar pattern: on two clips labelled as valid push-ups, the app counted nine reps and also issued three knee-contact rejections.
-
-### **3.3 Release assessment**
-
-Squats met both counting targets. Improving feedback for shallow squats remains a usability priority. Push-ups met the valid-rep target on the supplemental set, but false knee warnings can take points away from valid reps, while accepted invalid reps can award points unfairly. Public release remains conditional on reducing false knee warnings on new recordings and raising push-up M2 to at least 90%, as specified in section 5.2.
-
-## **4\. Defects, Regression Evidence and Test Readiness**
-
-### **4.1 Open beta defects**
-
-| ID and severity | Evidence and user impact | Status |
-| :---- | :---- | :---- |
-| D1 · High | Three testers (E1, E5, E6) reported knee-contact warnings while their knees were off the floor. A false rejection can change the score and the winner. | Open. Public-release blocker. |
-| D2 · High | E4, E5 and C1 reported difficult push-up setup. Only 1/4 online attempts passed. Median setup time against a bot was 26.7 s. Missing body parts was the last recorded reason in 24 cases. | Open. Public-release blocker. |
-| D4 · Medium | E5 could not tell where to place the phone on the first attempt. Poor framing can prevent setup from completing. | Open. Verify alongside D2. |
-
-### **4.2 Regression evidence**
-
-Automated testing of the beta build passed 6,141 Flutter tests and 430 Django tests. Ten Flutter tests were skipped. Line coverage was 99.6% for models, 98.9% for view models, 97.6% for services, 98.3% for views and 98% for Django. Integration testing covered the core game flow, and a separate replay checked exercise judging.
-
-On December 4, the beta build reproduced the November 28 verdicts on all 48 recordings when scored with the same labels. The later analysis in section 3 re-examined those recordings without changing the app.
-
-The beta tutorial showed players where to find their exercise history. Players opened reports 26 times, although the data do not show how many found them through the tutorial. Virtual opponents also appeared under generated names. The survey did not measure whether testers noticed the names.
-
-## **5\. Final Readiness Assessment and Hypothetical Action Plan**
-
-### **5.1 Remaining risks**
-
-| Area | Assessment |
-| :---- | :---- |
-| Core play and usability | All 40 stored matches generated reports. Push-up setup remains the main obstacle before play; only two of six tutorial visits reached completion. |
-| AI quality and fairness | Squat counting was strong on the corrected recordings. False knee warnings and accepted invalid push-ups can affect a competitive result. These are the highest release risks. |
-| Stability and performance | No 5xx responses, native crashes, or ANRs were observed. Both server response times and end-to-end handset response times met their respective targets. |
-| Privacy and deployment | Camera video stays on the device and telemetry uses allowlisted fields. Retention enforcement still needs verification. Recovery on a replacement instance took 4 min 27 s; moving the production IP and reconnecting an installed app remain unverified. |
-
-### **5.2 Priorities before a public release**
-
-| Priority and action | How to verify completion |
-| :---- | :---- |
-| 1 · Show phone placement and name the body part missing from the frame (D2, D4). | At least 3/4 new testers finish first online setup unaided. At least 80% of online push-up setup attempts pass. |
-| 2 · Reduce false knee-contact warnings (D1). Recalibrate on examples with loose clothing and background objects. | On new labelled recordings, no more than 5% of valid push-ups trigger a knee warning. Raise push-up M2 from 70.0% to at least 90% on the final supplemental set and verify the improvement on new recordings. |
-| 3 · Improve detection of rep starts and ends. A missed rep cannot be classified correctly. | Replay both exercises against the 90%/90%/80% targets. Use the corrected squat labels and report both exact and grouped rejection reasons for push-ups. Report the original fixed-set results separately to track regressions. |
-| 4 · Explain the wait before a virtual opponent can join. | Repeat the beta query with cancellations included. Target ≥85% successful searches and a median successful wait ≤15 s. |
-| 5 · Rehearse production-IP transfer. | From an installed app, reconnect, finish a match and retrieve its saved result after the transfer. |
-
-Release decision: keep the beta available while priorities 1 and 2 are open. Reassess public release when both pass on new testers and recordings. For the final evidence cutoff, reconcile all three in-class responses with the December 11 telemetry extract.
+| <a name="52-priorities-before-a-public-release"></a>Priority | Proposed work and completion check |
+| --- | --- |
+| **1. Push-up setup** | Show phone placement and name the missing body part (D2, D4). At least 3/4 new testers must complete first online setup unaided and ≥80% of timed online push-up setups must succeed. |
+| **2. Fair scoring** | Recalibrate knee detection with loose clothing and background objects (D1). On new labelled recordings, ≤5% of valid push-ups should trigger a knee warning. Raise supplemental push-up M2 from 70% to ≥90% and verify it on new recordings. |
+| **3. Rep boundaries and feedback** | Improve rep detection and shallow-squat cues. Replay both exercises against the 90%/90%/80% references, publishing frozen, supplemental, relabelled and grouped results with their own denominators. |
+| **4. Online play** | Explain the 10-second fallback. Repeat matchmaking with cancellations included (target ≥85% matched, median successful wait ≤15 s). Compare clocks and final scores on two phones in the same match. |
+| **5. Stability and privacy** | Extend ANR and crash tracking to startup and background use. Verify capture on test devices and repeat the <1% ANR check. Time requests on the handset against 500 ms. Verify new local-feature counters and the planned deletion of identifiable beta exports within 30 days. [Privacy and data handling](Design-Documentation#2312-privacy-security-and-operations) |
+| **6. Deployment** | A replacement instance was reachable in 4 min 27 s. Rehearse production-IP transfer, then reconnect from an installed app, complete a match and reopen the saved result. [Recovery drill](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/server-failover.md) |

@@ -1,70 +1,33 @@
-# Project: GymMouse — Real-Time 1v1 Exercise Battles
+## 2. Overview<a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
 
-## Table of contents
-* [1. Document Revision History](#1-document-revision-history)
-* [2. Overview](#2-overview)
-* [3. Test Responsibility & Schedule](#3-test-responsibility--schedule)
-> * [3.1 Who](#31-who)
-> * [3.2 When](#32-when)
-* [4. Unit & Integration Testing](#4-unit--integration-testing)
-> * [4.1 Plan](#41-plan)
-> * [4.2 Results](#42-results)
-* [5. AI Module Testing](#5-ai-module-testing) (Iterations 3–5)
-* [6. Acceptance Testing](#6-acceptance-testing) (Cycles 1 and 2)
-> * [6.1 How the UAT is run](#61-how-the-uat-is-run)
-> * [6.2 UAT stories](#62-uat-stories)
-> * [6.3 Stories, acceptance criteria, and test procedures](#63-stories-acceptance-criteria-and-test-procedures)
-> * [6.4 Results](#64-results)
-> * [6.5 Usability improvements from the heuristic evaluation](#65-usability-improvements-from-the-heuristic-evaluation-iteration-3--4)
-* [7. Alpha & Beta Testing](#7-alpha--beta-testing) (Iteration 5)
-> * [7.1 Plan](#71-plan)
-> * [7.2 Results and follow-up](#72-results-and-follow-up)
+**The December 3 Android beta passed the automated suite.** Public release still depends on helping players finish push-up setup and preventing false knee-contact penalties. [Evaluated build](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7) · [Release decision](Release-Readiness-Report)
 
-# 1. Document Revision History
+| <a name="table-of-contents"></a>Evidence | What we learned |
+| --- | --- |
+| [Unit and integration tests](#42-results) | 6,141 Flutter tests and 430 Django tests passed in CI. Ten Flutter tests were skipped. A separate 348-test run exercised the app and WebSocket flow with synthetic inputs. |
+| [AI replay](#52-results) | On 32 frozen push-up clips the judge counted 82.5% of valid reps, left 76.3% of invalid reps uncounted and gave the expected reason for 42.5%. All three missed their targets. |
+| [Classroom acceptance tests](#64-results) | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. The second cycle lacked squat results for three of the six stories. |
+| [Alpha and beta](#72-results-and-follow-up) | Three alpha testers completed 15/15 assigned tasks. In beta, 4/6 external respondents reported counts within one rep in both exercises. Only 1/4 timed main-queue push-up setups succeeded. |
 
-|Version|Date|Description|
-|-------|----|-----------|
-|Rev.1.0|2026-10-22|Initial version: test responsibility and schedule; unit and integration test plan and the first results (Iteration 2)|
-|Rev.1.1|2026-10-23|Added the PR #10 results (phone tilt fix) to 4.2; App tests re-run on the final Iteration 2 `main` (`9e9a911`); second app coverage attempt on Windows; PR #11 (coverage script); App coverage measured on the final Iteration 2 `main` (`62f6a9d`) with the report as evidence; PR #12 (demo README and video)|
-|Rev.2.0|2026-11-01|Added 6. Acceptance Testing plan: how the UAT is run, six UAT stories with criteria and procedures, frozen from 2026-11-06; results follow in Iteration 4|
-|Rev.2.1|2026-11-03|Iteration 3 results in 4.2 (final main, CI coverage screenshot, who ran the suite); 5. AI Module Testing: the frozen set with its per-set table, labels, assertion per case and threshold commit (5.1), the first run and the re-run after the judge tuning with failure analyses (5.2), what the testing changed and what it leaves to Iteration 4 (5.3); 3.1, 3.2 and 4.1 Iteration 3 revisions; final guideline audit|
-|Rev.2.2|2026-11-04|6. Acceptance Testing follows Requirements Rev.2.3: UAT-1 pose guide, UAT-3 both-ready and live-opponent game elements (no avatar), UAT-4 feedback over time, UAT-5 game points and fever, UAT-6 tutorial; every story run with push-ups and squats. Readability: file paths, branch names and narrative PR numbers taken out; commands, result commits, the evaluation set path and the threshold commit kept|
-|Rev.2.3|2026-11-09|Project renamed from GymRats to GymMouse|
-|Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
-|Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
-|Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
-|Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
-|Rev.2.8|2026-11-16|6.1 says how cycle 1 was run (in class, testers from other teams, one account per tester, sheet in app-flow order); 6.2 notes the cycle 2 date and the characters; UAT-5 procedure step 3 reads the countdown timer; 6.4 cycle 1 results (73/74 steps, 98.6 %), failure analysis and the changes planned from the comments|
-|Rev.2.9|2026-11-18|5.2: AI module evaluation re-run on main `9841a60` after the setup cue, the character's talk and the person check were merged (same numbers as Iteration 3); 6.4: cycle 2 plan (28 steps in user-flow order, the cycle 1 step UAT-1 step 4 split into B3 and D1, the setup cue wording in the expected results). Acceptance criteria unchanged|
-|Rev.2.10|2026-11-18|5.2: the unified push-up knee rule (build flag `PUSHUP_FRAME_KNEE`, off by default) measured off and on on the frozen set at `a9e6cd4`, and the new supplemental Iteration 4 set (16 coordinate-only cases, push-ups and squats, labels pending, M1–M3 N/A) with its commands. The frozen set and its thresholds unchanged|
-|Rev.2.11|2026-11-18|4.2: Iteration 4 results on the final main `7680df6` (CI run on main: test counts, skips, coverage per layer; per-member summary from the members' notes, with the PM's notes); 5.2: final re-run of the frozen set on `7680df6` (rule off by default, same numbers as `9841a60`)|
-|Rev.2.12|2026-11-18|5.2: the supplemental Iteration 4 set scored with confirmed labels on main `7680df6`, knee rule off and on|
-|Rev.2.13|2026-11-19|6.5: usability improvements from the Iteration 3 heuristic evaluation: each issue, the change made, the UAT cycle 1 evidence and the open issues|
-|Rev.2.14|2026-11-19|Consistency fixes before the Iteration 4 submission: 3.1 Iteration 4 revision (PM Hyunwoo Song, Iteration 4 areas; the online battle row without avatars); 4.1 the avatar WebView marked as removed; 5.2 the `a9e6cd4` entry points to the confirmed labels of the `7680df6` entry; UAT-4 criterion 3 and procedure step 4 name the current place of the statistics (display wording only; the acceptance criteria are unchanged); 6.4 cycle 1 build commit and phones, the testers' teams, a 95 % interval for the acceptance rate, and the larger squat text and status frame marked done in Iteration 4 (#73, #77)|
-|Rev.2.15|2026-12-04|Iteration 5 ownership, CI and server verification, battle-judge replay, UAT cycle 2 and alpha/beta plan and results.|
-|Rev.2.16|2026-12-04|Document the five alpha tasks, the November 28 beta protocol and cohort boundaries. Cross-reference the December 2 decisions and the beta-build replay.|
-|Rev.2.17|2026-12-04|7.2: P24 closeout scoped to the alpha and telemetry baseline; beta criteria status table (all pending, beta 12/7–11); alpha 15/15 stated as self-reported. 5.2: new large web-video benchmark summary (1,464 originals, 4,975 intervals; held-out 848 attempts: Iteration 3 → 4 → MLP study, balanced accuracy 20.2% → 34.1% → 45.2% (integration correction)) with label provenance; frozen-set over-counting (107 vs 63 counted reps, 6 / 130 extra events, 1,385 vs 630–1,125 base points) and the in-sample caveat. 4.2: Iteration 5 coverage image caption corrected (numbers come from CI run 47057535959); integration row split into automated dummy-input run, S22 debug-build manual check and not-verified items. 6.4: cycle 2 had one tester sheet whose device field reads "?"|
-|Rev.2.18|2026-12-04|5.2: frozen-set failure analysis (half reps with a head nod and belly-down reps counted; straight-arm kneeling and belly-down rejected as kneesDown); statement that frozen-set M1–M3 were not re-scored on `4d9866b` and why the verdicts are expected unchanged; web benchmark dated and its statistical claim limited to its labels. 4.2: load-test row dated (2026-11-28, `7bc473c`) with burst, 1,000-client and skill-index results. 6.4: cycle 2 tester named. 6.5: issue 4 status updated from cycle 2.|
-|Rev.2.19|2026-12-04|4.2: original CI layer tables for both final builds. 5.2: the December 4 replay output confirms the frozen-set counts on the beta build. 6.4: PM confirmed both Cycle 2 device models.|
-|Rev.2.20|2026-12-04|5.2: correct the shipped Iteration 4 benchmark using the November 16 integration results. 6.4: distinguish accepted classroom steps from exercise coverage. 7.2: describe the voice-guidance removal.|
-|Rev.2.21|2026-12-04|5.2 links the corrected shipped judge to the November 16 benchmark commit. 6.5 records the alpha archive feedback, the tutorial change in #136 and the planned beta check.|
+[Test owners](#31-who) · [Commands and coverage targets](#41-plan) · [Frozen acceptance criteria](#63-stories-acceptance-criteria-and-test-procedures) · [Submitted beta plan](#71-plan)
 
-# 2. Overview
+## 3. Test Responsibility & Schedule
 
-This page says who tests what, when the tests run, and what they measured, so that anyone on the team can run the same commands and get the same numbers. Each section has a **Plan** and **Results**. Plans are commitments: if a goal changes, the original stays next to the revised one, and the reason is given in that iteration's Results.
+### 3.1 Who
 
-| Iteration | Newly required | Keep updated |
-|---|---|---|
-| 2 | Test Responsibility & Schedule; Unit & Integration Testing (plan and first results) | – |
-| 3 | AI Module Testing (thresholds and first results); Acceptance Testing (plan) | Unit & Integration |
-| 4 | Acceptance Testing (results) | Unit & Integration, AI Module |
-| 5 | Alpha & Beta Testing (plan, execution, results) | All of the above |
+Each feature author submits tests in the same pull request and updates them when the implementation changes. Automated app tests isolate the camera, ML Kit, network and secure storage with fakes. For a bug fix, the regression test must fail on the old code. The PM runs the full suite with coverage on the submitted commit. [Component ownership](Design-Documentation#2311-who-owns-what)
 
-# 3. Test Responsibility & Schedule
+#### Iteration 5
 
-## 3.1 Who
+| Owner | Validation focus |
+| --- | --- |
+| Sangwoo Hahn (PM) | Pose-judge replay, integration and release evidence |
+| Jinyoung Park | Google sign-in, friends, matchmaking, ranking, load and recovery |
+| Hyunwoo Song | Pose setup clocks, telemetry, result reports and archive |
+| Woohyun Song | Arcade, hold modes, tutorial and game UI |
 
-Each component has one owner who writes and maintains its tests. The areas match the ownership in [Design Documentation 2.3.11](Design-Documentation#2311-who-owns-what).
+<details>
+<summary>Earlier test owners and iteration schedule</summary>
 
 | Component | Owner |
 |---|---|
@@ -76,26 +39,20 @@ Each component has one owner who writes and maintains its tests. The areas match
 | Online battle (app and battle server) | Sangwoo Hahn |
 | Home, AI matching and versus screens, shared widgets, theme | Woohyun Song |
 
-**Policy for new code**
-* The author of a feature or a fix writes its tests and submits them in the same pull request. A bug fix starts with a test that fails before the fix.
-* Whoever changes a file updates its tests in the same pull request, even in another owner's area.
-* Tests never use the real network, the team server, the camera, ML Kit, or secure storage. They use the hand-written fakes kept with the app tests.
-* The PM runs the full suite with coverage on the submitted commit at the end of each iteration and updates 4.2.
-
 *Revision (Iteration 3, 2026-11-03):* the PM role passed to Jinyoung Park for Iteration 3 (the end-of-iteration run in 4.2 and the AI module evaluation in 5 are his). Areas added in Iteration 3 and their test owners, as merged ([Design Documentation 2.3.11](Design-Documentation#2311-who-owns-what)): battle game rules, fever, KO and bot levels, the rules screen and the safety warning, score history and the new Home: Woohyun Song; squat judge and setup, squat battles and matching per exercise, SOMA avatars and the opponent view: Sangwoo Hahn; push-up recordings and judge accuracy: Hyunwoo Song; the CI workflow and the AI evaluation set and runner: Jinyoung Park. The rows above stay as planned; cross-owner edits were agreed in the PRs.
 
 *Revision (Iteration 4, 2026-11-19):* the PM role passed to Hyunwoo Song for Iteration 4 (the merges in the team-plan order, the end-of-iteration results in 4.2, the AI module re-runs in 5.2 and the acceptance tests in 6). "(PM)" is dropped from Woohyun Song's row (he was the PM in Iteration 2, when the table was written), and the row "Online battle and avatars" now reads "Online battle", because the drawn characters replaced the avatars (PR #52). Areas added in Iteration 4 and their test owners, as merged (4.2, Iteration 4 per member): the home lobby, the battle stage, the characters and character select, the matching and end screens, the result report, the archive and statistics screens, the form feedback screen, the setup cues readable from a distance, and the character's talk and mission after a battle: Woohyun Song; voice guidance, battle music and hit sounds, the cumulative statistics (app and the stats endpoint), squat form feedback and the tutorial: Jinyoung Park; the push-up and squat setup silhouettes, the push-up judge changes, the phone-angle display of the UAT build, the person continuity check and the unified knee rule (both off by default) and the Iteration 4 evaluation set: Sangwoo Hahn. The other rows stay as planned.
 
-### Iteration 5
+| Iteration | Newly required | Keep updated |
+|---|---|---|
+| 2 | Test Responsibility & Schedule; Unit & Integration Testing (plan and first results) | – |
+| 3 | AI Module Testing (thresholds and first results); Acceptance Testing (plan) | Unit & Integration |
+| 4 | Acceptance Testing (results) | Unit & Integration, AI Module |
+| 5 | Alpha & Beta Testing (plan, execution, results) | All of the above |
 
-| Owner | Validation focus |
-| --- | --- |
-| Sangwoo Hahn (PM) | Pose-judge replay, integration and release evidence |
-| Jinyoung Park | Google sign-in, friends, matchmaking, ranking, load and recovery |
-| Hyunwoo Song | Pose setup clocks, telemetry, result reports and archive |
-| Woohyun Song | Arcade, hold modes, tutorial and game UI |
+</details>
 
-## 3.2 When
+### 3.2 When
 
 | When | What runs | Who | Must pass to merge |
 |---|---|---|---|
@@ -104,17 +61,13 @@ Each component has one owner who writes and maintains its tests. The areas match
 | After a battle server deploy (opt-in) | The live check of the app's session against the team server (see 4.1) | Sangwoo Hahn | – |
 | End of each iteration | Full suite with coverage on the submitted commit; results recorded in 4.2 | PM | – |
 
-There is no CI (GitHub Actions) yet; all tests run on the developers' machines.
+GitHub Actions has run on each pull request since October 26. It runs Flutter analysis and tests, four coverage shards and Django tests with coverage. The PR author runs the tests locally first. The PM checks the CI results before merging. Before October 26 the checks ran on developers’ machines.
 
-*Revision (2026-10-26):* GitHub Actions now runs on every pull request: `flutter analyze` and `flutter test`, the per-layer coverage in four shards (the per-file coverage script and the per-layer merge script of 4.1), and `pytest --cov` for the REST API, and posts the numbers as a sticky comment on the PR. The rows above still hold: the author runs the tests before opening the PR, and the PM merges only with the CI comment green.
+## 4. Unit & Integration Testing
 
-# 4. Unit & Integration Testing
+### 4.1 Plan
 
-*Required from Iteration 2; kept up to date every iteration.*
-
-## 4.1 Plan
-
-### Frameworks
+#### Frameworks
 
 | Component | Test framework | Mocking / isolation | Coverage tool |
 |---|---|---|---|
@@ -123,7 +76,7 @@ There is no CI (GitHub Actions) yet; all tests run on the developers' machines.
 | Battle server (Dart) | `flutter_test`, the real battle server on loopback sockets | Fake result store, a local HTTP server standing in for Django | Not measured (outside the Flutter package) |
 | REST API (Django) | `pytest`, `pytest-django` | Django test client, in-memory SQLite, fixed test secrets in the test settings | `pytest-cov` |
 
-### Unit and integration tests
+#### Unit and integration tests
 
 Most tests are unit tests of one class with fakes around it. These tests check several parts working together:
 
@@ -136,7 +89,7 @@ Most tests are unit tests of one class with fakes around it. These tests check s
 | REST API | URL routing, serializers, views, JWT authentication and the database together, through the Django test client |
 | Live server check (opt-in) | The app's session against the deployed server over WSS. Skipped by default. |
 
-### Coverage goals by layer (line coverage)
+#### Coverage goals by layer (line coverage)
 
 | Layer | Target | Why |
 |---|---|---|
@@ -147,13 +100,13 @@ Most tests are unit tests of one class with fakes around it. These tests check s
 | REST API (Django: accounts, matches, project settings) | 90% | Business rules, authentication, and data integrity |
 | Battle server (Dart) | – (no number yet) | Behavior-tested through the integration tests above; line coverage once it has its own Dart package |
 
-### Scope & exclusions
+#### Scope & exclusions
 
 * **Excluded from the numbers:** the demo entry points (manual testing). The app entry point, the config, the shared protocol code and the theme are counted in "Other", not in a layer. Files that no test loads (interfaces, constants) do not appear in lcov.
 * **Covered only by manual checks on a phone:** the device parts of the camera service, the pose estimator and the camera preview widget (real camera, ML Kit), and the gravity and gyroscope channel on the Android side (until Iteration 4 also the three.js avatar page in the WebView, removed with the 3D avatars in PR #52). Their logic is tested through fakes.
 * **Server:** tests use an in-memory SQLite database and a fast password hasher (MD5, in the test settings); production uses bcrypt. The WSGI entry point is only loaded by gunicorn.
 
-### Reproducible commands
+#### Reproducible commands
 
 Environment: Flutter stable with Dart `^3.13.4` (the app's pubspec constraint), Python 3.12. No environment variables are needed: the server tests set their own throwaway secrets.
 
@@ -188,9 +141,44 @@ The per-layer coverage script (the last command of each app block above) merges 
 
 The Iteration 5 Django baseline was reproduced on Ubuntu 24.04/WSL. The local Windows run failed 21 operations-oriented tests and is recorded separately from the passing Linux result.
 
-## 4.2 Results
+### 4.2 Results
 
-### Iteration 2
+#### Iteration 5
+
+##### 2026-12-03 · beta baseline `4d9866b`
+
+All seven CI jobs passed. Flutter recorded 6,141 passes, zero failures and 10 skips (nine recorded push-up cases and one opt-in live WebSocket test). Django recorded 430 passes and zero failures. Its earlier 114-test baseline preceded Google login and profile, friends, matching, rankings, telemetry and operations tests. [Beta CI run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959)
+
+| Layer | Target | Actual | Result |
+| --- | ---: | ---: | --- |
+| Model | 90% | 99.6% | Pass |
+| ViewModel | 90% | 98.9% | Pass |
+| Service | 85% | 97.6% | Pass |
+| View | 75% | 98.3% | Pass |
+| Django API | 90% | 98% | Pass |
+| Dart battle server | — | Coverage percentage not measured | Integration and load evidence below |
+
+On Windows, 6,137 Flutter tests passed, four timing-sensitive cases failed and ten were skipped. Rerunning the four affected test files serially passed 130/130, including those four cases. The Windows Django run passed 409 and failed 21 Linux-oriented checks. Ubuntu 24.04 on WSL passed all 430.
+
+**Reproduce.** In `gymrats_app/`, run `flutter analyze`, `flutter test`, and the per-file coverage jobs in [the CI workflow](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/.github/workflows/tests.yml). In `server/`, run `python -m pytest --cov` under Linux/WSL. The [P19 integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) records the exact commands and environment.
+
+Flutter line coverage was 98.2% (32,928 of 33,532 lines). The CI screenshot breaks these totals down by layer.
+
+![Iteration 5 CI app coverage by layer on 4d9866b](images/testing/iter5-ci-coverage-4d9866b.png)
+
+**Integration, load and recovery**
+
+| Check | Result and limits |
+| --- | --- |
+| App and WebSocket integration | 348 Flutter tests passed serially against a loopback server on the beta runtime. Synthetic poses and rep events exercised setup through final scores. Fake repositories covered account, friend, arcade, result and journal flows. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
+| Physical device | A Galaxy S22 (Android 13, debug build, existing session) reached online setup, recovered from a setup timeout, switched ranking tabs, opened the friend form and reopened a saved report. This check left fresh Google sign-in, a two-phone invite and battle, a new camera-scored round, rematch, disconnect, event delivery and the store-signed build unverified. [Device record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
+| WebSocket load, November 28 | At 200 concurrent synthetic clients on the team server, 600/600 rounds finished and p99 matchmaking took 1.61 s. The development Mac finished a 200-client burst and a 1,000-client run. These loopback runs excluded network and TLS overhead. The report records memory, skill-index time and per-rep timing. [Load measurements](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/matchmaking-load.md) |
+| Recovery drill, November 28–29 | Service restart and off-host restore passed. Login and history worked after restore. A replacement instance was reachable in 4 min 27 s (about 24 min including snapshot creation). Production-IP transfer and reconnection from an installed app still need a drill. [Recovery record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/server-failover.md) |
+
+<details>
+<summary>Earlier unit and integration results (Iterations 2–4)</summary>
+
+#### Iteration 2
 
 **Summary**
 
@@ -253,9 +241,9 @@ REST API coverage and test output on `bf141af`:
 <img width="900" alt="REST API pytest output" src="images/testing/iter2-server-pytest.png" />
 </p>
 
-### Iteration 3
+#### Iteration 3
 
-#### 2026-11-03 · commit `f03a460` · every Iteration 3 pull request merged; heuristic-evaluation build
+##### 2026-11-03 · commit `f03a460` · every Iteration 3 pull request merged; heuristic-evaluation build
 
 main after the last Iteration 3 pull request (the push-up judge tuning of 2026-11-03; its app code is the commit `a643088`, which CI measured). The Iteration 3 demo build and the APK for the heuristic evaluation (`submission.zip` → `app.apk`, `flutter build apk --release`) are built from this app code, and the team server was redeployed on 2026-11-03 from `e6b16fe`, whose server code is unchanged since (Django with migration `matches.0003_match_scores`, battle server release `20261102T174257Z-main-e6b16fe`).
 
@@ -288,9 +276,9 @@ Commands as in 4.1, run by Jinyoung Park (PM) on a clean checkout of `f03a460` (
 
 - Test cases added or changed in Iteration 3 are listed per PR in the PR bodies and per push in each member's notes under `docs/testing/iteration-3/`.
 
-### Iteration 4
+#### Iteration 4
 
-#### 2026-11-18 · commit `7680df6` · final Iteration 4 main (every Iteration 4 pull request merged)
+##### 2026-11-18 · commit `7680df6` · final Iteration 4 main (every Iteration 4 pull request merged)
 
 main after the last Iteration 4 pull request (#77, the setup cue board above the camera). 30 pull requests, #45–#77, were merged between 2026-11-11 and 2026-11-18; the three merged after PR #74 were #76 (the next battle's mission), #75 (the unified push-up knee rule, off by default, and the Iteration 4 evaluation set, 5.2) and #77. Coverage and test counts come from the GitHub Actions workflow "Tests and coverage" that ran on the push of `7680df6` to main ([run 44285881008](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/44285881008), 2026-11-18 19:29 KST, every job succeeded). CI ran on ubuntu-latest with Flutter 3.47.5 / Dart 3.13.4 and Python 3.12, using the commands in 4.1: the per-file coverage script in four shards, merged with the per-layer coverage script. The plan and the targets are unchanged this iteration.
 
@@ -332,44 +320,13 @@ The table is from the coverage-by-layer artifact for [run 44285881008](https://g
 
 - Test cases added or changed in Iteration 4 are listed per PR in the PR bodies and per push in each member's notes under `docs/testing/iteration-4/`.
 
-### Iteration 5
+</details>
 
-#### 2026-12-03 · beta baseline `4d9866b`
+## 5. AI Module Testing
 
-[GitHub Actions run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959) passed all seven jobs. The Flutter suite passed 6,141 tests and skipped 10. Django passed 430 tests. The prior 114-test Django baseline predates the additional Google login and profile, friend invitations, skill matching, rankings, telemetry, and operations coverage. The ten skips are nine recorded push-up cases and one opt-in public WebSocket smoke test. They are excluded from the pass count.
+The AI test asks three questions about the same recorded rep. Did a valid rep count? Did an invalid rep stay uncounted? Did the player see the right reason? The team committed the thresholds before the first run. [On-device judge design](Design-Documentation#232-rep-judging-on-device-ai-module)
 
-| Layer | Target | Actual | Result |
-| --- | ---: | ---: | --- |
-| Model | 90% | 99.6% | Pass |
-| ViewModel | 90% | 98.9% | Pass |
-| Service | 85% | 97.6% | Pass |
-| View | 75% | 98.3% | Pass |
-| Django API | 90% | 98% | Pass |
-| Dart battle server | — | Coverage percentage not measured | Integration and load evidence below |
-
-On Windows, 6,137 Flutter tests passed, four timing-sensitive cases failed and ten were skipped. Rerunning the four affected test files serially passed 130/130, including those four cases. The Windows Django run passed 409 and failed 21 Linux-oriented checks. Ubuntu 24.04 on WSL passed all 430.
-
-**Reproduce.** In `gymrats_app/`, run `flutter analyze`, `flutter test`, and the per-file coverage jobs in [the CI workflow](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/.github/workflows/tests.yml). In `server/`, run `python -m pytest --cov` under Linux/WSL. The [P19 integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) records the exact commands and environment.
-
-The original Flutter coverage table from [run 47057535959](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959) shows lines hit and found. Total coverage was 32,928 of 33,532 lines (98.2%). Django coverage is reported separately above.
-
-![Iteration 5 CI app coverage by layer on 4d9866b](images/testing/iter5-ci-coverage-4d9866b.png)
-
-| Further validation | Result | Scope |
-| --- | --- | --- |
-| App and WebSocket integration (a): automated dummy-input run | 348 Flutter tests passed in one serial run (`--concurrency=1`) on the `4d9866b` runtime code. The battle server ran on loopback. Account flows used the fake authentication repository and Google provider; pose setup used fixed landmarks; the online match ran through final scores and outcome with synthetic poses and submitted rep events; friend, arcade, result and archive tests used test accounts, fixtures or repositories. | Dummy input only: no real camera, no real Google sign-in, no production match. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
-| App and WebSocket integration (b): manual check on one phone | Galaxy S22 (SM-S901N, Android 13), **debug** build of `4d9866b`, already signed-in session. Observed: cold start; the existing authenticated session opened; main push-up matchmaking reached the safety notice and camera permission and entered the setup window; letting preparation expire showed the cancellation screen with the local player unready and rematch / return-home actions; the ranking showed overall and friends tabs and switched exercises; the friend screen loaded its empty state and invite form; a prior AI push-up match reopened from the archive with its game report and detailed form analysis. | One phone, debug build, existing session. Confirming the P17 events from these flows is pending. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
-| App and WebSocket integration (c): not verified in Iteration 5 | Not run | A fresh Google sign-in; a friend invitation across two phones; a live match between two phones; a new camera-scored round; the store-signed build (the phone check used the debug build). A successful rematch and a disconnect during play are also pending. [Integration record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/testing/iteration-5/integration.md) |
-| Dart WebSocket server load (P20, 2026-11-28, base `main` `7bc473c`, before the beta build) | Team server (TS1): 200 concurrent synthetic clients, 600/600 rounds completed, real-opponent wait p50 3 ms / p99 1.61 s. Same tools on a development Mac: a 200-client burst joining at once (S2) connected 200/200 with 0 connection errors and completed 200/200 rounds; a 1,000-client headroom run (S4) completed 1,000/1,000 rounds; `rep.submit` → `rep.accepted` p99 ≤ 2 ms in every scenario; server resident memory at most 82 MB (S4). Skill index: 100,000 accounts build in 203 ms and a nearest-skill search takes 0.08 µs; `POST /internal/skills` reads 1,000 accounts in 111 ms. Measured values only: the report set no pass/fail targets in advance. | Client and server on the same machine over loopback (no network or TLS), synthetic users. [Load report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/matchmaking-load.md) |
-| API and battle server recovery | The November 28 drill verified service restarts and an isolated restore. On November 29 the team restored an off-host bucket copy and verified login and history. The replacement-instance drill reached external connectivity in 4 min 27 s, approximately 24 min including snapshot creation. | Used a replacement IP. Production IP transfer and reconnect from an already installed app remain unverified. [Recovery report](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/server-failover.md) |
-
-# 5. AI Module Testing
-
-*Required from Iteration 3 (thresholds declared and first results); kept up to date from Iteration 4.*
-
-Plan committed before the first run: the evaluation plan and the README in the evaluation set's folder (merged 2026-10-30 KST) declare the protocol, the 32 cases (four members × 8 sets, positions A–D, complete on 2026-11-02), the expected labels, the per-case assertion and the thresholds M1 count accuracy ≥ 90%, M2 rejection rate ≥ 90%, M3 right reason ≥ 80%. Results follow in this section after the run on a pinned main commit (Iteration 3). The module under test is the on-device rep judging ([Design Documentation 2.3.2](Design-Documentation#232-rep-judging-on-device-ai-module)).
-
-## 5.1 Set, labels and runner (frozen 2026-11-03)
+### 5.1 Set, labels and runner (frozen 2026-11-03)
 - Cases: `gymrats_app/test/ai_eval/cases/{HS,JP,SWH,HSW}/` — 4 recorders × 8 sets = 32 recordings (landmarks and phone sensors only, no video), 270 labelled reps. Labels (`label.perRep`) come from the record sheets; each recorder's sheet is in the folder. Deviations from the protocol (Sangwoo's sets 5 reps / 30 s, Hyunwoo's set 4 with 11 descents and set 7 with 5 reps, Woohyun's set 1 with 5 and set 5 with 9 reps, Jinyoung's distances not measured) are listed in the README of the evaluation set's folder and kept as recorded.
 - Ground truth: the motion the recorder actually did, written on the sheet during the recording; the PM transferred it to the files (10-31 ~ 11-03). Hyunwoo checked all 32 files on 11-02 (open, kinds and counts as on the sheets, 17–26 fps). No case has been added, edited or removed since the set was frozen on main at `dccd84a`; an addition would be listed in the README with its date and reason.
 - Per set (the recording standard, Hyunwoo's recording standard sheet of 2026-10-29/30): one case per recorder and set, 10 reps planned per case (Sangwoo's cases 5), 60-second round, lighting `bright`, phone at A/B = 50 cm and C/D = 100 cm from the fingertip line, A/C at 60–65° and B/D at 75–80°.
@@ -393,7 +350,32 @@ Plan committed before the first run: the evaluation plan and the README in the e
 
 - Iteration 5 battle settings: `RepJudge.forBattle` enables the validity MLP, knee specialist, frame-level knee evidence and the battle depth gate by default. The build flag discussed below describes the earlier Iteration 4 configuration.
 
-## 5.2 Results
+### 5.2 Results
+
+#### Beta-build replay<a name="2026-11-28--battle-judge-evaluated-at-d10d0dc"></a>
+
+The December 4 replay on `4d9866b` reproduced the November 28 results at `d10d0dc` on all 48 recordings (350 labelled reps). The original pass criteria apply to the 32 frozen push-up clips. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json) · [Verification on the beta build](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md)
+
+| Frozen push-up set (32 clips, 270 labelled reps) | Target | Actual | Result |
+| --- | ---: | ---: | --- |
+| M1 · Valid motion counted | ≥90% | 52/63 (82.5%) | Fail |
+| M2 · Invalid motion uncounted | ≥90% | 158/207 (76.3%) | Fail |
+| M3 · Exact rejection reason | ≥80% | 88/207 (42.5%) | Fail |
+
+**Where the score went wrong.** The judge awarded 107 counted reps across the frozen recordings, which contain 63 labelled valid reps. Six extra counted events and 130 extra rejected events had no matching label and fall outside the table's denominators. All emitted events contributed 1,385 base points against an expected 630–1,125. Of the 49 labelled invalid reps that counted, 21 were head nods and 20 were belly-supported push-ups. The judge also mistook kneeling with straight arms or belly contact for knee contact. M2 had met its target in Iteration 4. [Per-clip analysis and replay command](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md)
+
+**Scope.** The model and thresholds were developed or inspected on related data. On the supplemental recordings both knee-push-up clips scored zero (10 reps), and six of ten incomplete-extension push-ups counted. The December 4 run counted 11 of 20 valid squats under the original labels. These replays exercise the judge with recorded poses from team members.
+
+#### Squats after label review
+
+On December 11 the team corrected three supplemental squat clips after inspecting the results. The runtime code and all 32 frozen push-up clips stayed the same. The revised labels include one additional repetition. [Label changes and replay on both label sets](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/042832c/gymrats_app/test/ai_eval/results/2026-12-11_squat-relabel_p18.md)
+
+| Supplemental squat labels | Valid reps counted | Invalid reps left uncounted | Exact reason given |
+| --- | ---: | ---: | ---: |
+| Original | 11/20 (55.0%) | 20/20 (100%) | 10/20 (50.0%) |
+| Revised | 10/10 (100%) | 30/31 (96.8%) | 17/31 (54.8%) |
+
+Thirteen of the 31 invalid squats in the revised set produced no event. They earned no points, but the player received no correction.
 
 #### Iteration 5 push-ups with two reporting categories
 
@@ -446,25 +428,12 @@ Of the 30 invalid repetitions, the grouped reasons matched on 10/10 knee, 7/10 b
 - **Iteration 4 → 5.** With the learned validity model at the app’s detected rep events, normal-rep recognition rose from 28.0% to 56.3% and balanced accuracy from 34.1% to 45.2% (+11.1 percentage points). Explicit fault rejection fell from 40.2% to 34.0%. The shipped battle judge also checks knee-specific and frame-level evidence. In the separate November 18 phone set, all ten knee push-ups scored zero.
 - **Where the remaining error is.** With ideal boundaries the same classifier reaches 78.1% balanced accuracy, while 391 of the 848 attempts receive no verdict at the app's event times. Most of the remaining gap is therefore in repetition detection on continuous video rather than in form classification, which sets the priority for the next iteration: the event finder.
 
-**Limitations.** Results are replays of recorded landmark streams, not live phone sessions; web videos carry no phone-tilt signal, so phone-movement checks are not exercised. The MLP rows use the Iteration 4 study configuration; the exact Iteration 5 battle configuration (validity MLP plus knee specialist and frame-level knee evidence) is scored on the team's recordings in the entry below and was not separately re-scored on this web set. Sources and reproduction steps: [`pushup-nine-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-nine-benchmark.md), [`pushup-span-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-span-benchmark.md).
+**Limitations.** Results are replays of recorded landmark streams, not live phone sessions; web videos carry no phone-tilt signal, so phone-movement checks are not exercised. The MLP rows use the Iteration 4 study configuration; the exact Iteration 5 battle configuration (validity MLP plus knee specialist and frame-level knee evidence) is scored on the team’s recordings in the [beta-build replay](#beta-build-replay). The web set has no separate score for that configuration. Sources and reproduction steps: [`pushup-nine-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-nine-benchmark.md), [`pushup-span-benchmark.md`](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-4/pushup-span-benchmark.md).
 
-#### 2026-11-28 · battle judge evaluated at `d10d0dc`
+<details>
+<summary>Earlier phone replays (November 3 and 18), settings and per-case failures</summary>
 
-| Frozen push-up set (32 clips, 270 labelled reps) | Target | Actual | Result |
-| --- | ---: | ---: | --- |
-| M1 · Valid motion counted | ≥90% | 52/63 (82.5%) | Fail |
-| M2 · Invalid motion uncounted | ≥90% | 158/207 (76.3%) | Fail |
-| M3 · Exact rejection reason | ≥80% | 88/207 (42.5%) | Fail |
-
-**Over-counting on the frozen set.** The replay emitted 107 counted reps where the labels expect 63, and 1,385 base points where the labels give an expected range of 630–1,125. The scorer aligns each clip's labelled reps with the emitted events by minimum edits; 6 extra valid events and 130 extra rejected events had no labelled partner and are kept out of the M1–M3 denominators. The counts and points above include every emitted event, extras included.
-
-**In-sample caveat.** The model and thresholds were previously developed or inspected on related data. These results describe these recordings only: there was no new training, and they are not an unseen-person estimate or a live-camera validation.
-
-**Failure analysis (frozen set).** Of the 49 faulty reps that were not rejected (207 − 158), 41 come from two motions: 21 half reps with only a head nod were counted (set 3, "halfRepHeadNod") and 20 belly-down reps were counted (set 6). M3 is low mainly because two other faults are rejected for the wrong reason: kneeling with straight arms (set 8) and belly-down reps are rejected as `kneesDown` instead of `armsStraight` and `bellyDown`, so the rep is refused but the shown reason is wrong. Per-clip sequences are in the linked P18 report.
-
-M2 fell below its target after passing in Iteration 4. Across the supplemental recordings, all ten knee push-ups earned zero points. Six of ten incomplete-extension push-ups were **incorrectly counted**, and 11/20 valid squats counted. The full replay covered 48 recordings and 350 labelled reps. The runner and scoring-boundary checks passed; the frozen-set targets above still failed. P19 repeated the 48-clip replay on the beta build on December 4. It again recorded zero points on both knee clips, six counted incomplete extensions and 11/20 valid squats. The November 28 run (d10d0dc) and the December 4 replay on the beta build (4d9866b) gave the same frozen-set results: M1 52/63 (82.5%), M2 158/207 (76.3%) and M3 88/207 (42.5%). The beta run scored all 32 frozen clips within the 48-clip replay. [Replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json). [Beta-build verification](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md) [Method, per-clip results and reproduction command](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/pose-evaluation.md)
-
-#### 2026-11-18 · code at commit `7680df6` · AI module evaluation, final Iteration 4 main (frozen set unchanged)
+##### 2026-11-18 · code at commit `7680df6` · AI module evaluation, final Iteration 4 main (frozen set unchanged)
 Final Iteration 4 re-run on main after every Iteration 4 pull request was merged, including PR #75 (Sangwoo Hahn, merged as `82113be`), which unified the push-up knee evidence into one rule behind the build flag `PUSHUP_FRAME_KNEE`, **off by default**. The frozen set of 5.1 (32 cases, 270 labelled reps) and the thresholds are unchanged; no commit since `dccd84a` touches the cases folder. The PM ran `flutter test --no-pub test/ai_eval/ai_eval_test.dart` from `gymrats_app/` on 2026-11-18 (19:46 KST) on a tree whose `gymrats_app/` is identical to main `7680df6` (1 test passed; Windows, Flutter 3.47.5 / Dart 3.13.4; default build).
 
 | Metric | Default build, rule off (main `7680df6`) | Rule on (`PUSHUP_FRAME_KNEE=true`, `a9e6cd4`, entry below) | Threshold | Result (default build) |
@@ -477,7 +446,7 @@ Final Iteration 4 re-run on main after every Iteration 4 pull request was merged
 - **Why the rule stays off:** with the rule on, M1 and M3 rise (one more normal rep counted, seven more rejections with the right reason), but M2 falls below its threshold (seven more incorrect reps not rejected), and the supplemental Iteration 4 set (`gymrats_app/test/ai_eval/cases_iter4/`, 16 cases; evaluator in `gymrats_app/test/ai_eval/iter4/`; reports `gymrats_app/test/ai_eval/results/2026-11-18_pr75_fixed_iter4_{on,off}.md`) now has confirmed labels: with the rule on its M1–M3 rise from 56.7 / 84.0 / 44.0 % to 70.0 / 90.0 / 50.0 % (entry below), but the set is small, not a fresh holdout, and the frozen-set M2 still falls below its threshold. Sangwoo Hahn's notes add that Hyunwoo's new clips informed the rule, so that set is not a fresh holdout for it (`docs/testing/iteration-4/Sangwoo-Hahn.md`).
 - The team deferred the battle configuration decision at the time of this run. The Iteration 5 outcome appears above.
 
-#### 2026-11-18 · code at commit `7680df6` (final main) · supplemental Iteration 4 set with confirmed labels, knee rule off and on
+##### 2026-11-18 · code at commit `7680df6` (final main) · supplemental Iteration 4 set with confirmed labels, knee rule off and on
 The recorders (Hyunwoo Song, Sangwoo Hahn) confirmed with the PM that every clip is five repetitions of its filmed scenario, so each case is labelled 5 × its scenario (`valid` for normal and chair, otherwise the reject reason; 80 labelled reps). The labels are in each case file and the record sheets, and the manifest is refreshed (`--verify-only` passes). Frozen-set numbers are the same as in the entry below.
 
 | Supplemental set (16 cases, 80 reps) | M1 rule off | M1 rule on | M2 rule off | M2 rule on | M3 rule off | M3 rule on |
@@ -494,7 +463,7 @@ The recorders (Hyunwoo Song, Sangwoo Hahn) confirmed with the PM that every clip
 
 Run by the PM on 2026-11-18 (Windows, Flutter 3.47.5): `flutter test --no-pub --dart-define=PUSHUP_FRAME_KNEE=false test/ai_eval/iter4` and the same with `true`, 13 tests passed each; reports `gymrats_app/test/ai_eval/results/2026-11-18_main-7680df6_iter4_confirmed_{off,on}.{md,json}`.
 
-#### 2026-11-18 · code at commit `a9e6cd4` (the knee-evidence change with main `0a17580` merged in; merged to main as `82113be`) · unified knee rule off and on, and the supplemental Iteration 4 set
+##### 2026-11-18 · code at commit `a9e6cd4` (the knee-evidence change with main `0a17580` merged in; merged to main as `82113be`) · unified knee rule off and on, and the supplemental Iteration 4 set
 > **Superseded for the supplemental set:** its labels were confirmed later the same day, and the `7680df6` entry above scores it (M1–M3 there). "Labels pending" and "N/A" below describe this run only.
 
 The change adds a unified push-up knee rule behind the build flag `PUSHUP_FRAME_KNEE` (default false; [Design Documentation 2.3.2](Design-Documentation#232-rep-judging-on-device-ai-module)) and a separate supplemental set. Both modes were run on the same code; the frozen set of 5.1 and its scorer are unchanged.
@@ -520,7 +489,7 @@ python tools/diagnose/import_iter4_video_cases.py --verify-only --output gymrats
 ```
 Evaluator tests: 13 passed with the rule off and 13 with it on. Next: the recorders or the PM confirm the actual counts and per-rep labels on the record sheets, the labels go into the case files (`--refresh-manifest`), and both modes are run again before the default is decided.
 
-#### 2026-11-18 · code at commit `9841a60` · AI module evaluation, Iteration 4 re-run on main (frozen set unchanged)
+##### 2026-11-18 · code at commit `9841a60` · AI module evaluation, Iteration 4 re-run on main (frozen set unchanged)
 Re-run of the frozen set (5.1) on main after PR #74. The 32 cases, 270 labelled reps and the thresholds are unchanged: no commit since the freeze at `dccd84a` touches the cases folder. Command, from `gymrats_app/`: `flutter pub get`, then `flutter test test/ai_eval/ai_eval_test.dart` (1 test passed; report printed and written to `build/ai_eval/report.md`). The PM ran it on 2026-11-18 (Windows, Flutter 3.47.5 / Dart 3.13.4; ML Kit pose detection 0.16.1, `accurate` model, the rep judge's default configuration at the commit). The replay is deterministic, so any machine gives the same numbers.
 
 | Metric | Iteration 3 after the tuning (`269eba7`) | Iteration 4 main (`9841a60`) | Threshold | Result |
@@ -533,7 +502,7 @@ Re-run of the frozen set (5.1) on main after PR #74. The 32 cases, 270 labelled 
 - **Failure analysis:** unchanged from the 2026-11-03 run below. The open items of 5.3 are still open: the set 4 lock-out reason, the `armsStraight` reason of set 8, belly-down reps that are counted, and the normal reps of SWH set 7. Sangwoo Hahn's S1 work also measured the judge on a larger set of recorded videos with labels the agent proposed. Those numbers are not part of this plan (5.1): the labels were not adjudicated by people, and the set was not frozen before the run. They are reported in his notes and the push-up benchmark reports under `docs/iteration-4/`, not here.
 - **Pull request #75, then open:** an earlier version (push-up knee endpoint rule, on by default; `b15bb3a`) scored M1 77.8 % (49/63) on the frozen set in its PR body, one more false rejection in JP's set 1 normal recording, with M2 and M3 unchanged. It was revised before the merge; the final version and the final re-run (schedule P20) are the `7680df6` entry above.
 
-#### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
+##### 2026-11-03 · code at commit `269eba7` · AI module evaluation, re-run after the push-up judge tuning of 2026-11-03 (tuned on the same set)
 The four judge changes of that tuning (5.3) were chosen from these same 32 recordings, so this run is **in-sample**; it is reported beside the first run, not instead of it, and a check on new recordings at other phone angles is Iteration 4 work. Full report: in the results folder of the evaluation set (file named by the date and the commit); Hyunwoo's own run before the merge gave the same numbers.
 
 | Metric | First run (`dccd84a`) | After the tuning (`269eba7`) | Threshold | Result |
@@ -544,10 +513,10 @@ The four judge changes of that tuning (5.3) were chosen from these same 32 recor
 
 Per person M1: JP 14.3 → 90 %, SWH 20 → 53 %, HS 87.5 → 88 %, HSW 81.8 → 82 %. Per set: set 1 M1 63.3 → 86.7 %, set 7 34.5 → 75.9 %, set 4 M1 0 → 50 % and M3 9.4 → 34.4 %, sets 2, 3 and 5 unchanged (set 2 M3 100 → 94.3 %), set 6 (belly down) unchanged at M2 62.9 %. Cost on the 12 earlier push-up fixtures: 3 cheat reps now count (two head nods, one bow). Still open: belly-down reps (13 of 35 counted, phone angle suspected), the lower-body jitter of SWH set 7, the set 4 and set 8 reasons.
 
-#### 2026-11-03 · code at commit `dccd84a` · AI module evaluation, first run on main (the evaluation set merged)
+##### 2026-11-03 · code at commit `dccd84a` · AI module evaluation, first run on main (the evaluation set merged)
 Re-run on main right after the merge (full report with the per-set and per-case tables in the results folder of the evaluation set). The numbers are identical to the first run below, as the judge code did not change between `e6b16fe` and `dccd84a`, and to Hyunwoo's independent run during the review of the evaluation set.
 
-### First run · 2026-11-03 · before the merge (labels at `08bd2e9`, judge code = main `e6b16fe`)
+#### First run · 2026-11-03 · before the merge (labels at `08bd2e9`, judge code = main `e6b16fe`)
 
 | Metric | Value | Threshold | Result |
 |---|---|---|---|
@@ -566,7 +535,14 @@ Re-run on main right after the merge (full report with the per-set and per-case 
 4. Set 6, belly down (M2 62.9 %): Sangwoo's and Jinyoung's belly reps are mostly counted (false counts); Hyunwoo's are rejected as `kneesDown` (5) or `insufficientDepth` (4) with 1 counted; only Woohyun's are `bellyDown`.
 5. Sets 2, 3 and 5 are right for everyone (M2 ≥ 97 %, M3 ≥ 79 %).
 
-## 5.3 What the AI testing changed
+</details>
+
+### 5.3 What the AI testing changed
+
+Early phone recordings revealed two costly mistakes. The pose model could misread a straight plank, and a head nod could cross the push-up depth threshold. Those findings changed the pose model, the shoulder-depth check and the rep grades. The frozen replay measures how those changes affected counting and feedback.
+
+<details>
+<summary>Judge changes by date, with the original measurements and remaining errors</summary>
 
 The recordings were used twice: the first 12 sets (10-26 ~ 10-27, the earlier push-up fixtures replayed by the error-case test) drove the judge fix of 10-31 (#22 below) before the set was frozen, and the frozen 32-case set (5.1) measured the result and set the thresholds of the battle game. Changes made from the recordings, in order:
 
@@ -584,13 +560,13 @@ The recordings were used twice: the first 12 sets (10-26 ~ 10-27, the earlier pu
 
 What the AI testing leaves to Iteration 4 (judge owner Hyunwoo), after the 11-03 tuning: the set 4 lock-out reason (34 % right), the `armsStraight` reason of set 8 (20 %), belly-down reps counted for two recorders (set 6 M2 62.9 %), the remaining normal reps of SWH set 7 (lower-body coordinates jitter), and a check of that tuning on new recordings at other phone angles, since it was fitted on the same 32 cases. The set is frozen; a judge change is measured by re-running `flutter test test/ai_eval` on the new main commit and adding the run to 5.2.
 
-# 6. Acceptance Testing
+</details>
 
-*Plan required in Iteration 3; results in Iteration 4.*
+## 6. Acceptance Testing
 
-Plan written in Iteration 3 (PM, 2026-11-01). The six stories below are marked "UAT key story" in [Requirements & Specifications 5](Requirements-and-Specifications#5-functional-requirements) and are **frozen from 2026-11-06**, the end of Iteration 3 (Requirements guideline: once chosen, they cannot be altered afterwards). Results (pass/fail, date, tester, deviations) are reported in Iteration 4 in 6.4.
+The team selected six user stories in Iteration 3. Each had to pass for both push-ups and squats. The classroom sessions on November 16 and 23 used the frozen criteria, including the approved November 15 tutorial revision. [Stories and criteria](#63-stories-acceptance-criteria-and-test-procedures) · [Classroom outcomes](#64-results)
 
-## 6.1 How the UAT is run
+### 6.1 How the UAT is run
 - **Testers:** each story is run by a team member who did not build the feature under test. In the course's in-class UAT (cycle 1 on 2026-11-16, cycle 2 on 2026-11-23) two testers from other teams run the whole sheet and the team members act as instructors and opponents.
 - **Build:** release APK built from main at the commit given in the results. The same build is used for every story.
 - **Devices:** Samsung Galaxy S22 and Galaxy S23, the phone on the floor as the setup screen asks, indoors with normal room light. Online stories use both phones on the team server.
@@ -599,7 +575,7 @@ Plan written in Iteration 3 (PM, 2026-11-01). The six stories below are marked "
 - **Pass rule:** a story passes only if every acceptance criterion passes. Each criterion is recorded as pass or fail with a note. A failure gets a GitHub issue linked from the results.
 - **Results table (Iteration 4):** story, criterion, pass/fail, test date, tester, build commit, deviation and issue.
 
-## 6.2 UAT stories
+### 6.2 UAT stories
 
 | ID | Story | Requirements section | Criteria under test (push-ups and squats) |
 |---|---|---|---|
@@ -614,11 +590,11 @@ Revised 2026-11-04 after the heuristic evaluation (Requirements Rev.2.3): the se
 
 UAT-6 was revised on 2026-11-15, after the freeze, to match the tutorial as built (Rev.2.7); the TA confirmed in Iteration 4 that this revision is acceptable.
 
-## 6.3 Stories, acceptance criteria, and test procedures
+### 6.3 Stories, acceptance criteria, and test procedures
 
 This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, before the arcade and subsequent report and tutorial changes. Its 28 outcomes remain tied to that build. The release wording is in [Requirements, section 5](Requirements-and-Specifications#5-functional-requirements).
 
-### UAT-1. Setting up the phone and pose
+#### UAT-1. Setting up the phone and pose
 **User story:** As a user exercising at home, I want the app to tell me how to place my phone and myself, so that my reps are counted correctly once the battle starts.
 
 **Acceptance criteria**
@@ -633,7 +609,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 4. (AC3) Match the silhouette and hold a straight-arm push-up position → check that a countdown runs and the battle starts without any tap.
 5. Squat run: repeat steps 2–4 with squat chosen; in step 2 the message names the missing feet or asks to step back, in step 3 the silhouette is a standing figure, in step 4 standing still starts the countdown.
 
-### UAT-2. Counting only fair reps
+#### UAT-2. Counting only fair reps
 **User story:** As a beginner, I want only correct push-ups or squats to count and to be told right away why a rep did not count, so that the score is fair and I can fix my form during the battle.
 
 **Acceptance criteria**
@@ -648,7 +624,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 4. (AC3) In the next battle, have the second person tap the phone so it tilts while you do 2 reps → those reps do not count and the "hold the phone still" message appears.
 5. Squat run: repeat steps 2–4 with squat chosen; 5 full squats count 5, 3 quarter squats and 3 reps without standing back up are rejected with a reason each, and a tilted phone drops the reps done meanwhile.
 
-### UAT-3. Battling an online opponent in real time
+#### UAT-3. Battling an online opponent in real time
 **User story:** As a user, I want to battle a real person online, starting and ending together and seeing each score right away, so that it feels like a real-time match.
 
 **Acceptance criteria** (5.2 criterion 1; 5.5 criteria 1–4)
@@ -667,7 +643,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 6. (AC5) In a new match, press Back on phone 1 and confirm → phone 1's history shows a loss; phone 2 shows a win.
 7. Squat run: repeat steps 2–6 with squat chosen on both phones; both are matched in the squat queue and the rest behaves the same.
 
-### UAT-4. Result and feedback
+#### UAT-4. Result and feedback
 **User story:** As a beginner, I want to see who won and what to fix in my form after each battle, so that I improve next time instead of only counting reps.
 
 **Acceptance criteria**
@@ -682,7 +658,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 4. (AC3) Play two more battles on another day if possible; open the statistics from the History tab (now 기록보관소 → "기간별 통계") → "all records" lists the three battles in the graph, "this week" and "this month" narrow it to the battles in that period, and the issue counts match the feedback screens.
 5. Squat run: repeat steps 1–4 with a squat battle (4 full squats and 2 shallow ones) → the feedback shows the squat issues with tips and the statistics are listed per exercise.
 
-### UAT-5. Game points, the health bar and fever time
+#### UAT-5. Game points, the health bar and fever time
 **User story:** As a player, I want every rep to move a shared health bar, a big enough lead to end the battle, and a fever time near the end where my score doubles, so that the battle feels like a game and stays exciting until the last second.
 
 **Acceptance criteria** (5.8 criteria 2 and 4–6)
@@ -699,7 +675,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 5. (AC2) In a new battle at the 초보 level, do fast deep reps until 100 points ahead → the battle ends at once with "K.O." and the result shows a win; in another battle, stop early and wait for time-up → the higher score wins, and the result shows "승리" or "패배" with both final scores ("KO 승리" / "KO 패배" after a KO).
 6. Squat run: repeat steps 1–5 with squat chosen; a deep squat earns Excellent, fever and the KO behave the same.
 
-### UAT-6. Understanding the game through the tutorial
+#### UAT-6. Understanding the game through the tutorial
 **User story:** As a new user, I want a short tutorial that shows how a battle works, from getting ready to the report after it, so that I know what to do before my first battle.
 
 **Acceptance criteria** (5.11; revised 2026-11-15, see the revision history)
@@ -716,13 +692,20 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 5. (AC4) On the last push-up page and the last squat page check the report and form feedback page; tap "완료" → Home.
 6. (AC1) Tap "?" on Home → the same tutorial opens again.
 
-## 6.4 Results
+### 6.4 Results
 
-### Cycle 1 · 2026-11-16 · in class
+#### Cycle 1 · 2026-11-16 · in class
 
-**Setup.** The in-class UAT of the course (Week 12): two testers from other teams ran the team's UAT sheet (the cycle 1 pairing in the course's Week 12 UAT Practice slides sends testers from Team 9 and Team 14 to Team 4), and the team's other members acted as instructors (opponent phone, counting reps by eye, nudging the phone, timing the airplane mode). The sheet has 37 steps in the order a new user meets them: UAT-6 (tutorial, 6) → choosing a character (2, not a UAT key story) → UAT-1 (6) → UAT-3 (7) → UAT-5 (6) → UAT-2 (7) → UAT-4 (3). Each tester signed up a new account in UAT-6 step 1 and used it to the end; the online opponent was a team member on a team test account. Release build of main at `d188240` (the merge of PR #69 on 2026-11-16) with the phone-angle display used by UAT-1 steps 2–3, handed out as the GitHub prerelease `uat-build` (that prerelease has since been rebuilt from a newer main). The sheet's testing device field names the Samsung Galaxy S22 and S23 (the tester phone and a team member's opponent phone), as recorded in the UAT sheet. The sheet snapshot of cycle 1 is part of the Iteration 4 submission.
+**73/74 steps accepted (98.6%).** Two testers from Teams 9 and 14 ran 37 steps each on the November 16 release APK (`d188240`). One accepted 37/37 and the other 36/37. Mean satisfaction was 4.96/5. The only rejected step involved a missing wrist during squat setup.
 
-**Acceptance rate: 73 of 74 steps accepted (98.6 %; 95 % confidence interval about 92–100 %).** Tester 1: 37/37; tester 2: 36/37. The interval is the adjusted Wald (Agresti–Coull) interval: add z²/2 = 1.92 accepted and 1.92 rejected steps (z = 1.96), so p̃ = 74.92 / 77.84 = 96.2 %, ± 1.96 × √(p̃(1 − p̃) / 77.84) = ± 4.2 points, 92.0 % to 100.5 %, capped at 100 %. The 74 steps come from two testers, so they are not independent trials, and the interval is only a rough guide. Mean user satisfaction 4.96 of 5 (4 only on UAT-1 steps 4 and 5; every other step 5).
+The team supplied instructors and the opponent phone. Testers used new accounts on Galaxy S22/S23 devices and kept each account for the full flow. The submitted Iteration 4 workbook contains the recorded sheet. The `uat-build` prerelease has since been rebuilt.
+
+<details>
+<summary>Cycle 1 step order and uncertainty</summary>
+
+The 37 steps covered tutorial (6), character selection (2), setup (6), online battle (7), scoring (6), rep judging (7) and reporting (3). The adjusted Wald 95% interval for 73/74 is about 92–100% (z = 1.96, adjusted proportion 74.92/77.84). The steps come from only two testers, so the interval is approximate. The two setup items rated 4/5 were steps 4 and 5. All other item ratings were 5/5.
+
+</details>
 
 | Story | Steps | Tester 1 | Tester 2 | Result (pass rule of 6.1) |
 |---|---|---|---|---|
@@ -750,7 +733,7 @@ This is the classroom test script. Cycle 2 ran on November 23 at `ad8a6f7`, befo
 
 Praised: the characters, the clean design, and the battles being fun even when tiring; one tester called the app ready for release.
 
-### Cycle 2 plan · in class, 2026-11-23
+#### Cycle 2 plan · in class, 2026-11-23
 
 **Sheet.** [UAT Sheet Cycle 2 - Team 4](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit), on the Galaxy S22 and S23. The acceptance criteria of 6.3 are unchanged; only the order and the split of the steps change. The steps follow the user's flow, grouped by what the tester does, and each row names the story it tests:
 
@@ -768,11 +751,9 @@ Praised: the characters, the clean design, and the battles being fun even when t
 * **Setup cue in the expected results.** The rows that check the setup name the short cue and the frame of [Requirements 5.3](Requirements-and-Specifications#53-setting-up-the-phone-and-pose) criterion 5: B1 "폰을 더 / 세워요" with a red frame, B3 "손이 / 안 보여요", B4 a green frame and "그대로 / 멈춰요" with a hold bar, D1 "발목이 / 안 보여요", and D2 the cue and the frame color readable from where the tester stands.
 * **Results** use the two-exercise rule of 6.1. The sheet also reports acceptance for each recorded step. If an exercise has no recorded run, the full story verdict stays unverified.
 
-### Cycle 2 · 2026-11-23
+#### Cycle 2 · 2026-11-23
 
-The available [Cycle 2 workbook](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit) contains one populated tester tab. It records **28/28 Accepted**, three minor observations, and mean satisfaction **4.89/5**. The linked classroom APK is the `ad8a6f7` build. The plan expected two testers; the available workbook supports a single-tester result (tester recorded on the sheet: DaehyeopKim, 2026-11-23).
-
-**Devices and participants.** The PM confirmed on December 4 that Cycle 2 used both a Samsung Galaxy S22 and a Samsung Galaxy S23. The submitted workbook records both in test1!C3. The plan called for two testers. One tester sheet was returned, so the 100% step-acceptance rate uses 28 steps from one tester. The submission’s User Story tab uses the frozen wording from 6.3 and the project name GymMouse. The dated test1 entries retain the classroom steps and responses.
+**28/28 steps accepted by one tester.** The November 23 workbook contains one completed sheet out of two planned. DaehyeopKim recorded three minor observations and mean satisfaction of 4.89/5 on build `ad8a6f7`. The PM confirmed the Galaxy S22 and S23 listed in the sheet. Three stories still lack a squat run under the two-exercise pass rule. [Cycle 2 workbook](https://docs.google.com/spreadsheets/d/1x-RXtnCsDLVsYi-UrnAuJU98N_7t15n-AViAkvhFHOU/edit)
 
 | Story | Accepted steps | Exercise coverage in the returned sheet |
 | --- | ---: | --- |
@@ -783,17 +764,15 @@ The available [Cycle 2 workbook](https://docs.google.com/spreadsheets/d/1x-RXtnC
 | UAT-5 Points and fever | 4/4 | Push-up scoring, fever and KO rows accepted. Squat run unverified. |
 | UAT-6 Tutorial | 3/3 | A single walkthrough included the push-up and squat pages (A2). |
 
-Section 6.1 requires both exercise runs for a full story pass. UAT-3, UAT-4 and UAT-5 therefore have partial evidence, even though every recorded step was accepted.
-
 UAT-1's Cycle 1 rejection was retested as separate missing-wrist (push-up) and missing-ankle (squat) cases; both passed in the recorded tab. The older usability issues in 6.5 have only the scenario-level observations available from Cycle 2. The sheet does not record a separate verdict for each historical heuristic issue. See the submitted `team4-iter5-uat-analysis.pdf` for the observation-to-follow-up mapping.
 
-## 6.5 Usability improvements from the heuristic evaluation (Iteration 3 → 4)
+### 6.5 Usability improvements from the heuristic evaluation (Iteration 3 → 4)
 
 The heuristic evaluation of 2026-11-04 (TA, evaluators and the professor; [Meeting Logs](Meeting-Logs) 2026-11-04) raised the issues below. Each row gives the change made in Iteration 4, the pull requests, the evidence from UAT cycle 1 (6.4) and the status.
 
 | # | Issue (source) | Change in Iteration 4 (pull requests) | Result and evidence | Status |
 |---|---|---|---|---|
-| 1 | Home looked like an ordinary app; the Home / History tabs were unclear (TA) | Game lobby with 게임 시작, 캐릭터, 기록보관소 and 환경설정; tabs removed; the chosen character works out on Home (#45, #55) | Not measured directly: the UAT stories do not test lobby navigation (6.2 leaves account and history flows out). Indirect only: the testers' overall comments praised the design (6.4) | Alpha testers had difficulty finding 운동일지 (7.2). On December 2 the team agreed to show its location in the tutorial. A24 ([#136](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136)) added the final tutorial page. Discoverability will be retested in beta. |
+| 1 | Home looked like an ordinary app; the Home / History tabs were unclear (TA) | Game lobby with 게임 시작, 캐릭터, 기록보관소 and 환경설정; tabs removed; the chosen character works out on Home (#45, #55) | Not measured directly: the UAT stories do not test lobby navigation (6.2 leaves account and history flows out). Indirect only: the testers' overall comments praised the design (6.4) | Alpha testers had difficulty finding 운동일지 (7.2). On December 2 the team agreed to show its location in the tutorial. A24 ([#136](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136)) added the final tutorial page. Beta logs show 26 report views. The survey did not establish how players found the archive. [Beta findings](Release-Readiness-Report#4-defects-regression-evidence-and-test-readiness) |
 | 2 | The battle screen showed joints, the avatar, the score and the reasons all at once (TA) | One fighting stage with two drawn characters and a shared health bar instead of the 3D avatar; short reject signs (#50, #52, #54); joint dots and skeleton removed from the battle camera (#77) | Not measured directly: UAT-2 (14/14) and UAT-5 (12/12) check the rep, score, health-bar, fever and K.O. mechanics on the new screen, not whether it is easy to read. | Changed; not yet verified with users: to check in the alpha test with a question on the battle screen |
 | 3 | Only per-match feedback, no record over time (evaluators) | Game report after every battle (#62); 기록보관소 with statistics for all records, this month and this week (#56, #61); the character's talk and a mission for the next battle (#74, #76) | UAT-4 6/6, including the statistics criterion (AC3) | Resolved |
 | 4 | Weak pose setup guide; the setup turned green even with the hands out of view (evaluators) | Body silhouette per exercise and a stricter body check (#49, #51, #65); the battle starts by itself, no ready button (#70); phone angle shown in the UAT build (#71); a large two-line cue and a status frame readable from where the user exercises (#73, #77) | UAT-1 11/12: the one rejection came from our test data (the squat case written in brackets in a push-up row), not from the app. Tester comments: the setup passes too quickly, the hand message flickers, squat text unreadable from afar | Resolved for the UAT criteria: readability fixed after cycle 1 (#73, #77); in cycle 2 (2026-11-23) the setup steps B1–B4 and D1–D2, including the tester setting up alone from the app's cues (D2), were all Accepted |
@@ -805,9 +784,9 @@ Further usability comments from UAT cycle 1 and their status:
 - The "opponent left" label is unclear: open; cycle 2 checks it from the tester's side (step E6).
 - Squat text unreadable from afar: fixed after cycle 1 by the two-line cue and status frame (#73) and the cue board above the camera (#77).
 
-# 7. Alpha & Beta Testing
+## 7. Alpha & Beta Testing
 
-## 7.1 Plan
+### 7.1 Plan
 
 **November 30 classroom rehearsal (alpha).** The November 28 plan called for about three course-assigned testers to try installation and telemetry. The One Store alpha build was 1.0.1 (`075a52d`). The [alpha worksheet](https://docs.google.com/spreadsheets/d/1bhfMDLg4j6nZ1atBahegj8IDTz81jWyKy1TR_9PtXTA/edit) lists five tasks. Each tester recorded completion, assistance and any difficulty.
 
@@ -834,7 +813,22 @@ The worksheet used the earlier “AI 1v1” menu wording for S2 and S3. The rele
 
 **Issue handling.** Testers report privately to their recruiter. Record build, device and reproduction steps under the tester code. Pause affected tests for a privacy exposure, data loss or widespread startup failure. Assign a core-task blocker the same day, track cosmetic issues separately, and retest fixes on an identified build.
 
-## 7.2 Results and follow-up
+### 7.2 Results and follow-up
+
+#### December 7–11 beta
+
+Six external and three in-class testers returned surveys on the December 3 ONE store build (`4d9866b`). The plan called for task sheets from four external testers. The survey records self-reported counts and ratings. It does not identify who completed setup unaided or acted on a particular cue.
+
+| Criterion from the plan | Result |
+| --- | --- |
+| First online setup without help (3 of 4) | Unaided completion remains unknown. Three of six external testers rated registration through first play at least 4/5. Timed main-queue setups passed in 1/4 push-up and 5/5 squat attempts. |
+| Main searches find a match (≥85%) within a median of 15 s (≥3 testers, ≥8 starts) | On December 11, 14/23 starts found a match (60.9%) and nine were cancelled. Median successful wait was 10.0 s. The volume and wait targets were met. Eight accounts searched. Their records do not identify individual external testers. |
+| Understand and act on a cue (3 of 4) | Five of six external testers rated the feedback as matching their movement and all six rated the rules clear (at least 4/5). The survey did not record action on a cue. |
+| Counts within one rep in both exercises (3 of 4) | Four of six external testers met the criterion (4/6 push-ups, 5/6 squats). The 67% rate fell below the planned 75% share. |
+
+The release decision is **Conditional Go**. Difficult push-up setup and reports of false knee-contact warnings remain open. [Telemetry, defects and public-release criteria](Release-Readiness-Report)
+
+#### November 30 alpha and changes before beta
 
 **November 30 alpha.** The three alpha respondents marked all **15/15** scenario entries (3 testers × 5 tasks) as completed: 8 unaided, 2 completed with difficulty, and 5 completed without an aid classification. These are the participants' self-reported completion statuses. They do not establish that every acceptance detail of each scenario passed, and they do not tie any P17 production event to these participants. They are separate from the beta's criterion on unaided first online pose setup.
 
@@ -849,15 +843,43 @@ The worksheet used the earlier “AI 1v1” menu wording for S2 and S3. The rele
 
 The December 2 review led to four changes in the beta build: generated opponent nicknames ([A21](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139)), removal of the voice-guidance toggle, spoken cues and text-to-speech code while retaining sound effects ([A22](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134)), previous-line navigation in the coach dialogue ([A23](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/135)) and an archive page at the end of the tutorial ([A24](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136)). For tutorial telemetry, compare last-page positions only within the same page numbering. A24 made 운동일지 page 24 and moved completion to that page.
 
-**December 4 closeout.** The team schedule and [merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) record 59/59 tasks completed and P24 closed on December 4. **P24 as closed on December 4 covers the November 30 alpha and the production telemetry baseline only. The external beta has not run:** four external Android users, one recruited by each team member, test the One Store build of `4d9866b` from December 7 to 11, so no beta criterion has a result yet. The alpha self-reports, production baseline and recorded-motion replay above each have their own denominator, and none of them stands in for a beta criterion.
+The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence covered the November 30 alpha and the initial production baseline. The December beta results above use their own survey and telemetry denominators. [Team closeout](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U)
 
-**Beta success criteria — status on 2026-12-04**
 
-| Criterion (7.1) | Data each will use | Status |
-| --- | --- | --- |
-| First online pose setup: at least 3 of 4 testers finish without help | Tester code, device and build, first attempt, whether help was given | Pending (runs 12/7–11) |
-| Main matchmaking: at least 3 testers and at least 8 attempts; at least 85% find an opponent (simulated opponents count as found); median wait of successful searches at most 15 s | Search starts as the denominator, matched to consented accounts and attempt IDs; each attempt counted once; ends not observed recorded separately | Pending (runs 12/7–11) |
-| Feedback during exercise: at least 3 of 4 testers understand and act on an in-round cue | Task records and the follow-up questions | Pending (runs 12/7–11) |
-| Rep counts: at least 3 of 4 testers within one rep of their own count in both push-ups and squats | Observed count and the app's count, for each exercise | Pending (runs 12/7–11) |
+## Document revision history<a name="1-document-revision-history"></a>
 
-After December 11, the numerator, denominator and missing values of each criterion are recorded here.
+|Version|Date|Description|
+|-------|----|-----------|
+| Rev.2.22 | 2026-12-13 | Lead with beta-build results, record the December 7–11 beta against its plan and identify which AI results use revised labels. |
+
+<details>
+<summary>Previous versions</summary>
+
+|Version|Date|Description|
+|-------|----|-----------|
+|Rev.2.21|2026-12-04|5.2 links the corrected shipped judge to the November 16 benchmark commit. 6.5 records the alpha archive feedback, the tutorial change in #136 and the planned beta check.|
+|Rev.2.20|2026-12-04|5.2: correct the shipped Iteration 4 benchmark using the November 16 integration results. 6.4: distinguish accepted classroom steps from exercise coverage. 7.2: describe the voice-guidance removal.|
+|Rev.2.19|2026-12-04|4.2: original CI layer tables for both final builds. 5.2: the December 4 replay output confirms the frozen-set counts on the beta build. 6.4: PM confirmed both Cycle 2 device models.|
+|Rev.2.18|2026-12-04|5.2: frozen-set failure analysis (half reps with a head nod and belly-down reps counted; straight-arm kneeling and belly-down rejected as kneesDown); statement that frozen-set M1–M3 were not re-scored on `4d9866b` and why the verdicts are expected unchanged; web benchmark dated and its statistical claim limited to its labels. 4.2: load-test row dated (2026-11-28, `7bc473c`) with burst, 1,000-client and skill-index results. 6.4: cycle 2 tester named. 6.5: issue 4 status updated from cycle 2.|
+|Rev.2.17|2026-12-04|7.2: P24 closeout scoped to the alpha and telemetry baseline; beta criteria status table (all pending, beta 12/7–11); alpha 15/15 stated as self-reported. 5.2: new large web-video benchmark summary (1,464 originals, 4,975 intervals; held-out 848 attempts: Iteration 3 → 4 → MLP study, balanced accuracy 20.2% → 34.1% → 45.2% (integration correction)) with label provenance; frozen-set over-counting (107 vs 63 counted reps, 6 / 130 extra events, 1,385 vs 630–1,125 base points) and the in-sample caveat. 4.2: Iteration 5 coverage image caption corrected (numbers come from CI run 47057535959); integration row split into automated dummy-input run, S22 debug-build manual check and not-verified items. 6.4: cycle 2 had one tester sheet whose device field reads "?"|
+|Rev.2.16|2026-12-04|Document the five alpha tasks, the November 28 beta protocol and cohort boundaries. Cross-reference the December 2 decisions and the beta-build replay.|
+|Rev.2.15|2026-12-04|Iteration 5 ownership, CI and server verification, battle-judge replay, UAT cycle 2 and alpha/beta plan and results.|
+|Rev.2.14|2026-11-19|Consistency fixes before the Iteration 4 submission: 3.1 Iteration 4 revision (PM Hyunwoo Song, Iteration 4 areas; the online battle row without avatars); 4.1 the avatar WebView marked as removed; 5.2 the `a9e6cd4` entry points to the confirmed labels of the `7680df6` entry; UAT-4 criterion 3 and procedure step 4 name the current place of the statistics (display wording only; the acceptance criteria are unchanged); 6.4 cycle 1 build commit and phones, the testers' teams, a 95 % interval for the acceptance rate, and the larger squat text and status frame marked done in Iteration 4 (#73, #77)|
+|Rev.2.13|2026-11-19|6.5: usability improvements from the Iteration 3 heuristic evaluation: each issue, the change made, the UAT cycle 1 evidence and the open issues|
+|Rev.2.12|2026-11-18|5.2: the supplemental Iteration 4 set scored with confirmed labels on main `7680df6`, knee rule off and on|
+|Rev.2.11|2026-11-18|4.2: Iteration 4 results on the final main `7680df6` (CI run on main: test counts, skips, coverage per layer; per-member summary from the members' notes, with the PM's notes); 5.2: final re-run of the frozen set on `7680df6` (rule off by default, same numbers as `9841a60`)|
+|Rev.2.10|2026-11-18|5.2: the unified push-up knee rule (build flag `PUSHUP_FRAME_KNEE`, off by default) measured off and on on the frozen set at `a9e6cd4`, and the new supplemental Iteration 4 set (16 coordinate-only cases, push-ups and squats, labels pending, M1–M3 N/A) with its commands. The frozen set and its thresholds unchanged|
+|Rev.2.9|2026-11-18|5.2: AI module evaluation re-run on main `9841a60` after the setup cue, the character's talk and the person check were merged (same numbers as Iteration 3); 6.4: cycle 2 plan (28 steps in user-flow order, the cycle 1 step UAT-1 step 4 split into B3 and D1, the setup cue wording in the expected results). Acceptance criteria unchanged|
+|Rev.2.8|2026-11-16|6.1 says how cycle 1 was run (in class, testers from other teams, one account per tester, sheet in app-flow order); 6.2 notes the cycle 2 date and the characters; UAT-5 procedure step 3 reads the countdown timer; 6.4 cycle 1 results (73/74 steps, 98.6 %), failure analysis and the changes planned from the comments|
+|Rev.2.7|2026-11-15|UAT-6 criteria and procedure revised to the tutorial the team built (team decision 2026-11-15): the separate rules screen became a short tutorial on the game rules (intro, then push-up and squat: setup, health bar, grades, combo, fever, KO, report). Dropped from UAT-6: the AI levels, the phone position and setup messages, the rejection reasons and the 기록 tab with its statistics (setup messages and rejection reasons stay covered by UAT-1 and UAT-2, the records by UAT-4). A change after the 11-06 freeze, made by the team; to be confirmed with the TA|
+|Rev.2.6|2026-11-15|UAT-6 procedure step 1 follows the team decision to drop the separate rules screen: the tutorial opens right after sign-up, and "?" on Home opens the same tutorial. Wording only; the acceptance criteria are unchanged|
+|Rev.2.5|2026-11-14|6.3 follows the new result report: UAT-5 procedure step 5 (the result shows win or loss with both final scores, "KO" after a KO) and UAT-6 procedure step 5 (button "자세 피드백 전체 보기"). Display wording only; the acceptance criteria are unchanged|
+|Rev.2.4|2026-11-12|6.3 follows Requirements Rev.2.6: UAT-2, UAT-3 and UAT-5 user stories reworded (team meeting 11-11, UAT sheet); UAT-5 criterion 3 and procedure steps 2–3 use the new battle screen's labels (GOOD then +10, EXCELLENT then +20 with 2 HIT, FEVER ×2 in the chip beside the timer). Display wording only; the acceptance criteria are unchanged|
+|Rev.2.3|2026-11-09|Project renamed from GymRats to GymMouse|
+|Rev.2.2|2026-11-04|6. Acceptance Testing follows Requirements Rev.2.3: UAT-1 pose guide, UAT-3 both-ready and live-opponent game elements (no avatar), UAT-4 feedback over time, UAT-5 game points and fever, UAT-6 tutorial; every story run with push-ups and squats. Readability: file paths, branch names and narrative PR numbers taken out; commands, result commits, the evaluation set path and the threshold commit kept|
+|Rev.2.1|2026-11-03|Iteration 3 results in 4.2 (final main, CI coverage screenshot, who ran the suite); 5. AI Module Testing: the frozen set with its per-set table, labels, assertion per case and threshold commit (5.1), the first run and the re-run after the judge tuning with failure analyses (5.2), what the testing changed and what it leaves to Iteration 4 (5.3); 3.1, 3.2 and 4.1 Iteration 3 revisions; final guideline audit|
+|Rev.2.0|2026-11-01|Added 6. Acceptance Testing plan: how the UAT is run, six UAT stories with criteria and procedures, frozen from 2026-11-06; results follow in Iteration 4|
+|Rev.1.1|2026-10-23|Added the PR #10 results (phone tilt fix) to 4.2; App tests re-run on the final Iteration 2 `main` (`9e9a911`); second app coverage attempt on Windows; PR #11 (coverage script); App coverage measured on the final Iteration 2 `main` (`62f6a9d`) with the report as evidence; PR #12 (demo README and video)|
+|Rev.1.0|2026-10-22|Initial version: test responsibility and schedule; unit and integration test plan and the first results (Iteration 2)|
+
+</details>
