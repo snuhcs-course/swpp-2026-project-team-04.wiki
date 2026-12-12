@@ -1,8 +1,20 @@
 ## How a rep becomes a score<a name="2-system-design"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
 
-In an online GymMouse battle, the phone judges the rep and the server awards the points. The Flutter app uses Google ML Kit to read joint positions and gives form feedback without waiting for the network. A WebSocket carries the verdict to the Dart battle server, which runs the shared clock, updates both scores and saves the result through Django. Solo arcade fights use the same scoring rules on the phone.
+1. <a name="table-of-contents"></a>**The phone judges the movement.** Google ML Kit reads joint positions from camera frames. The Flutter app uses those positions to judge the push-up and give immediate form feedback. Video stays on the phone. [How the rep judge works](#232-rep-judging-on-device-ai-module)
+2. **Both players see the score.** The phone sends the rep grade over a WebSocket. The Dart battle server keeps the shared clock, applies the scoring rules and sends the updated scores to both phones. Solo arcade battles use the same rules locally. [Online battle sequence](#235-online-battle-and-matchmaking)
+3. **The result goes into the journal.** Django saves each player’s result in SQLite. The phone’s form report carries the same match identifier, so the player can reopen the score and feedback together. [How matches and reports are stored](#223-database)
 
-<a name="table-of-contents"></a>[Architecture and libraries](#21-system-architecture) · [Class and database diagrams](#22-class-diagrams) · [Rep judging](#232-rep-judging-on-device-ai-module) · [Online battle sequence](#235-online-battle-and-matchmaking) · [Design patterns](#24-design-patterns)
+<details>
+<summary>Find a component or design decision</summary>
+
+| Development question | Reference |
+| --- | --- |
+| What runs on each phone and on the server? | [System architecture](#21-system-architecture) |
+| Which libraries handle the camera, pose detection and networking? | [External libraries](#external-libraries) |
+| Which classes own the battle, accounts and saved results? | [Class and database diagrams](#22-class-diagrams) |
+| How do exercises share an interface, and how do screens access data? | [Design patterns and code examples](#24-design-patterns) |
+
+</details>
 
 ### 2.1 System Architecture
 
@@ -61,7 +73,13 @@ In an online GymMouse battle, the phone judges the rep and the server awards the
 
 ### 2.2 Class Diagrams
 
-Figures 2–5 show the Flutter screens, exercise judges and account services. Figure 6 shows the server classes, and Figure 7 shows the database schema. The diagrams use the December 4 source snapshot at `320f578`. Editable figure sources are in `images/diagram-src/`. [Frontend](#221-frontend) · [Backend](#222-backend) · [Database](#223-database)
+| To trace… | Use these figures |
+| --- | --- |
+| A screen action through Flutter, including the exercise judge and account services | [Figures 2–5 · Client classes](#221-frontend) |
+| A battle message from the Dart server to a Django service | [Figure 6 · Server classes](#222-backend) |
+| How a match, its form report and its players are related | [Figure 7 · Database schema](#223-database) |
+
+The diagrams use the December 4 source snapshot at `320f578`. Editable sources are in `images/diagram-src/`.
 
 #### 2.2.1 Frontend
 
@@ -232,11 +250,11 @@ An arcade floor may change one rule (2.3.6). The change is applied with `ArcadeF
 <a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/online-battle-sequence.png"><img width="800" alt="Figure 8. Online battle message sequence" src="images/class-diagram/online-battle-sequence.png" /></a>
 </p>
 
-The client and server share one message contract. Update the protocol before changing either endpoint. [Battle protocol](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-2-protocol.md) · [Iteration 5 matchmaking](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/matchmaking.md)
+The client and server share one message contract. Update the protocol before changing either endpoint. [Battle protocol](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-2-protocol.md)
 
 **Matching.**
 
-* **Main queue.** Real players in the same exercise queue are paired at once, first come first served.
+* **Main queue.** Real players in the same exercise queue are paired at once, first come first served. [Iteration 5 matchmaking rules](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/docs/iteration-5/matchmaking.md)
 * **Simulated opponent.** If a player who sent `accept_virtual: true` waits 10 s (the app sends it on every main-queue search, not on friend battles, so players do not opt in), the server starts a match with a simulated player. Its strength copies the account whose skill estimate is closest; its nickname is made up. The server plays it through setup, ready, reps, and the same end rules, so the phone uses the normal online flow. Only the real player's result is saved.
 * **Skill estimate.** Per exercise, the median valid reps of the latest 5 countable battles (online, arcade, or older AI battles). A KO of 10 s or more is scaled to 30 s; shorter KOs and forfeits are skipped. No history means the average of all players, or 9.
 * **Friend battle.** `queue.join` with `friend_id` is paired only with that friend, who must name this player back. It never gets a simulated opponent and never counts for the ranking.
@@ -604,7 +622,7 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 
 | Version | Date | Description |
 |---|---|---|
-| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and link each step to its implementation. |
+| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
 
 <details>
 <summary>Previous versions</summary>

@@ -1,12 +1,23 @@
 ## Project abstract<a name="project-gymmouse--real-time-1v1-exercise-battles"></a><a name="2-project-abstract"></a>
 
-GymMouse is a 30-second push-up and squat game for beginners who find it hard to keep exercising alone at home. Players can join a match, invite a friend or practise in a 24-stage arcade that also offers timed plank and chair holds. The phone camera tracks movement, the app scores each rep, and the exercise journal keeps the result and form feedback. Camera video stays on the phone.
+GymMouse turns a home workout into a 30-second push-up or squat battle. It is designed for beginners who find it hard to keep exercising alone. Players can compete online or practise in a 24-stage solo arcade with rep battles and timed plank and chair holds. The phone judges movement locally, so camera video stays on the device.
 
-- <a name="table-of-contents"></a>**Find a game.** The main queue pairs players doing the same exercise. After 10 seconds it can supply a simulated opponent. A friend invitation pairs only the two friends. [Matchmaking](#52-finding-an-opponent) · [Arcade](#59-progressing-through-the-arcade)
-- **Play a round.** Follow the framing cue and hold the starting pose. Rep grades determine points. A 100-point lead wins by knockout. [Setup](#53-setting-up-the-phone-and-pose) · [Rep judging](#54-counting-only-fair-reps) · [Scoring](#58-game-points-the-health-bar-and-fever-time)
-- **Review progress.** Open the form report, choose a mission with the coach or revisit a past session in the journal (운동일지). [Feedback](#56-result-and-feedback) · [Match history](#57-checking-my-match-history)
+1. <a name="table-of-contents"></a>**Find an opponent.** Join the queue for the same exercise or invite a friend. After 10 seconds without a live match, the main queue can supply a simulated opponent. [Matchmaking rules](#52-finding-an-opponent)
+2. **Play a round.** Follow the camera cue and hold the starting pose. Once play starts, rep grades earn points. A 100-point lead wins by knockout. [How scoring works](#58-game-points-the-health-bar-and-fever-time)
+3. **Learn from the result.** See which reps counted, review form feedback and choose a mission for next time. The exercise journal (운동일지) lets the player reopen the match later. [What the match report shows](#56-result-and-feedback)
 
-[Target players](#3-customer) · [Competitor comparison](#4-competitive-landscape) · [Quality targets](#6-non-functional-requirements) · [Screen flow and failure cases](#7-user-interface-requirements) · [Release changes](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+<details>
+<summary>Look up a specific requirement</summary>
+
+| Reader question | Where to look |
+| --- | --- |
+| Who is the game for? | [Target players and their needs](#3-customer) |
+| How does it compare with other exercise apps? | [Competitor comparison](#4-competitive-landscape) |
+| How fast, accurate and reliable should it be? | [Quality targets](#6-non-functional-requirements) |
+| What should a player see after a tap, timeout or error? | [Screen flow and failure cases](#7-user-interface-requirements) |
+| Which rules changed after classroom testing? | [Frozen criteria and release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze) |
+
+</details>
 
 ## 3. Customer
 
@@ -36,7 +47,9 @@ GymMouse is an exergame that combines both: a live 1v1 game with fair, explained
 
 ## 5. Functional Requirements
 
-Six user stories formed the classroom user acceptance test (UAT). The six stories are marked with the criteria the testers used. Both exercises were in scope. The team froze the criteria on November 6 and revised the tutorial on November 15. [Classroom criteria and procedures](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures) · [Changes in the released beta](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+The classroom user acceptance test (UAT) covered six stories for both push-ups and squats. The marked criteria use the November 6 freeze and the November 15 tutorial revision. [Classroom criteria and procedures](Testing-Documentation#63-stories-acceptance-criteria-and-test-procedures)
+
+For a rule that changed later, section 5.14 gives the classroom wording, the release wording and the date of the change. [Changes in the released beta](#514-changes-to-uat-key-story-criteria-after-the-freeze)
 
 ### 5.1 Creating an Account and Logging In
 
@@ -436,7 +449,12 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 ### Screens: functionality, inputs and failure handling
 
-[Account, tutorial and Home](#account-tutorial-and-home) · [Finding an opponent](#finding-an-opponent) · [Getting ready and playing](#getting-ready-and-playing) · [After a round and settings](#after-a-round-and-settings)
+| What is the player trying to do? | Screens and recovery steps |
+| --- | --- |
+| Create an account, learn the rules or change character | [Sign-in, tutorial and Home](#account-tutorial-and-home) |
+| Join the queue, check rankings or invite a friend | [Finding an opponent](#finding-an-opponent) |
+| Set up the camera, play a match or complete a hold | [Setup, battle and arcade](#getting-ready-and-playing) |
+| Review a result, choose a mission or change a setting | [Reports, journal and settings](#after-a-round-and-settings) |
 
 #### Account, tutorial and Home
 
@@ -452,13 +470,13 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Tutorial**
 
-- Use “다음” and “이전” to move through 24 pages covering battles, rankings, arcade, setup, scoring and reports. The last page shows where to find the exercise journal. The first page has no previous step.
-- “건너뛰기” skips onboarding. “완료” on the last page opens Home after sign-up. When reopened from “?” or Settings, “완료” or Back returns to the previous screen. [Tutorial criteria](#511-understanding-the-game-through-the-tutorial) · [Screen implementation](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/help_screen.dart)
+- Use “다음” and “이전” to move through 24 pages covering battles, rankings, arcade, setup, scoring and reports. The last page shows where to find the exercise journal. The first page has no previous step. [Tutorial criteria](#511-understanding-the-game-through-the-tutorial)
+- “건너뛰기” skips onboarding. “완료” on the last page opens Home after sign-up. When reopened from “?” or Settings, “완료” or Back returns to the previous screen. [Screen implementation](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/help_screen.dart)
 
 **Home**
 
-- “게임 시작” opens the play menu, “운동일지” the journal and “?” the rules. Under “캐릭터”, choose one of five characters and confirm with “이 캐릭터로 하기”. The account keeps the choice. Incoming friend invitations appear in a banner.
-- Home offers “다시 시도” if the profile fails to load. Unsaved matches show “저장하지 못한 경기 N개 · 연결되면 다시 저장해요” and retry when connectivity returns. [History](#57-checking-my-match-history) · [Character selection](#512-choosing-a-character)
+- “게임 시작” opens the play menu, “운동일지” the journal and “?” the rules. Under “캐릭터”, choose one of five characters and confirm with “이 캐릭터로 하기”. The account keeps the choice. Incoming friend invitations appear in a banner. [Character selection](#512-choosing-a-character)
+- Home offers “다시 시도” if the profile fails to load. Unsaved matches show “저장하지 못한 경기 N개 · 연결되면 다시 저장해요” and retry when connectivity returns. [History](#57-checking-my-match-history)
 
 #### Finding an opponent
 
@@ -469,8 +487,8 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Online lobby**
 
-- Live players waiting for the same exercise match in arrival order. After 10 seconds without a live opponent, the server assigns a simulated player of similar skill with a generated nickname and no AI badge.
-- Cancel leaves the queue. A second connection from the same account closes the first. [Matching requirements](#52-finding-an-opponent) · [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+- Live players waiting for the same exercise match in arrival order. After 10 seconds without a live opponent, the server assigns a simulated player of similar skill with a generated nickname and no AI badge. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+- Cancel leaves the queue. A second connection from the same account closes the first. [Matching requirements](#52-finding-an-opponent)
 
 **Friends and waiting room**
 
@@ -486,8 +504,8 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Pose setup**
 
-- Prop up the phone and hold the starting pose inside the silhouette for about 1.5 seconds. Keep arms straight for a push-up or stand still for a squat. A two-line cue, a red or green frame and the “나 · 세팅 중” / “나 · 준비 완료” indicator show progress. Readiness follows a three-second countdown. Online play starts three seconds after both players are ready.
-- A phone angle below 60°, shaking or a missing body part triggers a cue such as “손이 / 안 보여요”. Denied camera access offers Settings. Online, each player has 30 seconds of setup time, paused while green, with a 90-second limit once both cameras open. A timeout identifies the unready player and offers another search. [Pose criteria](#53-setting-up-the-phone-and-pose) · [Release deadlines](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+- Prop up the phone and hold the starting pose inside the silhouette for about 1.5 seconds. Keep arms straight for a push-up or stand still for a squat. A two-line cue, a red or green frame and the “나 · 세팅 중” / “나 · 준비 완료” indicator show progress. Readiness follows a three-second countdown. Online play starts three seconds after both players are ready. [Pose criteria](#53-setting-up-the-phone-and-pose)
+- A phone angle below 60°, shaking or a missing body part triggers a cue such as “손이 / 안 보여요”. Denied camera access offers Settings. Online, each player has 30 seconds of setup time, paused while green, with a 90-second limit once both cameras open. A timeout identifies the unready player and offers another search. [Release deadlines](#514-changes-to-uat-key-story-criteria-after-the-freeze)
 
 **Online battle**
 
@@ -497,8 +515,8 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Arcade map and stage sheet**
 
-- Select an open stage to see the exercise and three star objectives. The 24 stages span four floors. Floor 2 starts fever at 15 seconds, floor 3 doubles the combo bonus and floor 4 doubles Excellent points. Fight stages use the same rep rules as online play.
-- A locked stage stays closed until the previous stage has a star. Zero stars leave a stage uncleared. Losing round one ends a boss match. Leaving a stage returns to the map. [Arcade criteria](#59-progressing-through-the-arcade) · [Map test](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/test/widgets/arcade_map_test.dart#L183)
+- Select an open stage to see the exercise and three star objectives. The 24 stages span four floors. Floor 2 starts fever at 15 seconds, floor 3 doubles the combo bonus and floor 4 doubles Excellent points. Fight stages use the same rep rules as online play. [Arcade criteria](#59-progressing-through-the-arcade)
+- A locked stage stays closed until the previous stage has a star. Zero stars leave a stage uncleared. Losing round one ends a boss match. Leaving a stage returns to the map. [Map test](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/test/widgets/arcade_map_test.dart#L183)
 
 **Hold stage**
 
@@ -509,8 +527,8 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Result, coach and detailed report**
 
-- The result shows a win, loss or draw and both scores. Ranked games also show the weekly rank change. Open “상세 리포트 보기” for counted and rejected reps, common form issues, depth, joint angles and reps over time. Hold stages also offer a detailed report. Unsaved battle results wait on the phone for a retry.
-- “이야기 듣기” opens the coach. “다음” and “이전” step through the dialogue, with “이전” available from the second line. Choose a record or form mission, or decline with “사양할래”. The account saves missions by exercise. “돌아가기” returns and “상세 리포트로” opens the report. [Result and feedback](#56-result-and-feedback) · [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+- The result shows a win, loss or draw and both scores. Ranked games also show the weekly rank change. Open “상세 리포트 보기” for counted and rejected reps, common form issues, depth, joint angles and reps over time. Hold stages also offer a detailed report. Unsaved battle results wait on the phone for a retry. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)
+- “이야기 듣기” opens the coach. “다음” and “이전” step through the dialogue, with “이전” available from the second line. Choose a record or form mission, or decline with “사양할래”. The account saves missions by exercise. “돌아가기” returns and “상세 리포트로” opens the report. [Result and feedback](#56-result-and-feedback)
 
 **Exercise journal (운동일지)**
 
@@ -519,8 +537,8 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 **Settings (환경설정)**
 
-- Toggle sound (“효과음”) or the repeat safety notice (“매 경기 안전 안내”), change character or body details, or reopen “게임 규칙 다시 보기”. Turning sound off silences lobby and battle music and hit sounds.
-- “로그아웃” asks “로그아웃할까요?” Confirm to return to sign-in or cancel to stay on Settings. [Settings criteria](#513-settings-and-sound) · [Settings screen](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/settings_screen.dart)
+- Toggle sound (“효과음”) or the repeat safety notice (“매 경기 안전 안내”), change character or body details, or reopen “게임 규칙 다시 보기”. Turning sound off silences lobby and battle music and hit sounds. [Settings criteria](#513-settings-and-sound)
+- “로그아웃” asks “로그아웃할까요?” Confirm to return to sign-in or cancel to stay on Settings. [Settings screen](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/320f578/gymrats_app/lib/screens/settings_screen.dart)
 
 ## Iteration 5 release traceability
 
@@ -536,14 +554,18 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 | Results and reports | Win, defeat and draw are visually distinct. The result card and exercise archive open the detailed report. Reports compare the current account's sessions. Coach dialogue supports replay of the previous line. |
 | Tutorial and privacy | The tutorial introduces online play, weekly ranking, arcade and the exercise archive. Video stays on device. Live online pose relay and saved form reports use numeric pose data as described in section 6. Beta study records exclude joint coordinates. |
 
-The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a real opponent first. The shipped main queue uses FIFO for live players and recent rep history for its fallback. The initial AI character-selection plan became the 24-stage arcade by November 25. The November 28 playtest informed the per-player setup clocks and knee correction. The December 2 review added the fallback nickname, removed voice guidance (the toggle, spoken cues and text-to-speech code) and improved coach and archive navigation. The sound-effects setting and battle audio remain available. [Voice-guidance change #134](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134). [Team meeting decisions](Meeting-Logs) · [Merge artifact](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U) · [Release traceability](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
+**How the release requirements evolved**
 
+- **Matchmaking.** The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a live opponent first. The released queue pairs waiting players in arrival order and uses recent rep history for its simulated fallback. [Team meeting decisions](Meeting-Logs)
+- **Arcade and setup.** By November 25 the planned AI character selector had become a 24-stage arcade. The November 28 playtest informed the per-player setup clocks and the knee-contact correction. [Iteration 5 release record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
+- **Navigation.** The December 2 review added generated fallback nicknames and improved the coach and journal navigation. [Team merge record](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U)
+- **Sound.** The team removed the voice-guidance toggle, spoken cues and text-to-speech code. Players can still control sound effects and hear battle audio. [Voice-guidance change](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134)
 
 ## Document revision history<a name="1-document-revision-history"></a>
 
 |Version|Date|Description|
 |-------|----|-----------|
-| Rev.3.8 | 2026-12-13 | Put the player journey and release scope first. Group screen actions and failure cases by task and identify the six classroom acceptance stories. |
+| Rev.3.8 | 2026-12-13 | Organize requirements and screen references around player tasks. Link the six classroom acceptance stories to their frozen criteria and later release wording. |
 
 <details>
 <summary>Previous versions</summary>

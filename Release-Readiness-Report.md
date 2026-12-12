@@ -1,11 +1,10 @@
 ## 1. Executive Summary and Release Decision<a name="gymmouse-release-readiness-report"></a>
 
-**Conditional Go. Keep the Android beta open. Public release depends on two fixes.**
+**Conditional Go. Keep the Android beta open. Reassess public release after fixing push-up setup and scoring.**
 
-- **Help players start a push-up match.** Only 1 of 4 timed push-up setups in the main queue succeeded. All 5 timed squat setups succeeded.
-- **Score valid push-ups fairly.** Three external testers reported knee-contact warnings while their knees were off the floor. A false rejection can change who wins.
-
-Across 14 tracked sessions the measured ANR rate was **0%**, with **0 crash reports**. All 40 saved matches produced a form report, and all six external testers rated the rules clear.
+- **Why continue the beta?** Across 14 tracked sessions, the measured ANR rate was **0%**, with **0 crash reports**. All 40 saved matches produced a form report, and all six external testers rated the rules clear. [Measured reliability and feature use](#reliability-response-time-and-exercise-data)
+- **What holds up public release?** Only 1 of 4 timed main-queue push-up setups succeeded, compared with 5 of 5 for squats. Three external testers reported knee-contact warnings while their knees were off the floor. A false rejection can change who wins. [Open defects](#4-defects-regression-evidence-and-test-readiness)
+- **What would change the decision?** New players need to finish setup unaided, and new labelled recordings need to show that valid push-ups earn their points and invalid reps stay uncounted. [Retest thresholds](#5-final-readiness-assessment-and-hypothetical-action-plan)
 
 **Build evaluated** — December 3, 2026 ONE store Android beta. [Final commit `4d9866b2e1983fbbb709138f7e768632bd67d8e7`](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7)
 
@@ -51,7 +50,9 @@ Across 14 tracked sessions the measured ANR rate was **0%**, with **0 crash repo
 
 ## 3. App-Specific AI Quality Evaluation
 
-<a name="31-controlled-replay-on-the-beta-build"></a>**The beta judge missed all three predeclared targets on the 32 frozen push-up clips.** The December 4 replay reproduced the November 28 verdicts on all 48 recordings. The targets below apply to the frozen set. The supplemental recordings show how the judge handled other movements. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json) · [Test method and earlier runs](Testing-Documentation#52-results)
+<a name="31-controlled-replay-on-the-beta-build"></a>**The beta judge missed all three predeclared targets on the 32 frozen push-up clips.** The December 4 replay reproduced the November 28 verdicts on all 48 recordings. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json)
+
+The targets in the table apply to the frozen set. The supplemental recordings show how the judge handled other movements. [Test method and earlier runs](Testing-Documentation#52-results)
 
 | Recordings and judge | Valid reps counted (M1) | Invalid reps left uncounted (M2) | Correct reason given (M3) |
 | --- | ---: | ---: | ---: |
@@ -66,7 +67,9 @@ Across 14 tracked sessions the measured ANR rate was **0%**, with **0 crash repo
 
 **Squats.** Four external testers reported an exact count, one a one-rep difference and one a two-rep difference. The team corrected labels on three supplemental clips after seeing the verdicts. With the revised labels, 13 invalid squats produced no event. They earned no points, but the player received no cue. [Label correction and replay](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/042832c/gymrats_app/test/ai_eval/results/2026-12-11_squat-relabel_p18.md)
 
-<a name="33-release-assessment"></a>**Feedback labels and missed reps.** Grouping similar push-up reasons after evaluation raised supplemental M3 to 66.7% (20/30). Exact agreement was 36.7%. In a separate held-out web-video study, valid-rep recognition rose from 28.0% with calibrated rules to 56.3% with a learned judge. Giving that model ideal rep boundaries raised balanced accuracy from 45.2% to 78.1%, pointing to missed rep starts and ends. [Grouped reasons](Testing-Documentation#iteration-5-push-ups-with-two-reporting-categories) · [Web-video study](Testing-Documentation#large-scale-web-video-benchmark--push-up-judge-iteration-3--iteration-5)
+<a name="33-release-assessment"></a>**Did the judge give the right explanation?** On the supplemental push-ups, the exact reason matched in 36.7% of cases. Grouping similar reasons after evaluation raised agreement to 66.7% (20/30). [Grouped-reason analysis](Testing-Documentation#iteration-5-push-ups-with-two-reporting-categories)
+
+**Did it find the start and end of each rep?** In a separate held-out web-video study, the learned judge recognized 56.3% of valid reps, up from 28.0% with calibrated rules. Giving the model ideal rep boundaries raised balanced accuracy from 45.2% to 78.1%. [Web-video study](Testing-Documentation#large-scale-web-video-benchmark--push-up-judge-iteration-3--iteration-5)
 
 ## 4. Defects, Regression Evidence, and Test Readiness
 
@@ -76,9 +79,14 @@ Across 14 tracked sessions the measured ANR rate was **0%**, with **0 crash repo
 | D2 · Push-up setup times out | **High · Open blocker** | E4, E5 and C1 struggled with setup. Three main-queue attempts timed out. Successful solo push-up setup took a median 26.7 s. |
 | D4 · First-time phone placement | Medium · Open | E5 could not tell where to put the phone. A missing body part was the last cue in 24 setup records. Retest with D2. |
 | Two phones appeared to finish at different times | High · Open from alpha | A synchronized two-phone retest is outstanding. |
-| Opponent identity and journal discovery | High / medium · Changes shipped after alpha | Tests cover the generated opponent names and the new tutorial page. The beta survey did not establish whether players understood the names or found the journal unaided. [Nickname fix](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139) · [Journal tutorial](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136) |
+| Opponent identity | High · Change shipped after alpha | Tests cover generated opponent names. The beta survey did not establish whether players understood them. [Nickname fix](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139) |
+| Finding the exercise journal | Medium · Change shipped after alpha | Tests cover the new tutorial page. The beta survey did not establish whether players could then find the journal unaided. [Journal tutorial](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136) |
 
-<a name="42-regression-evidence"></a>**Regression evidence.** All seven CI jobs passed on the beta commit. Flutter passed **6,141** tests and skipped 10. Django passed **430**. Every measured layer met its coverage target. A separate 348-test run covered the app and WebSocket flow with synthetic inputs. The device check used one Galaxy S22 debug build. [Beta CI run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959) · [Coverage, skips and device checks](Testing-Documentation#42-results) · [AI replay](Testing-Documentation#52-results)
+<a name="42-regression-evidence"></a>**Regression evidence**
+
+- **Automated tests.** All seven CI jobs passed on the beta commit. Flutter passed **6,141** tests and skipped 10. Django passed **430**. Every measured layer met its coverage target. [Beta CI run](https://github.com/snuhcs-course/swpp-2026-project-team-04/actions/runs/47057535959)
+- **Integration and device checks.** A separate 348-test run exercised the app and WebSocket flow with synthetic inputs. The device check used one Galaxy S22 debug build. [Coverage, skips and device checks](Testing-Documentation#42-results)
+- **Exercise judging.** Replaying the same 48 recordings reproduced the earlier verdicts, including the scoring errors described in section 3. [AI replay](Testing-Documentation#52-results)
 
 ## 5. Final Readiness Assessment and Hypothetical Action Plan
 

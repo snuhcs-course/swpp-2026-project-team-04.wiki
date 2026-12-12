@@ -1,15 +1,25 @@
 ## Beta build results<a name="2-overview"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a>
 
-**The December 3 Android beta passed the automated suite.** Public release still depends on helping players finish push-up setup and preventing false knee-contact penalties. [Evaluated build](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7) · [Release decision](Release-Readiness-Report)
+**The December 3 Android beta passed all seven CI jobs.** Players still struggled to complete push-up setup, and three external testers reported knee-contact penalties while their knees were off the floor. [Evaluated build](https://github.com/snuhcs-course/swpp-2026-project-team-04/commit/4d9866b2e1983fbbb709138f7e768632bd67d8e7)
 
-| <a name="table-of-contents"></a>Evidence | What we learned |
+| <a name="table-of-contents"></a>Test question | Result |
 | --- | --- |
-| [Unit and integration](#42-results) | 6,141 Flutter and 430 Django tests passed in CI. Ten Flutter tests were skipped. The separate 348-test integration run also passed. |
-| [AI replay](#52-results) | On 32 frozen push-up clips, valid reps counted (82.5%), invalid reps left uncounted (76.3%) and correct reasons (42.5%) all fell below target. |
-| [Classroom acceptance](#64-results) | 73/74 steps accepted in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. |
-| [Alpha and beta](#72-results-and-follow-up) | Alpha testers completed 15/15 tasks. In beta, 4/6 external testers reported counts within one rep for both exercises. Only 1/4 timed main-queue push-up setups succeeded. |
+| Do the app and server pass their checks? | 6,141 Flutter and 430 Django tests passed in CI, with 10 Flutter skips. All 348 tests in the separate integration run passed. [Unit and integration results](#42-results) |
+| Does the judge score push-ups correctly? | On 32 frozen clips it counted 82.5% of valid reps, left 76.3% of invalid reps uncounted and gave the expected reason for 42.5% of invalid reps. All three missed their targets. [AI replay results](#52-results) |
+| Could classroom testers finish the tasks? | Testers accepted 73/74 steps in cycle 1 and 28/28 in cycle 2. Three stories still lack a cycle 2 squat run. [Acceptance results by story](#64-results) |
+| Where did players struggle in beta? | Only 1/4 timed main-queue push-up setups succeeded. Four of six external testers reported a difference of at most one rep in both exercises. Alpha testers had marked 15/15 assigned tasks complete. [Alpha and beta findings](#72-results-and-follow-up) |
 
-[Test owners](#31-who) · [Commands and coverage targets](#41-plan) · [Frozen acceptance criteria](#63-stories-acceptance-criteria-and-test-procedures) · [Submitted beta plan](#71-plan)
+<details>
+<summary>Reproduce a result or check the original plan</summary>
+
+| Task | Reference |
+| --- | --- |
+| Find who maintains a component’s tests | [Test owners](#31-who) |
+| Rerun a suite and compare its coverage with the target | [Frameworks, commands and coverage goals](#41-plan) |
+| Repeat a classroom acceptance test | [Six frozen stories and their procedures](#63-stories-acceptance-criteria-and-test-procedures) |
+| Check what the beta set out to measure | [Submitted beta plan](#71-plan) |
+
+</details>
 
 ## 3. Test Responsibility & Schedule
 
@@ -354,7 +364,9 @@ The AI test asks three questions about the same recorded rep. Did a valid rep co
 
 #### Beta-build replay<a name="2026-11-28--battle-judge-evaluated-at-d10d0dc"></a>
 
-The December 4 replay on `4d9866b` reproduced the November 28 results at `d10d0dc` on all 48 recordings (350 labelled reps). The original pass criteria apply to the 32 frozen push-up clips. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json) · [Verification on the beta build](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md)
+The December 4 replay on `4d9866b` reproduced the November 28 results at `d10d0dc` on all 48 recordings (350 labelled reps). [Verification on the beta build](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/f27642a/docs/testing/iteration-5/integration.md)
+
+The original pass criteria apply to the 32 frozen push-up clips in the table. [Beta replay counts](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/testing/iter5-beta-replay-summary.json)
 
 | Frozen push-up set (32 clips, 270 labelled reps) | Target | Actual | Result |
 | --- | ---: | ---: | --- |
@@ -564,7 +576,9 @@ What the AI testing leaves to Iteration 4 (judge owner Hyunwoo), after the 11-03
 
 ## 6. Acceptance Testing
 
-The team selected six user stories in Iteration 3. Each had to pass for both push-ups and squats. The classroom sessions on November 16 and 23 used the frozen criteria, including the approved November 15 tutorial revision. [Stories and criteria](#63-stories-acceptance-criteria-and-test-procedures) · [Classroom outcomes](#64-results)
+The team selected six user stories in Iteration 3. Each had to pass for both push-ups and squats. [Stories and test procedures](#63-stories-acceptance-criteria-and-test-procedures)
+
+The November 16 and 23 classroom sessions used the frozen criteria, including the approved November 15 tutorial revision. The results identify which exercises the returned sheets covered. [Classroom outcomes](#64-results)
 
 ### 6.1 How the UAT is run
 - **Testers:** each story is run by a team member who did not build the feature under test. In the course's in-class UAT (cycle 1 on 2026-11-16, cycle 2 on 2026-11-23) two testers from other teams run the whole sheet and the team members act as instructors and opponents.
@@ -850,7 +864,7 @@ The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence 
 
 |Version|Date|Description|
 |-------|----|-----------|
-| Rev.2.22 | 2026-12-13 | Lead with beta-build results, record the December 7–11 beta against its plan and identify which AI results use revised labels. |
+| Rev.2.22 | 2026-12-13 | Summarize each test question with its result. Record the December 7–11 beta against its plan and identify which AI results use revised labels. |
 
 <details>
 <summary>Previous versions</summary>
