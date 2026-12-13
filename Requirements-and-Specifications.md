@@ -21,7 +21,9 @@ GymMouse turns a home workout into a 30-second push-up or squat battle. It is de
 | How does it compare with other exercise apps? | [4. Competitive landscape](#4-competitive-landscape) |
 | What must each feature do? | [5. Functional requirements](#5-functional-requirements) |
 | How fast, accurate and reliable should it be? | [6. Non-functional requirements](#6-non-functional-requirements) |
-| What should players see after a tap or an error? | [7. User interface requirements](#7-user-interface-requirements) |
+| How do players move between screens? | [7.1 Screen flow](#71-screen-flow) |
+| What do the beta screens look like? | [7.1.1 Iteration 5 wireframes](#711-iteration-5-wireframes) |
+| What should players see after a tap or an error? | [7.2 Screen inputs and failure handling](#72-screen-inputs-and-failure-handling) |
 | Which rules reached the beta? | [8. Release traceability](#8-iteration-5-release-traceability) |
 | When did a requirement change? | [9. Document revision history](#9-document-revision-history) |
 
@@ -463,7 +465,39 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 <a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/screen-flow.png"><img width="1150" alt="Screen flow: Iteration 5 transition wireframe" src="images/class-diagram/screen-flow.png" /></a>
 </p>
 
-**Figure 7-1. Screen flow.** Arrows mark transitions after a tap or a game event such as “boss R1 won”. The table below shows failure and recovery paths. [Full-size design diagram](Design-Documentation#221-frontend)
+**Figure 7-1. [Screen flow](Design-Documentation#221-frontend).** Arrows mark transitions after a tap or a game event such as “boss R1 won”. For error messages and retry actions, see [7.2 Screen inputs and failure handling](#72-screen-inputs-and-failure-handling).
+
+#### 7.1.1 Iteration 5 wireframes
+
+Select any screen to open the full-size image.
+
+**Play menu and character selection.** Open Play to choose a game mode. On Home, choose the character opponents will see.
+
+<p>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/mode-select.png"><img width="264" src="images/wireframe/iter5/mode-select.png" alt="Play menu with online battle, arcade and friend battle options" /></a>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/character-select.png"><img width="264" src="images/wireframe/iter5/character-select.png" alt="Character selection with GymMouse selected and five character portraits" /></a>
+</p>
+
+**Arcade map and stage challenge.** Select a stage on the map to see its opponent and the goals for earning stars.
+
+<p>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/arcade-map.png"><img width="264" src="images/wireframe/iter5/arcade-map.png" alt="Arcade map with connected stages, earned stars and a selected stage" /></a>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/arcade-challenge.png"><img width="264" src="images/wireframe/iter5/arcade-challenge.png" alt="Stage 10 challenge showing the opponent and three star goals" /></a>
+</p>
+
+**Live battle and game report.** Follow rep grades and the score during play. After the round, open the report for form feedback.
+
+<p>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/battle.png"><img width="264" src="images/wireframe/iter5/battle.png" alt="Battle screens showing a graded rep, scores and a knockout" /></a>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/game-report.png"><img width="264" src="images/wireframe/iter5/game-report.png" alt="Victory report with the final score, rep totals and a button for the detailed report" /></a>
+</p>
+
+**Weekly rankings and exercise journal.** Compare points with other players in the rankings. Check your own workout totals and past sessions in the journal.
+
+<p>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/weekly-rankings.png"><img width="264" src="images/wireframe/iter5/weekly-rankings.png" alt="Weekly ranking with exercise filters, the player’s rank and the leaderboard" /></a>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/exercise-archive.png"><img width="264" src="images/wireframe/iter5/exercise-archive.png" alt="Exercise journal showing workout totals and the latest exercise records" /></a>
+</p>
 
 ### 7.2 Screen inputs and failure handling<a name="screens-functionality-inputs-and-failure-handling"></a>
 
@@ -583,6 +617,7 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 
 | Version | Date | Description |
 | --- | --- | --- |
+| Rev.3.10 | 2026-12-13 | Restore all eight Iteration 5 wireframes below the screen flow in section 7.1.1. |
 | Rev.3.9 | 2026-12-13 | Clarify arcade progression, matchmaking goals, release UI labels and screen recovery paths. |
 | Rev.3.8 | 2026-12-13 | Organize requirements and screen references around player tasks. Link the six classroom acceptance stories to their frozen criteria and later release wording. |
 | Rev.3.7 | 2026-12-04 | Section 7 records the friend-code error messages and the retry or settings action shown when camera permission is denied during a hold stage. |
