@@ -589,7 +589,7 @@ GymRatsApp(
 
 ### 2.5 UI Design System
 
-Every screen uses one set of colors, fonts, spacing, and corner radius, defined in `AppTheme` (`AppColors`, `AppFonts`, `AppSpacing`, `AppRadius`). The eight beta screen layouts appear in the [Iteration 5 wireframes](Requirements-and-Specifications#711-iteration-5-wireframes).
+Every screen uses one set of colors, fonts, spacing, and corner radius, defined in `AppTheme` (`AppColors`, `AppFonts`, `AppSpacing`, `AppRadius`). The eight beta user flows appear in the [Iteration 5 wireframes](Requirements-and-Specifications#711-iteration-5-wireframes).
 
 **Rules.**
 

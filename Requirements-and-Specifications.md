@@ -469,35 +469,74 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 
 #### 7.1.1 Iteration 5 wireframes
 
-Select any screen to open the full-size image.
+The eight flows below show the Korean interface of the December 3 Android beta (`4d9866b`). Select an image to open it at full size. Each panel contains up to six screens. The second row reads from right to left when the path wraps around the right edge.
 
-**Play menu and character selection.** Open Play to choose a game mode. On Home, choose the character opponents will see.
+The screens combine the team's UI test captures with Flutter widget renders from the same build's source. Test accounts, camera placeholders and simulated match states illustrate individual steps. Scores and characters can differ between examples. The screens do not represent a single recorded session.
 
-<p>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/mode-select.png"><img width="264" src="images/wireframe/iter5/mode-select.png" alt="Play menu with online battle, arcade and friend battle options" /></a>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/character-select.png"><img width="264" src="images/wireframe/iter5/character-select.png" alt="Character selection with GymMouse selected and five character portraits" /></a>
-</p>
+* **Blue arrow:** user input (tap or Back)
+* **Gray dashed arrow:** automatic transition
+* **Red dashed arrow:** failure case
+* **Blue tag:** a reference to another screen or flow
 
-**Arcade map and stage challenge.** Select a stage on the map to see its opponent and the goals for earning stars.
+##### Flow 1. Account and onboarding
 
-<p>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/arcade-map.png"><img width="264" src="images/wireframe/iter5/arcade-map.png" alt="Arcade map with connected stages, earned stars and a selected stage" /></a>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/arcade-challenge.png"><img width="264" src="images/wireframe/iter5/arcade-challenge.png" alt="Stage 10 challenge showing the opponent and three star goals" /></a>
-</p>
+New players choose an account method, then enter optional body information and follow the tutorial.
 
-**Live battle and game report.** Follow rep grades and the score during play. After the round, open the report for form feedback.
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-1-1.png"><img width="1150" src="images/wireframe/iter5/flow-1-1.png" alt="Flow 1. Account and onboarding: Sign in, Password sign-up, Body information, Game tutorial, Exercise journal, Google sign-up" /></a>
 
-<p>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/battle.png"><img width="264" src="images/wireframe/iter5/battle.png" alt="Battle screens showing a graded rep, scores and a knockout" /></a>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/game-report.png"><img width="264" src="images/wireframe/iter5/game-report.png" alt="Victory report with the final score, rep totals and a button for the detailed report" /></a>
-</p>
+##### Flow 2. Home and game selection
 
-**Weekly rankings and exercise journal.** Compare points with other players in the rankings. Check your own workout totals and past sessions in the journal.
+Choose a character from Home, then open Play to start a match.
 
-<p>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/weekly-rankings.png"><img width="264" src="images/wireframe/iter5/weekly-rankings.png" alt="Weekly ranking with exercise filters, the player’s rank and the leaderboard" /></a>
-<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/exercise-archive.png"><img width="264" src="images/wireframe/iter5/exercise-archive.png" alt="Exercise journal showing workout totals and the latest exercise records" /></a>
-</p>
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-2-1.png"><img width="1150" src="images/wireframe/iter5/flow-2-1.png" alt="Flow 2. Home and game selection: Character selection, Home, Play menu, Clothing tip, Exercise selection, Online queue" /></a>
+
+##### Flow 3. Online battle (1/2)
+
+The main queue finds a live player or assigns a simulated opponent after ten seconds.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-3-1.png"><img width="1150" src="images/wireframe/iter5/flow-3-1.png" alt="Flow 3. Online battle (1/2): Searching, Safety notice, Versus, Camera guidance, Waiting for opponent, Match cancelled" /></a>
+
+##### Flow 3. Online battle (2/2)
+
+Both players start together. The server determines the result.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-3-2.png"><img width="1150" src="images/wireframe/iter5/flow-3-2.png" alt="Flow 3. Online battle (2/2): Start countdown, Live battle, Result" /></a>
+
+##### Flow 4. Friend battle
+
+The sender chooses an exercise. The recipient decides whether to join.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-4-1.png"><img width="1150" src="images/wireframe/iter5/flow-4-1.png" alt="Flow 4. Friend battle: Add a friend, Friends and requests, Exercise sheet, Sender waits, Declined invitation, Recipient inbox" /></a>
+
+##### Flow 5. Arcade (1/2)
+
+Select a hold directly on the map. The stage map also leads to regular battles and boss rounds.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-5-1.png"><img width="1150" src="images/wireframe/iter5/flow-5-1.png" alt="Flow 5. Arcade (1/2): Battle details, Stage map, Boss preview, Hold stages, Rep battle, Safety notice" /></a>
+
+##### Flow 5. Arcade (2/2)
+
+Hold stages credit time only while the required pose is maintained.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-5-2.png"><img width="1150" src="images/wireframe/iter5/flow-5-2.png" alt="Flow 5. Arcade (2/2): Hold briefing, Timed hold, Hold result, Hold report, Progress over time, Back to arcade" /></a>
+
+##### Flow 6. Results and feedback
+
+Review the score, step through the coach dialogue or open the detailed report directly.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-6-1.png"><img width="1150" src="images/wireframe/iter5/flow-6-1.png" alt="Flow 6. Results and feedback: Game report, Coach dialogue, End of dialogue, Detailed report, Form analysis, Joint angles" /></a>
+
+##### Flow 7. Exercise journal and rankings
+
+Home opens personal records. Weekly rankings are available from the online exercise sheet.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-7-1.png"><img width="1150" src="images/wireframe/iter5/flow-7-1.png" alt="Flow 7. Exercise journal and rankings: Exercise journal, Match history, Saved report, Scoring rules, Friends only, Weekly rankings" /></a>
+
+##### Flow 8. Settings
+
+Manage account details, replay the tutorial, adjust sound or sign out.
+
+<a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/wireframe/iter5/flow-8-1.png"><img width="1150" src="images/wireframe/iter5/flow-8-1.png" alt="Flow 8. Settings: Settings, Height and weight, Consent required, Replay tutorial, Signed out, Confirm logout" /></a>
 
 ### 7.2 Screen inputs and failure handling<a name="screens-functionality-inputs-and-failure-handling"></a>
 
@@ -617,6 +656,7 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 
 | Version | Date | Description |
 | --- | --- | --- |
+| Rev.3.11 | 2026-12-13 | Replace the eight promotional panels with eight annotated user flows in section 7.1.1. |
 | Rev.3.10 | 2026-12-13 | Restore all eight Iteration 5 wireframes below the screen flow in section 7.1.1. |
 | Rev.3.9 | 2026-12-13 | Clarify arcade progression, matchmaking goals, release UI labels and screen recovery paths. |
 | Rev.3.8 | 2026-12-13 | Organize requirements and screen references around player tasks. Link the six classroom acceptance stories to their frozen criteria and later release wording. |
