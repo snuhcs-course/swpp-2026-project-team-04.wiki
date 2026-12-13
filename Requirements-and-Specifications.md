@@ -1,23 +1,29 @@
 ## 1. Project abstract<a name="project-abstract"></a><a name="project-gymmouse--real-time-1v1-exercise-battles"></a><a name="2-project-abstract"></a>
 
-GymMouse turns a home workout into a 30-second push-up or squat battle. It is designed for beginners who find it hard to keep exercising alone. Players can compete online or practise in a 24-stage solo arcade with rep battles and timed plank and chair holds. The phone judges movement locally, so camera video stays on the device.
+GymMouse turns a home workout into a 30-second push-up or squat battle. It is designed for beginners who find it hard to keep exercising alone. Players can compete online or take on a 24-stage solo arcade mixing rep battles with timed plank and chair holds. The phone judges movement locally, so camera video stays on the device.
 
 ## 2. How a match works
 
-- <a name="table-of-contents"></a>**Find an opponent.** Join the queue for the same exercise or invite a friend. After 10 seconds without a live match, the main queue can supply a simulated opponent. [Matchmaking rules](#52-finding-an-opponent)
+- **Find an opponent.** Join the queue for the same exercise or invite a friend. After 10 seconds without a live match, the main queue can supply a simulated opponent. [Matchmaking rules](#52-finding-an-opponent)
 - **Play a round.** Follow the camera cue and hold the starting pose. Once play starts, rep grades earn points. A 100-point lead wins by knockout. [How scoring works](#58-game-points-the-health-bar-and-fever-time)
 - **Learn from the result.** See which reps counted, review form feedback and choose a mission for next time. The exercise journal (운동일지) lets the player reopen the match later. [What the match report shows](#56-result-and-feedback)
 
-<details>
-<summary>Look up a specific requirement</summary>
+<a name="table-of-contents"></a>
 
-| Reader question | Where to look |
+<details>
+<summary>Contents and requirement index</summary>
+
+| Reader question | Section |
 | --- | --- |
-| Who is the game for? | [Target players and their needs](#3-customer) |
-| How does it compare with other exercise apps? | [Competitor comparison](#4-competitive-landscape) |
-| How fast, accurate and reliable should it be? | [Quality targets](#6-non-functional-requirements) |
-| What should a player see after a tap, timeout or error? | [Screen flow and failure cases](#7-user-interface-requirements) |
-| Which rules changed after classroom testing? | [Frozen criteria and release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze) |
+| What is GymMouse? | [1. Project abstract](#1-project-abstract) |
+| What does a player do in a round? | [2. How a match works](#2-how-a-match-works) |
+| Who is the game for? | [3. Customer](#3-customer) |
+| How does it compare with other exercise apps? | [4. Competitive landscape](#4-competitive-landscape) |
+| What must each feature do? | [5. Functional requirements](#5-functional-requirements) |
+| How fast, accurate and reliable should it be? | [6. Non-functional requirements](#6-non-functional-requirements) |
+| What should players see after a tap or an error? | [7. User interface requirements](#7-user-interface-requirements) |
+| Which rules reached the beta? | [8. Release traceability](#8-iteration-5-release-traceability) |
+| When did a requirement change? | [9. Document revision history](#9-document-revision-history) |
 
 </details>
 
@@ -29,7 +35,7 @@ GymMouse is designed for adults starting a home workout with a phone and no exer
 | --- | --- |
 | Loses interest after a few solo workouts | A short match with a live opponent and a score to play for. |
 | Is unsure whether a rep counts | A cue during the movement and a form report after the round. |
-| Can complete only a few reps | Early arcade stages for practice, stars to work toward and a journal of past attempts. |
+| Can complete only a few reps | Short arcade stages, stars to earn and a journal of past attempts. |
 
 ## 4. Competitive Landscape
 
@@ -93,9 +99,9 @@ For a rule that changed later, section 5.14 gives the classroom wording, the rel
 
 ### 5.2 Finding an Opponent
 
-**User Story:** As a player, I want to start an online duel or invite a friend for my chosen exercise.
+**User Story:** As a player, I want to join the queue or invite a friend for my chosen exercise, so that I can compete against another player in a push-up or squat match.
 
-*UAT-3 also includes criterion 1 below. The beta added a fallback opponent to this flow. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)*
+*UAT-3 includes criterion 1 below. Its classroom script calls the card “온라인 1v1”. The beta labels it “온라인 대결” (Online battle) and adds a fallback opponent. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)*
 
 <details>
 <summary>7 acceptance criteria for matchmaking and friends</summary>
@@ -314,14 +320,23 @@ For a rule that changed later, section 5.14 gives the classroom wording, the rel
 
 ### 5.9 Progressing Through the Arcade
 
-**User Story:** As a solo player, I want short stages with different challenges so that I can practise and advance at my own pace.
+**User Story:** As a solo player, I want stages with different challenges so that I can earn stars and advance through the arcade at my own pace.
 
 <details>
 <summary>3 acceptance criteria for arcade stages and holds</summary>
 
-1. Open 아케이드 from 게임 시작. The map presents 24 stages across four floors, including boss encounters. Each stage states its exercise and star objectives. Floor 1 uses the base rules. On floor 2 fever begins at 15 seconds, on floor 3 the combo bonus doubles and on floor 4 Excellent points double.
-2. Rep stages use push-ups or squats and a stage-assigned opponent. Hold stages use a high plank or chair pose. A broken hold pauses credited time and warns the player. A second warning ends the hold. The result keeps stars already earned for credited hold time. Finishing with zero stars leaves the stage uncleared.
-3. Results show stars and completion feedback. Completed stages and best stars persist locally. Hold results offer a detailed report and appear in the exercise archive.
+1. **Choose a stage**
+   - Given I open Arcade (아케이드) from Play (게임 시작),
+   - When I select a stage on the four-floor, 24-stage map,
+   - Then I see its exercise and star objectives, including boss encounters. Floor 1 uses the base rules. On floor 2 fever starts at 15 seconds, on floor 3 the combo bonus doubles, and on floor 4 Excellent points double.
+2. **Play the stage**
+   - Given I select a rep battle or a timed hold,
+   - When the stage starts,
+   - Then a rep stage pairs me with its assigned opponent for push-ups or squats. A hold stage times a high plank or chair pose. A break in form pauses the timer and warns me. A second warning ends the stage with the stars earned so far. Zero stars leaves the stage uncleared.
+3. **Review my progress**
+   - Given I finish a stage,
+   - When the results appear,
+   - Then I see my stars and whether I cleared it. The phone saves completed stages and personal bests. I can open a detailed hold report from the result or revisit the hold in the exercise journal.
 
 </details>
 
@@ -333,7 +348,7 @@ Players can reopen the tutorial from Home or 환경설정. See [5.11, criterion 
 
 **User Story:** As a new user, I want a short tutorial that shows how a battle works, from getting ready to the report after it, so that I know what to do before my first battle.
 
-*UAT-6 covers criteria 1–4 as revised on November 15. The beta updated the tutorial in criterion 1. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)*
+*UAT-6 covers criteria 1–4 as revised on November 15 (Requirements Rev.2.8, Testing Rev.2.7). The beta updated the tutorial in criterion 1. [Release wording](#514-changes-to-uat-key-story-criteria-after-the-freeze)*
 
 <details>
 <summary>5 acceptance criteria for the tutorial</summary>
@@ -414,7 +429,7 @@ The classroom testers used the criteria recorded in Wiki revision `9bf5444`, inc
 
 | Story / criterion | Frozen wording (short) | Release wording (short) | Changed (date, wiki commit) |
 |---|---|---|---|
-| UAT-3 / 5.2-1 | Pairs me with the player waiting longest for the same exercise; both nicknames on the match-found screen | FIFO pairing per exercise; with no live player after 10 s the server assigns a simulated opponent with a generated nickname | 2026-12-04, `b4dd65f`; reworded in `63662a4` |
+| UAT-3 / 5.2-1 | Pairs me with the player waiting longest for the same exercise; both nicknames on the match-found screen | Tap “온라인 대결” (Online battle). Players match in queue order for the same exercise. After 10 s without a live player, the server assigns a simulated opponent with a generated nickname. | 2026-12-04, `b4dd65f`; reworded in `63662a4` |
 | UAT-2 / 5.4-2 | Rejected rep not counted, reason at once (e.g., "Go lower", "Knees up", "Sit lower") | Knee reason "무릎을 바닥에서 떼요"; a knee push-up adds zero valid reps and zero points, also in fever, without an Average grade | 2026-12-04, `63662a4` |
 | UAT-3 / 5.5-2 | A player not ready within 60 s cancels the match for both | Setup expires according to the server limits in 5.2 criterion 4 | 2026-12-04, `b4dd65f` |
 | UAT-4 / 5.6-2 | "자세 피드백 전체 보기"; top form issues each with one tip; per-rep record | No tip per issue and no per-rep record | 2026-11-24, `aab1393` |
@@ -448,16 +463,16 @@ The Iteration 5 flow starts from 게임 시작. Choose 온라인 대결, 아케�
 <a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/screen-flow.png"><img width="1150" alt="Screen flow: Iteration 5 transition wireframe" src="images/class-diagram/screen-flow.png" /></a>
 </p>
 
-**Figure 7-1. Screen flow.** Arrows show screen changes. A tap or selection triggers most transitions. Labels such as “boss R1 won” and “accepted” mark automatic transitions. Select the image to enlarge it. [Design diagram](Design-Documentation#221-frontend)
+**Figure 7-1. Screen flow.** Arrows mark transitions after a tap or a game event such as “boss R1 won”. The table below shows failure and recovery paths. [Full-size design diagram](Design-Documentation#221-frontend)
 
 ### 7.2 Screen inputs and failure handling<a name="screens-functionality-inputs-and-failure-handling"></a>
 
-| What is the player trying to do? | Screens and recovery steps |
+| Screen | If something goes wrong |
 | --- | --- |
-| Create an account, learn the rules or change character | [Sign-in, tutorial and Home](#721-account-tutorial-and-home) |
-| Join the queue, check rankings or invite a friend | [Finding an opponent](#722-finding-an-opponent) |
-| Set up the camera, play a match or complete a hold | [Setup, battle and arcade](#723-getting-ready-and-playing) |
-| Review a result, choose a mission or change a setting | [Reports, journal and settings](#724-after-a-round-and-settings) |
+| [Account, tutorial and Home](#721-account-tutorial-and-home) | An invalid or taken ID shows an inline message. Edit the field and submit again. |
+| [Lobby, rankings and friends](#722-finding-an-opponent) | A failed ranking or friends list offers Retry. An invalid friend code shows the required format. |
+| [Setup, battle and arcade](#723-getting-ready-and-playing) | Denied camera access opens Settings. A setup timeout identifies the unready player and offers another search. |
+| [Results, journal and settings](#724-after-a-round-and-settings) | The journal distinguishes a failed initial load from a failed next page. Cancelling sign-out returns to Settings. |
 
 #### 7.2.1 Account, tutorial and Home<a name="account-tutorial-and-home"></a>
 
@@ -561,13 +576,14 @@ The December 3 One Store beta used `4d9866b`. The December 4 documentation snaps
 
 - **Matchmaking.** The October 21 TA meeting proposed matching from exercise statistics. On November 21 the team chose to try a live opponent first. The released queue pairs waiting players in arrival order and uses recent rep history for its simulated fallback. [Team meeting decisions](Meeting-Logs)
 - **Arcade and setup.** By November 25 the planned AI character selector had become a 24-stage arcade. The November 28 playtest informed the per-player setup clocks and the knee-contact correction. [Iteration 5 release record](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/d4342a2/docs/iteration-5/iteration-report.md)
-- **Navigation.** The December 2 review added generated fallback nicknames and improved the coach and journal navigation. [Team merge record](https://claude.ai/artifact/Pe5GgEvrv9brdQ1M5LRF6U)
+- **Navigation.** The December 2 review added generated fallback nicknames and improved the coach and journal navigation. [December 2 meeting decisions](Meeting-Logs#2026-12-02-iteration-5-팀-회의--unexpected-작업-확정)
 - **Sound.** The team removed the voice-guidance toggle, spoken cues and text-to-speech code. Players can still control sound effects and hear battle audio. [Voice-guidance change](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/134)
 
 ## 9. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
 
 | Version | Date | Description |
 | --- | --- | --- |
+| Rev.3.9 | 2026-12-13 | Clarify arcade progression, matchmaking goals, release UI labels and screen recovery paths. |
 | Rev.3.8 | 2026-12-13 | Organize requirements and screen references around player tasks. Link the six classroom acceptance stories to their frozen criteria and later release wording. |
 | Rev.3.7 | 2026-12-04 | Section 7 records the friend-code error messages and the retry or settings action shown when camera permission is denied during a hold stage. |
 | Rev.3.6 | 2026-12-04 | Match the screen-flow caption, lead label and fever chip to the app. Mark English UI translations and clarify the scope of #134. |

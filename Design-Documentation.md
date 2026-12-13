@@ -1,22 +1,42 @@
-## 1. How a rep becomes a score<a name="how-a-rep-becomes-a-score"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
+## 1. Design overview<a name="1-how-a-rep-becomes-a-score"></a><a name="how-a-rep-becomes-a-score"></a><a name="project-gymmouse--exercise-battles-online-with-friends-and-in-the-arcade"></a>
 
-- <a name="table-of-contents"></a>**The phone judges the movement.** Google ML Kit reads joint positions from camera frames. The Flutter app uses those positions to judge the push-up and give immediate form feedback. Video stays on the phone. [How the rep judge works](#232-rep-judging-on-device-ai-module)
+- **The phone judges the movement.** Google ML Kit reads joint positions from camera frames. The Flutter app uses those positions to judge the push-up and give immediate form feedback. Video stays on the phone. [How the rep judge works](#232-rep-judging-on-device-ai-module)
 - **Both players see the score.** The phone sends the rep grade over a WebSocket. The Dart battle server keeps the shared clock, applies the scoring rules and sends the updated scores to both phones. Solo arcade battles use the same rules locally. [Online battle sequence](#235-online-battle-and-matchmaking)
 - **The result goes into the journal.** Django saves each player’s result in SQLite. The phone’s form report carries the same match identifier, so the player can reopen the score and feedback together. [How matches and reports are stored](#223-database)
 
-## 2. System design
+### 1.1 Contents<a name="table-of-contents"></a>
 
-<details>
-<summary>Find a component or design decision</summary>
-
-| Development question | Reference |
+| Development question | Section |
 | --- | --- |
-| What runs on each phone and on the server? | [System architecture](#21-system-architecture) |
-| Which libraries handle the camera, pose detection and networking? | [External libraries](#212-external-libraries) |
-| Which classes own the battle, accounts and saved results? | [Class and database diagrams](#22-class-diagrams) |
-| How do exercises share an interface, and how do screens access data? | [Design patterns and code examples](#24-design-patterns) |
+| How does a movement become a saved score? | [1. Design overview](#1-design-overview) |
+| What changed between versions? | [1.2 Document revision history](#12-document-revision-history) |
+| What runs on each device and server? | [2.1 System architecture](#21-system-architecture) |
+| Where are the libraries and source files? | [2.1.2 External libraries](#212-external-libraries) and [2.1.3 Repository layout](#213-repository-layout) |
+| How do the classes and database fit together? | [2.2 Class diagrams](#22-class-diagrams) |
+| How are the game modes and APIs implemented? | [2.3 Implementation details](#23-implementation-details) |
+| How do the shared judges and repositories work? | [2.4 Design patterns](#24-design-patterns) |
+| Which components and styles should screens use? | [2.5 UI design system](#25-ui-design-system) |
 
-</details>
+### 1.2 Document revision history<a name="3-document-revision-history"></a><a name="document-revision-history"></a><a name="1-document-revision-history"></a>
+
+| Version | Date | Description |
+| --- | --- | --- |
+| Rev.3.5 | 2026-12-13 | Add the source layout, English UI labels, Google token verification and the post-beta HTTP configuration change. |
+| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
+| Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
+| Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
+| Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
+| **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
+| Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
+| Rev.2.6–2.10 | 2026-11-16 – 11-19 | Iteration 4: light theme, drawn characters, battle stage, game report, character's talk and missions, statistics, tutorial; figures redrawn |
+| Rev.2.3–2.5 | 2026-11-03 – 11-09 | Iteration 3: shared game layer, squats, bot levels, battle game rules; readability fixes; project renamed from GymRats to GymMouse |
+| Rev.2.1–2.2 | 2026-10-23 – 10-30 | Shared phone tilt monitor for setup and battle; safety warning before a match |
+| Rev.2.0 | 2026-10-22 | Iteration 2: phones, Dart battle server, Django REST API and SQLite on AWS Lightsail; online battle protocol, rep judging, REST API, database |
+| Rev.1.2 | 2026-10-10 | UI design system (colors, fonts, spacing, components) |
+| Rev.1.1 | 2026-10-09 | UML class diagram of the Flutter client |
+| Rev.1.0 | 2026-09-28 | Initial version |
+
+## 2. System design
 
 ### 2.1 System Architecture
 
@@ -28,7 +48,7 @@
 
 | Part | Runs on | Responsibility |
 |---|---|---|
-| App (Phone A, Phone B) | Android · Flutter · MVVM | Camera, ML Kit pose estimation, rep and hold judging, pose setup, the arcade (AI opponents, stars, progress), characters and effects, game report, character's talk, 운동일지, tutorial |
+| App (Phone A, Phone B) | Android · Flutter · MVVM | Camera, ML Kit pose estimation, rep and hold judging, pose setup, the arcade (AI opponents, stars, progress), characters and effects, game report, character's talk, exercise journal (운동일지), tutorial |
 | Battle server | AWS Lightsail · Dart | Matching per exercise (FIFO, friend pairing, simulated opponents), setup and ready sync, the 30-second clock, scoring with the app's own game code, results |
 | REST API | AWS Lightsail · Django REST Framework | Accounts (ID/password and Google), friends and invites, matches and form reports, statistics, weekly rankings, telemetry |
 | Database | SQLite on the same instance | Users, friends, invites, matches, form reports, online battles, telemetry events (2.2.3) |
@@ -67,9 +87,23 @@
 | `google_sign_in` | Google ID token for sign-in |
 | `permission_handler` | Camera permission |
 | `just_audio` | Background music and hit sounds |
-| `fl_chart` | Charts in the reports and 운동일지 |
+| `fl_chart` | Charts in the reports and exercise journal |
 | `webview_flutter` | Still declared but unused since the 3D avatars were removed |
 | Django 5.2, Django REST Framework, SimpleJWT, PyJWT, bcrypt, gunicorn, dj-database-url | REST API, JWT log-in, Google ID token check, password hashing, app server, database setting |
+| `cryptography` 46.0.3 | Python backend used by PyJWT to verify Google’s RS256 ID-token signatures against Google’s public keys. [Server dependencies](https://github.com/snuhcs-course/swpp-2026-project-team-04/blob/4d9866b/server/requirements.txt) |
+
+#### 2.1.3 Repository layout
+
+| Path from the repository root | What lives there |
+| --- | --- |
+| `gymrats_app/lib/screens/` and `gymrats_app/lib/viewmodels/` | Flutter screens and the state each screen displays. |
+| `gymrats_app/lib/services/pose/` | Camera landmarks, rep judging and exercise-specific feedback. |
+| `gymrats_app/lib/shared/battle_protocol.dart` | Messages shared by the Flutter client and the Dart battle server. |
+| `server/bin/server.dart` and `server/lib/` | WebSocket entry point, live matches, the shared clock and matchmaking. |
+| `server/accounts/`, `server/matches/` and `server/telemetry/` | Django APIs for accounts, saved results and usage events. |
+| `gymrats_app/test/` and `server/tests/` | Client, judge and backend tests. |
+
+[Source tree for the evaluated beta](https://github.com/snuhcs-course/swpp-2026-project-team-04/tree/4d9866b)
 
 ---
 
@@ -85,7 +119,7 @@ The diagrams use the December 4 source snapshot at `320f578`. Editable sources a
 
 #### 2.2.1 Frontend
 
-**Screen flow.** From 게임 시작, a player can enter online matchmaking, invite a friend or open the arcade. Figure 2 follows each route through play and back to the journal.
+**Screen flow.** From Play (게임 시작), a player can enter online matchmaking, invite a friend or open the arcade. Figure 2 follows each route through play and back to the journal.
 
 <p align="center">
 <a href="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-04/images/class-diagram/screen-flow.png"><img width="1150" alt="Figure 2. Screen flow" src="images/class-diagram/screen-flow.png" /></a>
@@ -158,11 +192,11 @@ The play menu (게임 시작) offers three modes. Push-up and squat battles shar
 
 | Mode | Opponent | Who keeps the clock and score | Saved as |
 |---|---|---|---|
-| 온라인 대결 | Next player in the exercise's queue, or a simulated player after 10 s | Battle server | `Match` per real player (counts for the weekly ranking) |
-| 친구와의 대전 | The invited friend only | Battle server | `Match` per player (never ranked) |
-| 아케이드 | AI character at the stage's level, or the floor's owner in a hold or boss stage | Phone | Fights: `Match` posted by the phone. Holds: on the phone only. Stars: on the phone only |
+| Online battle (온라인 대결) | Next player in the exercise's queue, or a simulated player after 10 s | Battle server | `Match` per real player (counts for the weekly ranking) |
+| Friend battle (친구와의 대전) | The invited friend only | Battle server | `Match` per player (never ranked) |
+| Arcade (아케이드) | AI character at the stage's level, or the floor's owner in a hold or boss stage | Phone | Fights: `Match` posted by the phone. Holds: on the phone only. Stars: on the phone only |
 
-The AI 1v1 mode with three levels (초보, 중수, 고수) was replaced by the arcade in Iteration 5 because the strongest level was too easy for good players and the levels were too close together. `BotDifficulty` stays in the code only so older records and their 다시 대결 still work.
+The AI 1v1 mode with beginner (초보), intermediate (중수) and advanced (고수) levels was replaced by the arcade in Iteration 5 because the strongest level was too easy for good players and the levels were too close together. `BotDifficulty` stays in the code only so older records and their rematch action (다시 대결) still work.
 
 #### 2.3.2 Rep judging (on-device AI module)
 
@@ -181,16 +215,16 @@ The pose model is Google ML Kit Pose Detection, used as it is (accurate model, s
 
 | Reason | Exercise | Message on screen |
 |---|---|---|
-| `insufficientDepth` | push-up | 가슴을 더 내려요 |
-| `incompleteExtension` | push-up | 팔을 끝까지 펴요 |
-| `kneesDown` | push-up | 무릎을 바닥에서 떼요 |
-| `armsStraight` | push-up | 팔을 굽혀서 내려요 |
-| `bellyDown` | push-up | 배를 바닥에서 떼요 |
-| `shouldersNotLevel` | push-up | 어깨를 수평으로 맞춰요 |
-| `notFloorPushUp` | push-up | 바닥에서 푸시업해요 |
-| `shallowSquat` | squat | 엉덩이를 무릎 높이까지 내려요 |
-| `standUpFully` | squat | 끝까지 일어나요 |
-| `phoneMoved` | both | 폰을 고정해 주세요 |
+| `insufficientDepth` | push-up | Lower your chest (가슴을 더 내려요) |
+| `incompleteExtension` | push-up | Fully extend your arms (팔을 끝까지 펴요) |
+| `kneesDown` | push-up | Lift your knees off the floor (무릎을 바닥에서 떼요) |
+| `armsStraight` | push-up | Bend your arms to lower yourself (팔을 굽혀서 내려요) |
+| `bellyDown` | push-up | Lift your belly off the floor (배를 바닥에서 떼요) |
+| `shouldersNotLevel` | push-up | Level your shoulders (어깨를 수평으로 맞춰요) |
+| `notFloorPushUp` | push-up | Do the push-up on the floor (바닥에서 푸시업해요) |
+| `shallowSquat` | squat | Lower your hips to knee height (엉덩이를 무릎 높이까지 내려요) |
+| `standUpFully` | squat | Stand all the way up (끝까지 일어나요) |
+| `phoneMoved` | both | Keep the phone still (폰을 고정해 주세요) |
 
 **Holds (arcade only).** A hold is not a rep, so it has its own judge: `HoldJudge` reads each frame with the pose's reader and times it with `HoldTimeline` (2.3.6, 2.4.3).
 
@@ -205,12 +239,12 @@ The pose model is Google ML Kit Pose Detection, used as it is (accurate model, s
 
 | Check | Rule | Cue |
 |---|---|---|
-| Phone angle | 60° or more from flat for 0.4 s (gravity sensor) | 폰을 더 / 세워요 |
-| Phone still | Gyroscope under 0.4 rad/s for 0.4 s | 폰을 / 고정해요 |
-| Someone in view, distance | Body box 35%–90% of the frame | 한 걸음 / 뒤로, 조금 더 / 가까이 |
-| Facing | Nose and both eyes seen, nose near the shoulder midpoint | 정면을 / 봐요 |
-| Body parts | Head, shoulders, elbows, hands (squat: also hips, knees, feet) | e.g. 손이 / 안 보여요 |
-| Position | Push-up: both arms 155°+, not upright. Squat: standing inside the silhouette | 푸시업 / 자세로, 실루엣에 / 맞춰요 |
+| Phone angle | 60° or more from flat for 0.4 s (gravity sensor) | Stand the phone more upright (폰을 더 / 세워요) |
+| Phone still | Gyroscope under 0.4 rad/s for 0.4 s | Hold the phone still (폰을 / 고정해요) |
+| Someone in view, distance | Body box 35%–90% of the frame | Step back or move closer (한 걸음 / 뒤로, 조금 더 / 가까이) |
+| Facing | Nose and both eyes seen, nose near the shoulder midpoint | Face the camera (정면을 / 봐요) |
+| Body parts | Head, shoulders, elbows, hands (squat: also hips, knees, feet) | Hand out of view (손이 / 안 보여요) |
+| Position | Push-up: both arms 155°+, not upright. Squat: standing inside the silhouette | Get into push-up position or match the silhouette (푸시업 / 자세로, 실루엣에 / 맞춰요) |
 
 All checks passing for 1.5 s makes the player ready; failing for 0.5 s clears it. There is no start button: 3 s after ready the round starts by itself (arcade) or the phone sends `match.ready` (online).
 
@@ -281,14 +315,14 @@ The client and server share one message contract. Update the protocol before cha
 
 #### 2.3.6 Arcade
 
-The arcade is a single-player ladder: a building with 4 floors of 6 stages each, played in order. Each floor is a gym with its owner, a floor rule, and a boss match at the end. 5F shows as 공사중 once 4F is cleared.
+The arcade is a single-player ladder: a building with 4 floors of 6 stages each, played in order. Each floor is a gym with its owner, a floor rule, and a boss match at the end. 5F shows as Under construction (공사중) once 4F is cleared.
 
 | Floor | Gym | Owner (holds, boss) | Floor rule | AI levels |
 |---|---|---|---|---|
-| 1F | 동네 체육관 | 물렁범 | none | LV 1–4 |
-| 2F | 시립 체육관 | 펭뚱이 | fever from 15 s | LV 5–8 |
-| 3F | 복싱장 | 그루 | combo bonus ×2 | LV 9–12 |
-| 4F | 국가대표 훈련장 | 곰탱이 | Excellent ×2 | LV 13–16 |
+| 1F | Neighborhood gym (동네 체육관) | 물렁범 | none | LV 1–4 |
+| 2F | City gym (시립 체육관) | 펭뚱이 | fever from 15 s | LV 5–8 |
+| 3F | Boxing gym (복싱장) | 그루 | combo bonus ×2 | LV 9–12 |
+| 4F | National training center (국가대표 훈련장) | 곰탱이 | Excellent ×2 | LV 13–16 |
 
 Every floor has the same order: fight · fight · hold (high plank) · fight · hold (chair) · boss.
 
@@ -311,9 +345,9 @@ Every floor has the same order: fight · fight · hold (high plank) · fight · 
 
 **Detailed report (`FeedbackScreen`).** `ReportMetrics` computes a form score from the measured axes. The relative weights are 0.30 for accuracy, 0.25 for depth, 0.20 for late-round form and 0.15 for left–right balance (push-ups only). It divides by the sum of the weights actually measured. Tempo is excluded from this score. It also shows counted reps, estimated kcal and lifted weight (body weight from settings, or 65 kg), highlights, and the trend over recent battles of the same account. `FormAnalyzer` supplies the findings.
 
-**Character's talk (`CoachScreen`).** `CoachScript` builds every line by rules from the battle's numbers, never with a language model: last mission result → summary → pace → form → praise → a choice of two missions (or 사양할래). The user's character speaks; for a past battle, the character played in it. The previous-line control is available after the first line. On the closing page, 돌아가기 returns to the game report and 상세 리포트로 opens its detailed feedback. The chosen mission is stored per account and exercise (`GoalStore`) and shown before and during the next battle of that exercise.
+**Character's talk (`CoachScreen`).** `CoachScript` builds every line by rules from the battle's numbers, never with a language model: last mission result → summary → pace → form → praise → a choice of two missions (or Decline (사양할래)). The user's character speaks; for a past battle, the character played in it. The previous-line control is available after the first line. On the closing page, 돌아가기 returns to the game report and 상세 리포트로 opens its detailed feedback. The chosen mission is stored per account and exercise (`GoalStore`) and shown before and during the next battle of that exercise.
 
-**운동일지 (`HistoryScreen`).** Two tabs. 전체 summarizes a period (this week, month, all) for push-ups, squats, or holds. 경기 lists battles and holds by day, page by page; a row opens its report.
+**Exercise journal (운동일지, `HistoryScreen`).** The All tab (전체) summarizes a period (this week, month, all) for push-ups, squats, or holds. The Matches tab (경기) lists battles and holds by day, page by page; a row opens its report.
 
 #### 2.3.8 Weekly rankings
 
@@ -382,21 +416,19 @@ Each owner reviews changes to their area. For work across components, agree on t
 | Arcade, holds, UI design, characters | `ArcadeCatalog`, `ArcadeViewModel`, `HoldJudge`, arcade and hold screens, auth screens, tutorial, result scenes and rank ladder, report design, character's talk | Woohyun Song |
 | Battle server core, protocol, integration | `BattleServer`, protocol document, socket isolation, integration verification | Sangwoo Hahn (PM in Iteration 5) |
 
-<details>
-<summary>Iteration 5 contributions by owner, November 21–December 4</summary>
+**Iteration 5 contributions by owner, November 21–December 4**
 
 * **Woohyun Song:** arcade art, stage rules, screens, high-plank and chair holds, the user's character in holds; sign-in screens; defeat and draw scenes; friend battle UI; tutorial (24 pages); rankings design and rank ladder; UI refresh; report redesign; coach back button; safety notice.
 * **Jinyoung Park:** Google sign-in and body info; friends and friend battles; simulated opponents and skill matching, made-up nicknames; weekly rankings; matching load test; health check, off-host backup, failover rehearsal; clothing tip; app icon.
 * **Hyunwoo Song:** implementation of P12 online setup timeout ([#86](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/86)). Hyunwoo was the sole worker on P12. Subsequent work included online setup, auto start, and per-player paused clocks; telemetry; game report and report entry; account-scoped report comparison; 운동일지 with hold reports; body settings; online end fixes; voice guidance removal.
 * **Sangwoo Hahn (PM):** setup readiness; push-up depth grading and knee push-ups at 0 points; P10 protocol; ranking index; socket isolation; pose evaluation (P18); integration verification (P19); iteration report.
 
-</details>
-
 #### 2.3.12 Privacy, security, and operations
 
 * **Privacy.** Camera frames, images, and audio never leave the phone. The network carries joint coordinates, rep events, scores, and form reports (numbers and stick-figure points). Height and weight are optional and stored only with consent. The six app telemetry events and the server battle-end event exclude joint coordinates. The beta study also excludes them from its exports.
 * **Accounts.** Passwords are bcrypt hashes; Google accounts have no password and are checked against Google's keys. The JWT is kept in Android secure storage.
 * **Transport and secrets.** The app uses only HTTPS and WSS. Server secrets live in an environment file, never in Git or the APK. `/internal/*` needs loopback, no forwarding header, and the shared secret.
+* **December 12 server configuration.** After the evaluated beta, the team merged a change so that the HTTP listener returns 404 for API requests. The API uses HTTPS. [PR #147](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/147)
 * **Trust.** The phone judges its own reps and the server trusts it; a modified app could send false reps (out of scope).
 * **Operations.** systemd runs a health check every 30 s (only the failing service is restarted after 3 failures), an off-host SQLite backup every 12 h, and certificate renewal every 6 h. The restore was rehearsed on a temporary instance.
 
@@ -585,7 +617,7 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 3. A new color or size goes into the theme first, in its own pull request.
 4. The design-token unit test reads the screen and widget files on its list and fails on a raw value.
 
-**Colors (palette B, "형광펜").** The app is light only. Text is always ink; color only fills.
+**Colors (palette B, "highlighter" (형광펜)).** The app is light only. Text is always ink; color only fills.
 
 | Name | Hex | Meaning |
 |---|---|---|
@@ -612,28 +644,9 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 
 **Main components.**
 
-* **Game-style pages** (home, 게임 시작, 환경설정, 캐릭터): `LobbyPage` with a header tag such as `01 / PLAY` and a slanted title.
+* **Game-style pages** (Home, Play (게임 시작), Settings (환경설정), and Character (캐릭터)): `LobbyPage` with a header tag such as `01 / PLAY` and a slanted title.
 * **Mode cards** (게임 시작): `ArcadePlayCard` for 온라인 대결 and 아케이드, `FriendBattleCard` for 친구와의 대전.
 * **Battle stage:** `BattleArena` with the stage (HUD, health bar, characters, effect bands) on the upper half and the camera on the lower half; the setup cue board above the camera while setting up.
 * **Arcade:** `ArcadeMap` (building cross-section), `ArcadeStageSheet`, `ArcadeResultFrame`, and `GymOwnerFigure` (owners in goggles).
 * **Character's talk:** `CoachStage` with a dialog box, page dots, graphic cards, and mission buttons.
 * **Highlighter:** `AppHighlight` puts color behind ink text (WIN on lime, LOSE on pink).
-
-
-## 3. Document revision history<a name="document-revision-history"></a><a name="1-document-revision-history"></a>
-
-| Version | Date | Description |
-| --- | --- | --- |
-| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
-| Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
-| Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
-| Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
-| **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
-| Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
-| Rev.2.6–2.10 | 2026-11-16 – 11-19 | Iteration 4: light theme, drawn characters, battle stage, game report, character's talk and missions, statistics, tutorial; figures redrawn |
-| Rev.2.3–2.5 | 2026-11-03 – 11-09 | Iteration 3: shared game layer, squats, bot levels, battle game rules; readability fixes; project renamed from GymRats to GymMouse |
-| Rev.2.1–2.2 | 2026-10-23 – 10-30 | Shared phone tilt monitor for setup and battle; safety warning before a match |
-| Rev.2.0 | 2026-10-22 | Iteration 2: phones, Dart battle server, Django REST API and SQLite on AWS Lightsail; online battle protocol, rep judging, REST API, database |
-| Rev.1.2 | 2026-10-10 | UI design system (colors, fonts, spacing, components) |
-| Rev.1.1 | 2026-10-09 | UML class diagram of the Flutter client |
-| Rev.1.0 | 2026-09-28 | Initial version |
