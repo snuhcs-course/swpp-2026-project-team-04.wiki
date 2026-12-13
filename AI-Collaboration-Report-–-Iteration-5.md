@@ -1,4 +1,9 @@
-# AI Collaboration Report · Iteration 5
+# AI Collaboration Report: Iteration 5 (2026-11-21 ~ 2026-12-04)
+
+- **Written by:** Sangwoo Hahn (PM)
+- **Contributors:** Woohyun Song, Jinyoung Park, Hyunwoo Song, Sangwoo Hahn
+- **Tools used:** Codex (Sangwoo); Claude Code (Opus 5.5) (Jinyoung, Hyunwoo, Woohyun; Hyunwoo and Woohyun also used its read-only `reviewer` subagent); Claude Design and Claude on claude.ai for specs and mockups (Woohyun); the GitHub Codex PR review bot
+- **Full input prompts:** [Prompt Log](AI-Collaboration-Report-–-Iteration-5-–-Prompt-Log); member records: `docs/ai-collaboration/iteration-5/`
 
 ## 1. Work shared with AI
 

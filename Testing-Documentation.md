@@ -845,7 +845,7 @@ The worksheet used the earlier “AI 1v1” menu wording for S2 and S3. The rele
 | --- | --- | --- | --- |
 | D1 · Valid push-ups received knee-contact warnings | High | Open. Blocks public release. | [Three external reports](Release-Readiness-Report#d1-knee-warnings) |
 | D2 · Push-up setup timed out | High | Open. Blocks public release. | [Three main-queue timeouts](Release-Readiness-Report#d2-setup-timeout) |
-| D4 · First-time phone placement was unclear | Medium | Open. Retest with D2. | [Placement observation](Release-Readiness-Report#d4-phone-placement) |
+| D3 · First-time phone placement was unclear | Medium | Open. Retest with D2. | [Placement observation](Release-Readiness-Report#d3-phone-placement) |
 
 The decision is **Go for the current beta** and **Conditional Go for public release**. [Release decision and retest thresholds](Release-Readiness-Report#5-final-readiness-assessment-and-hypothetical-action-plan)
 
@@ -871,6 +871,7 @@ The December 4 project closeout recorded 59/59 tasks complete. Its P24 evidence 
 
 | Version | Date | Description |
 | --- | --- | --- |
+| Rev.2.24 | 2026-12-13 | 7.2: number the phone-placement defect D3 instead of D4, as in the Release Readiness Report, so the defect list has no gap. |
 | Rev.2.23 | 2026-12-13 | Restore submitted plan wording, identify package versions and report individual UAT verdicts, beta criteria and defect status. |
 | Rev.2.22 | 2026-12-13 | Summarize each test question with its result. Record the December 7–11 beta against its plan and identify which AI results use revised labels. |
 |Rev.2.21|2026-12-04|5.2 links the corrected shipped judge to the November 16 benchmark commit. 6.5 records the alpha archive feedback, the tutorial change in #136 and the planned beta check.|

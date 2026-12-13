@@ -91,7 +91,7 @@ The targets in the table apply to the frozen set. The supplemental recordings sh
 | --- | --- | --- |
 | <a name="d1-knee-warnings"></a>D1 · False knee-contact warnings | **High · Open blocker** | E1, E5 and E6 reported warnings on valid push-ups. Testers suggested loose clothing or nearby objects as possible triggers. |
 | <a name="d2-setup-timeout"></a>D2 · Push-up setup times out | **High · Open blocker** | E4, E5 and C1 struggled with setup. Three main-queue attempts timed out. Successful solo push-up setup took a median 26.7 s. |
-| <a name="d4-phone-placement"></a>D4 · First-time phone placement | Medium · Open | E5 could not tell where to put the phone. A missing body part was the last cue in 24 setup records. Retest with D2. |
+| <a name="d3-phone-placement"></a><a name="d4-phone-placement"></a>D3 · First-time phone placement | Medium · Open | E5 could not tell where to put the phone. A missing body part was the last cue in 24 setup records. Retest with D2. |
 | <a name="two-device-finish"></a>Two phones appeared to finish at different times | High · Resolved | The team confirmed that both phones finished the same match together. Resolution recorded in the December 13 review. |
 | Opponent identity | High · Change shipped after alpha | Tests cover generated opponent names. The beta survey did not establish whether players understood them. [Nickname fix](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/139) |
 | Finding the exercise journal | Medium · Change shipped after alpha | Tests cover the new tutorial page. The beta survey did not establish whether players could then find the journal unaided. [Journal tutorial](https://github.com/snuhcs-course/swpp-2026-project-team-04/pull/136) |
@@ -108,7 +108,7 @@ The targets in the table apply to the frozen set. The supplemental recordings sh
 
 | <a name="52-priorities-before-a-public-release"></a>Priority | Proposed work and completion check |
 | --- | --- |
-| **1. Push-up setup** | Show phone placement and name the missing body part (D2, D4). At least 3/4 new testers must complete first online setup unaided and ≥80% of timed online push-up setups must succeed. |
+| **1. Push-up setup** | Show phone placement and name the missing body part (D2, D3). At least 3/4 new testers must complete first online setup unaided and ≥80% of timed online push-up setups must succeed. |
 | **2. Fair scoring** | Recalibrate knee detection with loose clothing and background objects (D1). On new labelled recordings, ≤5% of valid push-ups should trigger a knee warning. Raise supplemental push-up M2 from 70% to ≥90% and verify it on new recordings. |
 | **3. Rep boundaries and feedback** | Improve rep detection and shallow-squat cues. Replay both exercises against the 90%/90%/80% references, publishing frozen, supplemental, relabelled and grouped results with their own denominators. |
 | **4. Online play** | Explain the 10-second fallback. Repeat matchmaking with cancellations included (target ≥85% matched, median successful wait ≤15 s). Repeat the two-phone finish check after any future change to the battle clock. |
