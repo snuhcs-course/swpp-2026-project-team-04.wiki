@@ -9,32 +9,13 @@
 | Development question | Section |
 | --- | --- |
 | How does a movement become a saved score? | [1. Design overview](#1-design-overview) |
-| What changed between versions? | [1.2 Document revision history](#12-document-revision-history) |
 | What runs on each device and server? | [2.1 System architecture](#21-system-architecture) |
 | Where are the libraries and source files? | [2.1.2 External libraries](#212-external-libraries) and [2.1.3 Repository layout](#213-repository-layout) |
 | How do the classes and database fit together? | [2.2 Class diagrams](#22-class-diagrams) |
 | How are the game modes and APIs implemented? | [2.3 Implementation details](#23-implementation-details) |
 | How do the shared judges and repositories work? | [2.4 Design patterns](#24-design-patterns) |
 | Which components and styles should screens use? | [2.5 UI design system](#25-ui-design-system) |
-
-### 1.2 Document revision history<a name="3-document-revision-history"></a><a name="document-revision-history"></a><a name="1-document-revision-history"></a>
-
-| Version | Date | Description |
-| --- | --- | --- |
-| Rev.3.5 | 2026-12-13 | Add the source layout, English UI labels, Google token verification and the post-beta HTTP configuration change. |
-| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
-| Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
-| Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
-| Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
-| **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
-| Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
-| Rev.2.6–2.10 | 2026-11-16 – 11-19 | Iteration 4: light theme, drawn characters, battle stage, game report, character's talk and missions, statistics, tutorial; figures redrawn |
-| Rev.2.3–2.5 | 2026-11-03 – 11-09 | Iteration 3: shared game layer, squats, bot levels, battle game rules; readability fixes; project renamed from GymRats to GymMouse |
-| Rev.2.1–2.2 | 2026-10-23 – 10-30 | Shared phone tilt monitor for setup and battle; safety warning before a match |
-| Rev.2.0 | 2026-10-22 | Iteration 2: phones, Dart battle server, Django REST API and SQLite on AWS Lightsail; online battle protocol, rep judging, REST API, database |
-| Rev.1.2 | 2026-10-10 | UI design system (colors, fonts, spacing, components) |
-| Rev.1.1 | 2026-10-09 | UML class diagram of the Flutter client |
-| Rev.1.0 | 2026-09-28 | Initial version |
+| What changed between versions? | [3. Document revision history](#3-document-revision-history) |
 
 ## 2. System design
 
@@ -650,3 +631,22 @@ Every screen uses one set of colors, fonts, spacing, and corner radius, defined 
 * **Arcade:** `ArcadeMap` (building cross-section), `ArcadeStageSheet`, `ArcadeResultFrame`, and `GymOwnerFigure` (owners in goggles).
 * **Character's talk:** `CoachStage` with a dialog box, page dots, graphic cards, and mission buttons.
 * **Highlighter:** `AppHighlight` puts color behind ink text (WIN on lime, LOSE on pink).
+
+## 3. Document revision history<a name="12-document-revision-history"></a><a name="document-revision-history"></a><a name="1-document-revision-history"></a>
+
+| Version | Date | Description |
+| --- | --- | --- |
+| Rev.3.5 | 2026-12-13 | Add the source layout, English UI labels, Google token verification and the post-beta HTTP configuration change. |
+| Rev.3.4 | 2026-12-13 | Trace an online rep from camera to saved result and organize implementation references by development question. |
+| Rev.3.3 | 2026-12-04 | 2.3.11: name the sole worker for P12, matching PR #86 and the corrected schedule. |
+| Rev.3.2 | 2026-12-04 | Correct the online setup deadlines against the server code at 320f578 (60 s ready deadline until both setups open; 30 s per player while not green; cancel 90 s after both setups open); note that the app always sends `accept_virtual` in the main queue; correct the P12 owners in 2.3.11. |
+| Rev.3.1 | 2026-12-04 | Clarify the report score weights, coach navigation, setup deadlines, data handling and release ownership against the implementation and meeting decisions. |
+| **Rev.3.0** | **2026-12-04** | **Full rewrite for the Iteration 5 release (`main` at 320f578).** AI 1v1 replaced by the 24-stage arcade with hold stages; friend battles, Google sign-in, weekly rankings with the rank ladder, simulated opponents, telemetry, and the redesigned report and 운동일지 added. All figures redrawn from the current code: architecture, screen flow, three client class diagrams, backend, ER diagram, and battle sequence. Implementation details shortened; design patterns written in full (2.4). |
+| Rev.2.11–2.13 | 2026-11-27 | Iteration 5 drafts: exercise journal, simulated opponents and the 10-second queue |
+| Rev.2.6–2.10 | 2026-11-16 – 11-19 | Iteration 4: light theme, drawn characters, battle stage, game report, character's talk and missions, statistics, tutorial; figures redrawn |
+| Rev.2.3–2.5 | 2026-11-03 – 11-09 | Iteration 3: shared game layer, squats, bot levels, battle game rules; readability fixes; project renamed from GymRats to GymMouse |
+| Rev.2.1–2.2 | 2026-10-23 – 10-30 | Shared phone tilt monitor for setup and battle; safety warning before a match |
+| Rev.2.0 | 2026-10-22 | Iteration 2: phones, Dart battle server, Django REST API and SQLite on AWS Lightsail; online battle protocol, rep judging, REST API, database |
+| Rev.1.2 | 2026-10-10 | UI design system (colors, fonts, spacing, components) |
+| Rev.1.1 | 2026-10-09 | UML class diagram of the Flutter client |
+| Rev.1.0 | 2026-09-28 | Initial version |
